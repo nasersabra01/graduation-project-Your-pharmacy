@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+        <%= page %>
+    </title>
+    <link rel="stylesheet" href="/Libraries/fontawesome/css/all.min.css"> <!-- fontawesome css file -->
+    <link rel="stylesheet" href="/css/pharmcyDashbord.css">
+    <link rel="stylesheet" href="/css/medicine_home.css">
+    <link rel="stylesheet" href="/css/topDownArrow.css">
+
+
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <div class="bac_cate" hidden>
+        <%- include('../../../utils/categoriesList.ejs') %>
+    </div>
+    <%- include('../components/sidebar.ejs') %>
+
+
+        <!-- MAIN CONTENT -->
+        <div class="main-wrapper" id="mainWrapper">
+
+
+            <!-- Top Bar -->
+            <%- include('../components/topBar.ejs') %>
+
+                <div class="content-area">
+                    <button id="scrollBtn">
+                        <i class="fa-solid fa-angle-down"></i>
+                    </button>
+                    <section>
+                        <div class="page-toolbar">
+                            <form method="get" action="/medicine_home/<%= pharmacy._id %>" class="search-box">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="search" name="q" value="<%= q %>"
+                                    placeholder="ابحث عن دواء، مادة فعالة، باركود..." />
+                            </form>
+                            <div class="toolbar-actions">
+                                <button type="button" class="btn-outline cate_btn"><i
+                                        class="fa-solid fa-layer-group"></i> تصنيفات</button>
+                                <!-- <button class="btn-outline"><i class="fa-solid fa-file-export"></i> تصدير</button> -->
+                                <a href="/medicine_home/<%= pharmacy._id %>/export" class="btn-outline">
+                                    <i class="fa-solid fa-file-export"></i> تصدير
+                                </a>
+                                <a href="/add_medicine/<%= pharmacy._id %>" class="btn-primary"
+                                    style="text-decoration: none;"><i class="fa-solid fa-plus"></i> إضافة دواء</a>
+                            </div>
+                        </div>
+                        <div class="inventory-stats">
+                            <a href="/medicine_home/<%= pharmacy._id %>?key=all"
+                                class="inv-stat <%= !key || key === 'all' ? 'activeTab' : '' %>">
+                                <span class="inv-stat-num">
+                                    <%= medss.length %>
+                                </span>
+                                <span class="inv-stat-label">إجمالي الأصناف</span>
+                            </a>
+                            <a href="/medicine_home/<%= pharmacy._id %>?key=low"
+                                class="inv-stat inv-stat--warn <%= key === 'low' ? 'activeTab' : '' %>">
+                                <span class="inv-stat-num">
+                                    <%= low.length %>
+                                </span>
+                                <span class="inv-stat-label">مخزون منخفض</span>
+                            </a>
+                            <a href="/medicine_home/<%= pharmacy._id %>?key=unavailable"
+                                class="inv-stat inv-stat--warn <%= key === 'unavailable' ? 'activeTab' : '' %>">
+                                <span class="inv-stat-num">
+                                    <%= unavailable.length %>
+                                </span>
+                                <span class="inv-stat-label">غير متوفر</span>
+                            </a>
+                            <a href="/medicine_home/<%= pharmacy._id %>?key=exp"
+                                class="inv-stat inv-stat--danger <%= key === 'exp' ? 'activeTab' : '' %>">
+                                <span class="inv-stat-num">
+                                    <%= exp.length %>
+                                </span>
+                                <span class="inv-stat-label">منتهية الصلاحية</span>
+                            </a>
+                            <a href="/medicine_home/<%= pharmacy._id %>?key=avail"
+                                class="inv-stat inv-stat--success <%= key === 'avail' ? 'activeTab' : '' %>">
+                                <span class="inv-stat-num">
+                                    <%= avail.length %>
+                                </span>
+                                <span class="inv-stat-label">متاح</span>
+                            </a>
+                            <a href="/medicine_home/<%= pharmacy._id %>?key=offer"
+                                class="inv-stat inv-stat--success <%= key === 'offer' ? 'activeTab' : '' %>">
+                                <span class="inv-stat-num">
+                                    <%= offer.length %>
+                                </span>
+                                <span class="inv-stat-label">عروض قائمة</span>
+                            </a>
+                        </div>
+
+
+
+                        <div class="card">
+                            <div class="table-wrapper">
+                                <table class="data-table">
+                                    <thead class="t-head">
+                                        <tr>
+                                            <th>#</th>
+                                            <th>اسم الدواء</th>
+                                            <th>الكمية</th>
+                                            <th>التصنيف</th>
+                                            <th>سعر البيع</th>
+                                            <th>تاريخ الانتهاء</th>
+                                            <th>الحالة</th>
+                                            <th>إجراءات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <% if (meds.length> 0) { %>
+                                            <% meds.forEach((m, i)=> { %>
+                                                <tr data-med-id="<%= m._id %>"
+                                                    class=" <%= m.status === 'غير متوفر' ? 'op' : '' %> ">
+
+                                                    <td>
+                                                        <%= i+1 %>
+                                                    </td>
+                                                    <td>
+                                                        <div class="med-cell">
+                                                            <strong>
+                                                                <%= m.medisenc.medName_ar %>-<%=
+                                                                        m.medisenc.concentration %>
+                                                                        <%= m.medisenc.mg %>
+                                                            </strong>
+                                                            <small>
+                                                                <%= m.medisenc.medName_en %>
+                                                            </small>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <%= m.quantity %>
+                                                    </td>
+                                                    <td>
+                                                        <%= m.medisenc.category %>
+                                                    </td>
+                                                    <td>
+                                                        <%= m.selling_price %> ₪
+                                                    </td>
+                                                    <td class="text-danger">
+                                                        <%= m.exp_date ? new Date(m.exp_date).toLocaleDateString('EG')
+                                                            : 'غير محدد' %>
+                                                    </td>
+                                                    <td><span class="badge status badge--good">
+                                                            <%= m.status %>
+                                                        </span></td>
+                                                    <td>
+                                                        <div class="action-btns">
+                                                            <a href="/med_details/<%=  pharmacy._id %>/<%=  m._id %>"
+                                                                class="btn-icon" title="عرض تفاصيل الدواء">
+                                                                <i class="fa-solid fa-eye"></i>
+                                                            </a>
+
+                                                            <% if (m.offer) { %>
+                                                                <a href="/edit_offer/<%= pharmacy._id %>/<%=  m._id %>"
+                                                                    class="btn-icon" title="تفاصيل العرض الحالي">
+                                                                    <i class="fa-solid fa-info-circle"></i>
+                                                                </a>
+                                                            <% } %>
+
+
+                                                            <% if (m.quantity> 0 && m.exp_date > new Date() && !m.offer) { %>
+                                                                <a href="/add_offer/<%= pharmacy._id %>/<%=  m._id %>"
+                                                                    class="btn-icon" title="إنشاء عرض لهذا الدواء">
+                                                                    <i class="fa-solid fa-tags"></i>
+                                                                </a>
+                                                                <% } %>
+                                                                    <a href="/edit_medicine/<%= m._id %>"
+                                                                        class="btn-icon btn-icon--assent"
+                                                                        title="تعديل معلومات الدواء">
+                                                                        <i class="fa-solid fa-pen"></i>
+                                                                    </a>
+
+                                                                    <button onclick="deleteMedicine('<%= m._id %>')"
+                                                                        class="btn-icon btn-icon--red"
+                                                                        title="حذف الدواء">
+
+                                                                        <i class="fa-solid fa-trash"></i>
+                                                                    </button>
+
+
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            <% }) %>
+                                        <% } %>
+                                                        <% if (meds.length <=0 ) { %>
+                                                            <tr>
+                                                                <td colspan="6"
+                                                                    style="text-align: center;color: #8e8c8c;">
+                                                                    لم يتم إضافة أي دواء بعد. <i
+                                                                        class="fa-solid fa-capsules"></i>
+                                                                </td>
+                                                            </tr>
+                                                            <% } %>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Toast -->
+                    <div class="med-toast" id="errorMsg">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <%= msg %>
+                    </div>
+
+
+                </div>
+        </div>
+
+        <script src="/js/pharmDashdord.js"></script>
+
+        <script src="/js/topDownArrow.js"></script>
+
+        <script>
+            const msg = "<%= msg %>";
+            function showToast() {
+                const t = document.getElementById('errorMsg');
+                t.classList.add('show');
+                setTimeout(() => t.classList.remove('show'), 3000);
+            }
+
+
+
+            async function deleteMedicine(id) {
+                if (!confirm('هل أنت متأكد من حذف هذا الدواء؟')) return;
+
+                try {
+                    const res = await fetch(`/delete_medicine/${id}`, {
+                        method: 'DELETE',
+                        headers: { 'Content-Type': 'application/json' }
+                    });
+
+                    const result = await res.json();
+
+                    if (result.success) {
+                        // احذف الصف من الجدول مباشرة بدون reload
+                        document.querySelector(`[data-med-id="${id}"]`).remove();
+                        // document.getElementById('errorMsg').style.backgroundColor = '#1a9e76';
+                        document.getElementById('errorMsg').textContent = result.msg;
+                        showToast();
+                    } else {
+                        document.getElementById('errorMsg').style.backgroundColor = 'rgba(233,50,50,0.91)';
+                        document.getElementById('errorMsg').textContent = result.msg;
+                        showToast();
+                    }
+                } catch (err) {
+                    console.log(err);
+                    alert('حدث خطأ، أعد المحاولة.');
+                }
+            }
+
+            if (msg) {
+                showToast();
+            }
+
+
+            const status = document.querySelectorAll('.status');
+            status.forEach(s => {
+                const value = s.textContent.trim();
+                s.classList.remove(
+                    'badge--good',
+                    'badge--low',
+                    'badge--exp'
+                );
+                switch (value) {
+
+                    case 'جيدة الحالة':
+                        s.classList.add('badge--good');
+                        break;
+
+                    case 'منخفضة الكمية':
+                        s.classList.add('badge--low');
+                        break;
+
+                    case 'غير متوفر':
+                    case 'منتهية الصلاحية':
+                        s.classList.add('badge--exp');
+                        break;
+
+                    default:
+                        s.classList.add('badge--good');
+
+                }
+            });
+
+
+
+            const cate_list = document.querySelector('.bac_cate');
+            const cate_btn = document.querySelector('.cate_btn');
+
+            cate_btn.addEventListener('click', () => {
+                cate_list.hidden = !cate_list.hidden;
+            });
+
+            cate_list.addEventListener('click', (e) => {
+                if (e.target === cate_list) {
+                    cate_list.hidden = true;
+                }
+            });
+
+
+        </script>
+
+
+
+</body>
+
+</html>

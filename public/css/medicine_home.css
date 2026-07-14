@@ -1,0 +1,56 @@
+
+.bac_cate{
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.608);
+    position: fixed;
+    z-index: 9999999999999999999999999;
+}
+
+.cateList{
+    background-color: #fff;
+    border-radius: 8px;
+    position:absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-70%);
+    width: 30%;
+    z-index: auto;
+}
+
+.cateList ul{
+    list-style: none;
+}
+
+.cateList ul li{
+    padding: 10px 25px 10px 10px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.8s ease;
+    margin: 5px 0;
+    border-bottom: .5px solid #07635815;
+}
+
+.cateList ul li a{
+    color: #076358;
+    width: 100%;
+}
+
+.cateList ul li:hover{
+    background-color: #0763581e;
+    border-bottom: 5px solid #076358;
+    padding: 10px 20px;
+    margin-right: 60px;
+
+    }
+
+.cateListTitle{
+    background-color: #076358;
+    color: #fff;
+    font-size: 20px;
+    font-weight: 600;
+    padding: 10px;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    text-align: center;
+}

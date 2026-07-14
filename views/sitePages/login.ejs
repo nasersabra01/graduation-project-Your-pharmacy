@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل دخول</title>
+
+    <!-- Libraries -->
+    <link rel="stylesheet" href="/Libraries/fontawesome/css/all.min.css"> <!-- fontawesome css file -->
+    <link rel="stylesheet" href="/Libraries/bootstrap/css/bootstrap.rtl.min.css"> <!-- bootstrap css min file -->
+
+    <!-- css files -->
+    <link rel="stylesheet" href="/css/index.css"> <!-- homeSite css -->
+    <link rel="stylesheet" href="/css/navbar.css"> <!-- nav bar css -->
+    <link rel="stylesheet" href="/css/login.css"> <!-- nav bar css -->
+    <link rel="stylesheet" href="/css/footer.css"> <!-- footer css -->
+</head>
+
+<body>
+    <%- include('../components/nav.ejs') %> <!-- nav bar -->
+
+        <div class="container min-vh-100 d-flex align-items-center justify-content-center flex-column">
+                <div class="login-header">
+                    <h4 class="text-center mb-1 fw-bold">تسجيل الدخول</h4>
+                    <p class="text-center text-muted mb-4">أدخل بياناتك للوصول لحسابك</p>
+                </div>
+            <div class="card shadow-sm login-card">
+                <div class="card-body p-4">
+                    <form action="/login" method="POST" dir="rtl">
+                        <!-- email -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-muted">البريد الإلكتروني</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fa-regular fa-envelope"></i>
+                                </span>
+                                <input type="email" name="email" class="form-control">
+                            </div>
+                        </div>
+
+                        <!-- password-->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-muted">كلمة المرور</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fa-solid fa-lock"></i>
+
+                                </span>
+                                <input type="password" name="password" class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-3 small otherBtn">
+                            <a href="/forgetPass">نسيت كلمة المرور؟</a>
+                            <a href="/register" class="text-muted">إنشاء حساب جديد</a>
+                        </div>
+
+                        <button class="loginNow w-100 py-2">
+                            دخول لوحة الصيدلية
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+
+        <%- include('../components/footer.ejs') %> <!-- footer -->
+
+            <!-- Libraries -->
+            <script src="/Libraries/bootstrap/js/bootstrap.bundle.min.js"></script> <!-- bootstrap js min.js -->
+
+            <!-- js files -->
+            <script src="/js/navbar.js"></script> <!-- navbar js -->
+
+</body>
+
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب</title>
+
+    <link rel="stylesheet" href="/Libraries/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="/Libraries/bootstrap/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="/css/index.css">
+    <link rel="stylesheet" href="/css/register.css">
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet" href="/css/login.css">
+    <link rel="stylesheet" href="/css/footer.css">
+
+
+</head>
+
+<body style="padding-top: 100px;">
+    <%- include('../components/nav.ejs') %>
+
+        <div class="container min-vh-100 d-flex align-items-center justify-content-center py-4 flex-column">
+            <div id="errorMsg" style="color:red; font-weight:bold;"></div>
+
+            <div style="max-width: 620px; width: 100%;">
+
+                <!-- Tabs -->
+                <div class="register-tabs shadow-sm">
+                    <button class="register-tab active" onclick="switchTab('user', this)">
+                        <i class="fa-regular fa-user"></i> مستخدم عادي
+                    </button>
+                    <button class="register-tab" onclick="switchTab('pharmacy', this)">
+                        <i class="fa-regular fa-building"></i> صيدلية
+                    </button>
+                </div>
+
+                <!-- Card -->
+                <div class="card shadow-sm border-0 tab-card">
+                    <div class="card-body p-4">
+
+                        <!-- فورم المستخدم العادي -->
+                        <div class="form-section active" id="userForm">
+                            <form id="userFormAjax">
+                                <div class="row g-3">
+
+                                    <div class="col-12">
+                                        <label class="form-label fw-bold text-muted">الاسم</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fa-regular fa-user"></i></span>
+                                            <input type="text" class="form-control" name="userName"
+                                                value="<%= oldData.userName || '' %>">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <label class="form-label fw-bold text-muted">البريد الإلكتروني</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fa-regular fa-envelope"></i></span>
+                                            <input type="email" class="form-control" name="email"
+                                                value="<%= oldData.email || '' %>">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <label class="form-label fw-bold text-muted">العنوان</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fa-regular fa-map"></i></span>
+                                            <input type="text" class="form-control" name="address"
+                                                value="<%= oldData.address || '' %>">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-6">
+                                        <label class="form-label fw-bold text-muted">كلمة المرور</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fa-solid fa-lock"></i></span>
+                                            <input type="password" class="form-control" id="userPass" name="password">
+                                            <span class="input-group-text" style="cursor:pointer"
+                                                onclick="togglePass('userPass','userEye1')">
+                                                <i class="fa-regular fa-eye" id="userEye1"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-6">
+                                        <label class="form-label fw-bold text-muted">تأكيد كلمة المرور</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fa-solid fa-lock"></i></span>
+                                            <input type="password" class="form-control" id="userPass2" name="password2">
+                                            <span class="input-group-text" style="cursor:pointer"
+                                                onclick="togglePass('userPass2','userEye2')">
+                                                <i class="fa-regular fa-eye" id="userEye2"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 mt-2">
+                                        <button type="submit" class="btn w-100 py-2 rounded-3 text-white"
+                                            style="background:#0aa17a;">
+                                            إنشاء الحساب
+                                        </button>
+                                        <p class="text-center small text-muted mt-3 mb-0">
+                                            باستخدامك لهذا الموقع، أنت توافق على
+                                            <span class="text-decoration-underline">الشروط</span> و
+                                            <span class="text-decoration-underline">سياسة الخصوصية</span>
+                                        </p>
+                                    </div>
+
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- فورم الصيدلية -->
+                        <div class="form-section" id="pharmacyForm">
+                            <form id="pharmacyFormAjax">
+                                <div class="row g-3">
+
+                                    <div class="col-12 col-md-6">
+                                        <label class="form-label fw-bold text-muted">اسم الصيدلية</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fa-regular fa-building"></i></span>
+                                            <input type="text" class="form-control" name="pharmName"
+                                                value="<%= oldData.pharmName || '' %>">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-6">
+                                        <label class="form-label fw-bold text-muted">اسم المسؤول</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fa-regular fa-user"></i></span>
+                                            <input type="text" class="form-control" name="owner"
+                                                value="<%= oldData.owner || '' %>">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-6">
+                                        <label class="form-label fw-bold text-muted">البريد الإلكتروني</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fa-regular fa-envelope"></i></span>
+                                            <input type="email" class="form-control" name="email"
+                                                value="<%= oldData.email || '' %>">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-6">
+                                        <label class="form-label fw-bold text-muted">رقم الهاتف</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fa-solid fa-phone"></i></span>
+                                            <input type="tel" class="form-control" name="phone"
+                                                value="<%= oldData.phone || '' %>">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-6">
+                                        <label class="form-label fw-bold text-muted">المحافظة</label>
+                                        <div class="input-group xx">
+                                            <span class="input-group-text" style="padding: 11px 11px 11px 14px;">
+                                                <i class="fa-solid fa-location-dot"></i>
+                                            </span>
+                                            <select name="city" class="form-control" style="width: 86%;">
+                                                <option value="">اختر المحافظة</option>
+                                                <option value="غزة" <%=oldData.city==='غزة' ? 'selected' : '' %>
+                                                    >غزة</option>
+                                                <option value="الوسطى" <%=oldData.city==='الوسطى' ? 'selected' : '' %>
+                                                    >الوسطى</option>
+                                                <option value="خانيونس" <%=oldData.city==='خانيونس' ? 'selected' : '' %>
+                                                    >خانيونس</option>
+                                                <option value="رفح" <%=oldData.city==='رفح' ? 'selected' : '' %>
+                                                    >رفح</option>
+                                                <option value="الشمال" <%=oldData.city==='الشمال' ? 'selected' : '' %>
+                                                    >الشمال</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-6">
+                                        <label class="form-label fw-bold text-muted">العنوان</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fa-regular fa-map"></i></span>
+                                            <input type="text" class="form-control" name="address"
+                                                value="<%= oldData.address || '' %>">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <label class="form-label fw-bold text-muted">رقم الترخيص</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fa-regular fa-id-card"></i></span>
+                                            <input type="text" class="form-control" name="license"
+                                                value="<%= oldData.license || '' %>">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-6">
+                                        <label class="form-label fw-bold text-muted">كلمة المرور</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fa-solid fa-lock"></i></span>
+                                            <input type="password" class="form-control" id="pharmPass" name="password">
+                                            <span class="input-group-text" style="cursor:pointer"
+                                                onclick="togglePass('pharmPass','pharmEye1')">
+                                                <i class="fa-regular fa-eye" id="pharmEye1"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-6">
+                                        <label class="form-label fw-bold text-muted">تأكيد كلمة المرور</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fa-solid fa-lock"></i></span>
+                                            <input type="password" class="form-control" id="pharmPass2"
+                                                name="password2">
+                                            <span class="input-group-text" style="cursor:pointer"
+                                                onclick="togglePass('pharmPass2','pharmEye2')">
+                                                <i class="fa-regular fa-eye" id="pharmEye2"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 mt-2">
+                                        <button type="submit" class="btn w-100 py-2 rounded-3 text-white"
+                                            style="background:#0aa17a;">
+                                            إنشاء الحساب
+                                        </button>
+                                        <p class="text-center small text-muted mt-3 mb-0">
+                                            باستخدامك لهذا الموقع، أنت توافق على
+                                            <span class="text-decoration-underline">الشروط</span> و
+                                            <span class="text-decoration-underline">سياسة الخصوصية</span>
+                                        </p>
+                                    </div>
+
+                                </div>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <%- include('../components/footer.ejs') %>
+            <script src="/Libraries/bootstrap/js/bootstrap.bundle.min.js"></script>
+            <script src="/js/navbar.js"></script>
+            <script src="/js/register.js"></script>
+
+</body>
+
+</html>

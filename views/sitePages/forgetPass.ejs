@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> نسيت كلمة المرور؟</title>
+
+    <!-- Libraries -->
+    <link rel="stylesheet" href="/Libraries/fontawesome/css/all.min.css"> <!-- fontawesome css file -->
+    <link rel="stylesheet" href="/Libraries/bootstrap/css/bootstrap.rtl.min.css"> <!-- bootstrap css min file -->
+
+    <!-- css files -->
+    <link rel="stylesheet" href="/css/index.css"> <!-- homeSite css -->
+    <link rel="stylesheet" href="/css/navbar.css"> <!-- nav bar css -->
+    <link rel="stylesheet" href="/css/login.css"> <!-- nav bar css -->
+    <link rel="stylesheet" href="/css/footer.css"> <!-- footer css -->
+</head>
+
+<style>
+    .tttt {
+        margin-top: -50px;
+    }
+</style>
+
+<body>
+    <%- include('../components/nav.ejs') %> <!-- nav bar -->
+
+        <!-- Container -->
+        <div class="container min-vh-100 d-flex align-items-center justify-content-center py-4 flex-column  tttt">
+                        <div class="notes" style="
+                position: fixed;
+                background-color: rgba(245, 9, 9, 0.596);
+                padding: 10px 15px;
+                border-radius: 8px;
+                top: 200px;
+                left: 0;
+                z-index: 8888888888;
+                ">
+                <a style="color: white;font-weight: bold;" href="/viewNotes">ملاحظات للتطوير</a>
+            </div>
+            <div class="login-header mb-4">
+                <h4 class="text-center mb-1 fw-bold"> نسيت كلمة المرور؟</h4>
+                <p class="text-muted fs-6">أدخل بريدك الإلكتروني وسنرسل لك رابط إعادة تعيين كلمة المرور</p>
+            </div>
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-body p-4">
+                    <form action="" dir="rtl">
+                        <!-- اسم الصيدلية -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-muted">اسم المستخدم</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fa-regular fa-envelope"></i>
+                                </span>
+                                <input type="email" class="form-control">
+                            </div>
+                        </div>
+
+                        <!-- زر -->
+                        <div class="col-12 mt-2">
+                            <button type="submit" class="btn w-100 py-2 rounded-3 text-white"
+                                style="background: var(--mainColor)">
+                                إرسال رابط إعادة التعيين
+                            </button>
+                            <p class="text-center small text-muted mt-3 mb-0">
+                                باستخدامك لهذا الموقع، أنت توافق على <span
+                                    class="text-decoration-underline">الشروط</span> و<span
+                                    class="text-decoration-underline">سياسة الخصوصية</span>
+                            </p>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+
+
+        <%- include('../components/footer.ejs') %> <!-- footer -->
+
+            <!-- Libraries -->
+            <script src="/Libraries/bootstrap/js/bootstrap.bundle.min.js"></script> <!-- bootstrap js min.js -->
+
+            <!-- js files -->
+            <script src="/js/navbar.js"></script> <!-- navbar js -->
+
+</body>
+
+</html>

@@ -1,0 +1,29 @@
+<header class="topbar">
+    <div class="topbar-right">
+        <h1 class="page-title" id="pageTitle">
+            <%= page %>
+        </h1>
+
+    </div>
+    <div class="topbar-left">
+
+        <a href="/pharmacy_dashbord/<%= pharmacy._id %>/notifications?key=today_note" class="topbar-btn" id="notifBtn">
+            <i class="fa-solid fa-bell"></i>
+            <span class="topbar-badge note_num <%= notificationCount > 0 ? '' : 'note_h' %>" id="alertsBadge">
+                <%= notificationCount> 0 ? notificationCount : '' %>
+            </span>
+            <!-- <span class="topbar-badge">ejs</span> -->
+        </a>
+        <div class="topbar-user">
+            <div class="user-avatar">
+                <%= pharmacy.owner.charAt(0) %>
+            </div>
+            <div class="user-info">
+                <span class="user-name">
+                    <%= pharmacy.owner %>
+                </span>
+                <span class="user-role">مدير الصيدلية</span>
+            </div>
+        </div>
+    </div>
+</header>

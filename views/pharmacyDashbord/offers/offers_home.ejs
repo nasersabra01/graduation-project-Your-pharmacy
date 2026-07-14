@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+        <%= page %>
+    </title>
+    <link rel="stylesheet" href="/Libraries/fontawesome/css/all.min.css"> <!-- fontawesome css file -->
+    <link rel="stylesheet" href="/css/pharmcyDashbord.css">
+    <link rel="stylesheet" href="/css/medicine_home.css">
+    <link rel="stylesheet" href="/css/topDownArrow.css">
+
+
+</head>
+
+<body>
+    <%- include('../components/sidebar.ejs') %>
+
+
+        <!-- MAIN CONTENT -->
+        <div class="main-wrapper" id="mainWrapper">
+
+
+            <!-- Top Bar -->
+            <%- include('../components/topBar.ejs') %>
+
+                <div class="content-area">
+                    <button id="scrollBtn">
+                        <i class="fa-solid fa-angle-down"></i>
+                    </button>
+                    <section>
+                        <div class="page-toolbar">
+                            <form method="get" action="" class="search-box">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="search" name="q" value="<%= q %>"
+                                    placeholder="ابحث عن عرض معين..." />
+                            </form>
+                            <div class="toolbar-actions">
+                                <button type="button" class="btn-outline cate_btn"><i
+                                        class="fa-solid fa-layer-group"></i> تصنيفات</button>
+                                <!-- <button class="btn-outline"><i class="fa-solid fa-file-export"></i> تصدير</button> -->
+                                <a href="#" class="btn-primary" style="text-decoration: none;"><i
+                                        class="fa-solid fa-plus"></i> إنشاء عرض</a>
+                            </div>
+                        </div>
+                        <div class="inventory-stats" style="grid-template-columns: repeat(4, 1fr);">
+                            <a href="/offers_home/<%= pharmacy._id %>?key=all" class="inv-stat">
+                                <span class="inv-stat-num">
+                                    <%= offerss.length %>
+                                </span>
+                                <span class="inv-stat-label">إجمالي العروض</span>
+                            </a>
+                            <a href="/offers_home/<%= pharmacy._id %>?key=soon" class="inv-stat inv-stat--warn">
+                                <span class="inv-stat-num">
+                                    <%= end_soon.length %>
+                                </span>
+                                <span class="inv-stat-label">ستنتهي قريبا</span>
+                            </a>
+                            <a href="/offers_home/<%= pharmacy._id %>?key=exp" class="inv-stat inv-stat--warn ">
+                                <span class="inv-stat-num">
+                                    <%= exp.length %>
+                                </span>
+                                <span class="inv-stat-label">عروض منتهية</span>
+                            </a>
+                            <a href="/offers_home/<%= pharmacy._id %>?key=active" class="inv-stat inv-stat--danger ">
+                                <span class="inv-stat-num">
+                                    <%= active.length %>
+                                </span>
+                                <span class="inv-stat-label">عروض نشطة</span>
+                            </a>
+                        </div>
+
+                        <div class="card">
+                            <div class="table-wrapper">
+                                <table class="data-table">
+                                    <thead class="t-head">
+                                        <tr>
+                                            <th>#</th>
+                                            <th>اسم الدواء</th>
+                                            <th>سعر العرض</th>
+                                            <th>نهاية العرض</th>
+                                            <th>الحالة</th>
+                                            <th>إجراءات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <% if (offers.length> 0) { %>
+                                            <% offers.forEach((o, i)=> { %>
+                                                <tr data-offer-id="<%= o._id %>">
+
+                                                    <td>
+                                                        <%= i+1 %>
+                                                    </td>
+                                                    <td>
+                                                        <div class="med-cell">
+                                                            <strong>
+                                                                <%= o.medicine?.medisenc?.medName_ar %>-<%= o.medicine?.medisenc?.concentration %><%= o.medicine?.medisenc?.mg %>
+                                                            </strong>
+                                                            <small>
+                                                                <%= o.medicine?.medisenc?.medName_en %>
+                                                            </small>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <%= o.offerPrice %>
+                                                    </td>
+                                                    <td>
+                                                        <%= o.endDate ? o.endDate.toLocaleDateString() : 'حتى نفاذ الكمية' %>
+                                                    </td>
+                                                    <td><span class="badge status badge--good">
+                                                        <%= o.status %>
+                                                        </span></td>
+                                                    <td>
+                                                        
+                                                    </td>
+                                                </tr>
+                                                <% }) %>
+                                                    <% } %>
+                                                        <% if (offers.length <=0 ) { %>
+                                                            <tr>
+                                                                <td colspan="7"
+                                                                    style="text-align: center;color: #8e8c8c;">
+                                                                    لم يتم إضافة أي عرض بعد. <i
+                                                                        class="fa-solid fa-tags"></i>
+                                                                </td>
+                                                            </tr>
+                                                            <% } %>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+
+                    </section>
+
+                    <!-- Toast -->
+                    <div class="med-toast" id="errorMsg">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <%= msg %>
+                    </div>
+
+
+                </div>
+        </div>
+
+        <script src="/js/pharmDashdord.js"></script>
+        <script src="/js/topDownArrow.js"></script>
+
+        <script>
+            const msg = "<%= msg %>";
+            function showToast() {
+                const t = document.getElementById('errorMsg');
+                t.classList.add('show');
+                setTimeout(() => t.classList.remove('show'), 3000);
+            }
+
+            if (msg) {
+                showToast();
+            }
+        </script>
+</body>
+
+</html>

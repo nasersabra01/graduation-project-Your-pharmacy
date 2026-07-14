@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التنبيهات - <%= pharmacy ? pharmacy.pharmName : 'الصيدلية' %>
+    </title>
+
+    <link rel="stylesheet" href="/Libraries/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="/css/pharmcyDashbord.css">
+    <link rel="stylesheet" href="/css/notifications.css">
+
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <%- include('./components/sidebar.ejs') %>
+
+        <!-- MAIN CONTENT -->
+        <div class="main-wrapper" id="mainWrapper">
+            <%- include('./components/topBar.ejs') %>
+
+                <div class="content-area">
+                    <section class="page active" id="page-notifications">
+
+
+
+
+                        <% const labels={ ADDED: 'تنبيه نظام: إضافة' , UPDATED: 'تنبيه نظام: تحديث' ,
+                            DELETED: 'تنبيه نظام: حذف' , LOW_STOCK: 'تنبيه حالة:  مخزون منخفض' ,
+                            UNAVAILABLE: ' تنبيه حالة: غير متوفر' , EXPIRED: 'تنبيه حالة: منتهي الصلاحية' }; %>
+                            <% const unreadCount=notifications.filter(note=> !note.isRead).length; %>
+                                <% const totalCount=notifications.length; %>
+                                    <% const formatDate=date=> new Date(date).toLocaleString('EG'); %>
+                                        <% const getMedicineId=note=> note.medicine && note.medicine._id ?
+                                            note.medicine._id : note.medicine; %>
+                                            
+                                            <% const getMedicineName=note=> {
+                                                if (!note.medicine) return '---';
+                                                if (note.medicine.medisenc) return note.medicine.medisenc.medName_en ||
+                                                note.medicine.medisenc.medName_ar || '---';
+                                                return note.medicine.medName_en || note.medicine.medName_ar || '---';
+                                                } %>
+
+                                                <div class="layout-two-col">
+                                                    <div class="main-col" style="width: 73%;">
+
+                                                        <div class="page-toolbar"
+                                                            style="position: sticky;top: 85px;z-index: 5555555555;">
+                                                            <div class="filters">
+
+                                                                <a href="/pharmacy_dashbord/<%= pharmacy._id %>/notifications?key=today_note"
+                                                                    class="chip <%= key === 'today_note' ? 'chip--active' : '' %>">اليوم</a>
+                                                                <a href="/pharmacy_dashbord/<%= pharmacy._id %>/notifications?key=system_note"
+                                                                    class="chip <%= key === 'system_note' ? 'chip--active' : '' %>">تنبيهات
+                                                                    النظام</a>
+                                                                <a href="/pharmacy_dashbord/<%= pharmacy._id %>/notifications?key=status_note"
+                                                                    class="chip <%=     key === 'status_note' ? 'chip--active' : '' %>">تنبيهات
+                                                                    الحالة</a>
+                                                                <a href="/pharmacy_dashbord/<%= pharmacy._id %>/notifications?key=all_note"
+                                                                    class="chip <%= key === 'all_note' ? 'chip--active' : '' %>">الكل</a>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="notifications-list">
+                                                            <% if (!notifications.length) { %>
+                                                                <div class="empty-notification">
+                                                                    <i class="fa-regular fa-bell-slash"></i>
+                                                                    <p>لا توجد إشعارات حالياً</p>
+                                                                </div>
+                                                                <% } else { %>
+                                                                    <% notifications.forEach(note=> { %>
+                                                                        <div class="notification-wrapper"
+                                                                            data-note-id="<%= note._id %>">
+                                                                            <div class="xmark-container">
+                                                                                <% if(note.source==='SYSTEM' ){ %>
+                                                                                    <button type="button" class="xmark"
+                                                                                        data-note-id="<%= note._id %>">
+                                                                                        <i
+                                                                                            class="fa-solid fa-xmark"></i>
+                                                                                    </button>
+                                                                                    <% } %>
+                                                                            </div>
+
+                                                                            <a href="/med_details/<%= note.medicine._id %>?read=true"
+                                                                                class="notification-card <%= ['ADDED','UPDATED','DELETED'].includes(note.type) ? 'system-card' : '' %>
+                                                                        <%= note.type === 'LOW_STOCK' ? 'low-stock-card' : '' %>
+                                                                        <%= note.type === 'UNAVAILABLE' ? 'unavailable-card' : '' %>
+                                                                        <%= note.type === 'EXPIRED' ? 'expired-card' : '' %>">
+                                                                                <div class="notification-icon">
+                                                                                    <% if (note.type==='ADDED' ) { %>
+                                                                                        <i class="fa-solid fa-plus"></i>
+                                                                                        <% } else if
+                                                                                            (note.type==='UPDATED' ) {
+                                                                                            %>
+                                                                                            <i
+                                                                                                class="fa-solid fa-pen"></i>
+                                                                                            <% } else if
+                                                                                                (note.type==='DELETED' )
+                                                                                                { %>
+                                                                                                <i
+                                                                                                    class="fa-solid fa-trash"></i>
+                                                                                                <% } else
+                                                                                                    if(note.type==='LOW_STOCK'
+                                                                                                    ) { %>
+                                                                                                    <i
+                                                                                                        class="fa-solid fa-arrow-trend-down"></i>
+                                                                                                    <% } else if
+                                                                                                        (note.type==='UNAVAILABLE'
+                                                                                                        ) { %>
+                                                                                                        <i
+                                                                                                            class="fa-solid fa-ban"></i>
+                                                                                                        <% } else if
+                                                                                                            (note.type==='EXPIRED'
+                                                                                                            ) { %>
+                                                                                                            <i
+                                                                                                                class="fa-solid fa-calendar-xmark"></i>
+                                                                                                            <% } %>
+                                                                                </div>
+
+                                                                                <div class="notification-content">
+                                                                                    <div class="notification-top"><span
+                                                                                            class="notification-type">
+                                                                                            <%= labels[note.type] %>
+                                                                                        </span></div>
+                                                                                    <div class="notification-message">
+                                                                                        <%= note.message %>
+                                                                                    </div>
+                                                                                    <div class="notification-bottom">
+                                                                                        <span class="medicine-name">
+                                                                                            <i
+                                                                                                class="fa-solid fa-capsules"></i>
+                                                                                            <%= getMedicineName(note) %>
+                                                                                        </span>
+                                                                                        <span class="notification-time">
+                                                                                            <%= formatDate(note.createdAt)
+                                                                                                %>
+                                                                                        </span>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </a>
+                                                                        </div>
+                                                                    <% }) %>
+                                                                <% } %>
+                                                        </div>
+                                                    </div>
+
+                                                    <div style="width: 25%;">
+                                                        <aside class="side-col"
+                                                            style="position: sticky; top: 85px;z-index: 5555555555;">
+                                                            <div class="card card--small">
+                                                                <div class="card-header">
+                                                                    <h4 class="card-title">إجراءات سريعة</h4>
+                                                                </div>
+                                                                <div class="card-body">
+                                                                    <ul class="quick-actions">
+                                                                        <li class="sidePr">
+                                                                            <a href="/pharmacy_dashbord/<%= pharmacy._id %>/notifications/selectAllReaded">
+                                                                                <i class="fa-solid fa-check-double"></i>
+                                                                                تحديد الكل كمقروء
+                                                                            </a>
+                                                                        </li>
+                                                                        <li class="sidePr">
+                                                                            <a href="/pharmacy_dashbord/<%= pharmacy._id %>/notifications/deleteReaded" id="deleteAllReaded" class="delete-readed">
+                                                                                <i class="fa-solid fa-trash"></i> حذف
+                                                                                التنبيهات
+                                                                                المقروءة
+                                                                            </a>
+                                                                        </li>
+                                                                    </ul>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="card card--small">
+                                                                <div class="card-header">
+                                                                    <h4 class="card-title">إحصاءات التنبيهات</h4>
+                                                                </div>
+                                                                <div class="card-body">
+                                                                    <div class="stat-list">
+                                                                        <div class="stat-item"><span class="stat-count">
+                                                                                <%= system_note.length +
+                                                                                    status_note.length %>
+                                                                            </span><span>إجمالي</span>
+                                                                        </div>
+                                                                        <div class="stat-item"><span class="stat-count">
+                                                                                <%= today_note.length %>
+                                                                            </span><span>اليوم</span>
+                                                                        </div>
+                                                                        <div class="stat-item"><span class="stat-count">
+                                                                                <%= system_note.length %>
+                                                                            </span><span>تنبيهات النظام</span>
+                                                                        </div>
+                                                                        <div class="stat-item"><span class="stat-count">
+                                                                                <%= status_note.length %>
+                                                                            </span><span>تنبيهات الحالة</span>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </aside>
+                                                    </div>
+                                                </div>
+
+                    </section>
+                </div>
+
+        </div>
+
+
+
+        <script>
+
+            document.getElementById('deleteAllReaded').addEventListener('click', async function (event) {
+                event.preventDefault();
+                if (!confirm('هل أنت متأكد أنك تريد حذف جميع التنبيهات المقروءة؟')) return;
+
+                const pharmacyId = '<%= pharmacy._id %>';
+
+                try {
+                    const response = await fetch(`/pharmacy_dashbord/${pharmacyId}/notifications/deleteReaded`, {
+                        method: 'GET',
+                        headers: {
+                            'Accept': 'application/json',
+                            'Content-Type': 'application/json'
+                        }
+                    });
+
+                    const data = await response.json();
+                    if (response.ok && data.success) {
+                        location.reload();
+                    } else {
+                        console.error('Failed to delete read notifications', data.message);
+                    }
+                } catch (error) {
+                    console.error('Delete read notifications error', error);
+                }
+            });
+        
+            
+            document.addEventListener('click', async function (event) {
+                const button = event.target.closest('.xmark');
+                if (!button) return;
+                event.preventDefault();
+
+                const noteId = button.dataset.noteId;
+                if (!noteId) return;
+
+                const wrapper = button.closest('.notification-wrapper');
+                const pharmacyId = '<%= pharmacy._id %>';
+
+                try {
+                    const response = await fetch(`/pharmacy_dashbord/${pharmacyId}/notifications/${noteId}`, {
+                        method: 'DELETE',
+                        headers: {
+                            'Accept': 'application/json',
+                            'Content-Type': 'application/json'
+                        }
+                    });
+
+                    const data = await response.json();
+                    if (response.ok && data.success) {
+                        if (wrapper) wrapper.remove();
+                    } else {
+                        console.error('Failed to delete notification', data.message);
+                    }
+                } catch (error) {
+                    console.error('Delete notification error', error);
+                }
+            });
+        </script>
+</body>
+
+</html>

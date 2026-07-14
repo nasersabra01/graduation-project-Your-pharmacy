@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فئات الأدوية</title>
+
+    <!-- Libraries -->
+    <link rel="stylesheet" href="/Libraries/fontawesome/css/all.min.css"> <!-- fontawesome css file -->
+    <link rel="stylesheet" href="/Libraries/bootstrap/css/bootstrap.rtl.min.css"> <!-- bootstrap css min file -->
+
+    <!-- css files -->
+    <link rel="stylesheet" href="/css/index.css"> <!-- homeSite css -->
+    <link rel="stylesheet" href="/css/serBar.css"> <!-- serBar css -->
+    <link rel="stylesheet" href="/css/navbar.css"> <!-- nav bar css -->
+    <link rel="stylesheet" href="/css/categories.css"> <!-- nav bar css -->
+    <link rel="stylesheet" href="/css/doUhave.css"> <!-- doUhave css -->
+    <link rel="stylesheet" href="/css/disclaimer.css"> <!-- disclaimer css -->
+    <link rel="stylesheet" href="/css/footer.css"> <!-- footer css -->
+
+</head>
+
+<body>
+    <%- include('../components/nav.ejs') %><!-- nav bar -->
+
+        <div class="containert">
+            <section class="categoriesSection my-4">
+                <div class="categoriesHeader">
+                    <div class="part-header">
+                        <h2 class="section-title"><i style="margin-left: 12px;" class="fa-solid fa-layer-group"></i>كل
+                            الأقسام </h2>
+                        <p class="text-muted fs-6 mt-2">اختر القسم المناسب للعثور على الأدوية والمنتجات المتوفرة في
+                            صيدليات غزة.</p>
+                    </div>
+                    <a href="#" class="showAllBtn">
+                        28 قسم
+                    </a>
+                </div>
+
+
+
+                <div class="mt-3 mb-4 serBarCat">
+                    <div class="row justify-content-center">
+                        <div class="col-md-8">
+                            <div class="search-box d-flex align-items-center">
+
+                                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+
+                                <input type="text" class="form-control search-input" placeholder=" ابحث عن قسم...">
+
+                                <button class="search-btn">
+                                    بحث
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cateContainer">
+                    <div class="row g-3">
+                        <div class="col-6 col-md-3">
+                            <div class="poster-card">
+                                <img src="/images/categoriesImg/ألم وإلتهاب.webp" alt="poster">
+                                <a class="">عرض الأدوية</a>
+                                <div class="cardText">
+                                    <h6>أدوية الألم والالتهاب</h6>
+                                    <span>542 منتج</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-md-3">
+                            <div class="poster-card">
+                                <img src="/images/categoriesImg/امراض الجهاز الهضمي.jpg" alt="poster">
+                                <a class="">عرض الأدوية</a>
+                                <div class="cardText">
+                                    <h6>امراض الجهاز الهضمي</h6>
+                                    <span>321 منتج</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-md-3">
+                            <div class="poster-card">
+                                <img src="/images/categoriesImg/امراض القلب وضغط الدم.jpg" alt="poster">
+                                <a class="">عرض الأدوية</a>
+                                <div class="cardText">
+                                    <h6>امراض القلب وضغط الدم</h6>
+                                    <span>18 منتج</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-md-3">
+                            <div class="poster-card">
+                                <img src="/images/categoriesImg/مرض السكري.webp" alt="poster">
+                                <a class="">عرض الأدوية</a>
+                                <div class="cardText">
+                                    <h6>مرض السكري</h6>
+                                    <span>200 منتج</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="cateContainer">
+                    <div class="row g-3">
+                        <div class="col-6 col-md-3">
+                            <div class="poster-card">
+                                <img src="/images/categoriesImg/منتجات اطفال.jfif" alt="poster">
+                                <a class="">عرض الأدوية</a>
+                                <div class="cardText">
+                                    <h6>منتجات اطفال</h6>
+                                    <span>27 منتج</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-md-3">
+                            <div class="poster-card">
+                                <img src="/images/categoriesImg/العناية بالبشرة.jfif" alt="poster">
+                                <a class="">عرض الأدوية</a>
+                                <div class="cardText">
+                                    <h6>العناية بالبشرة</h6>
+                                    <span>452 منتج</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-md-3">
+                            <div class="poster-card">
+                                <img src="/images/categoriesImg/برد وأنفلونزا.jfif" alt="poster">
+                                <a class="">عرض الأدوية</a>
+                                <div class="cardText">
+                                    <h6>برد وأنفلونزا.</h6>
+                                    <span>210 منتج</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-md-3">
+                            <div class="poster-card">
+                                <img src="/images/categoriesImg/فيتامينات ومكملات.jfif" alt="poster">
+                                <a class="">عرض الأدوية</a>
+                                <div class="cardText">
+                                    <h6>فيتامينات ومكملات</h6>
+                                    <span>48 منتج</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="cateContainer">
+                    <div class="row g-3">
+                        <div class="col-6 col-md-3">
+                            <div class="poster-card">
+                                <img src="/images/categoriesImg/ألم وإلتهاب.webp" alt="poster">
+                                <a class="">عرض الأدوية</a>
+                                <div class="cardText">
+                                    <h6>أدوية الألم والالتهاب</h6>
+                                    <span>542 منتج</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-md-3">
+                            <div class="poster-card">
+                                <img src="/images/categoriesImg/امراض الجهاز الهضمي.jpg" alt="poster">
+                                <a class="">عرض الأدوية</a>
+                                <div class="cardText">
+                                    <h6>امراض الجهاز الهضمي</h6>
+                                    <span>321 منتج</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-md-3">
+                            <div class="poster-card">
+                                <img src="/images/categoriesImg/امراض القلب وضغط الدم.jpg" alt="poster">
+                                <a class="">عرض الأدوية</a>
+                                <div class="cardText">
+                                    <h6>امراض القلب وضغط الدم</h6>
+                                    <span>18 منتج</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-md-3">
+                            <div class="poster-card">
+                                <img src="/images/categoriesImg/مرض السكري.webp" alt="poster">
+                                <a class="">عرض الأدوية</a>
+                                <div class="cardText">
+                                    <h6>مرض السكري</h6>
+                                    <span>200 منتج</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="cateContainer">
+                    <div class="row g-3">
+                        <div class="col-6 col-md-3">
+                            <div class="poster-card">
+                                <img src="/images/categoriesImg/منتجات اطفال.jfif" alt="poster">
+                                <a class="">عرض الأدوية</a>
+                                <div class="cardText">
+                                    <h6>منتجات اطفال</h6>
+                                    <span>27 منتج</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-md-3">
+                            <div class="poster-card">
+                                <img src="/images/categoriesImg/العناية بالبشرة.jfif" alt="poster">
+                                <a class="">عرض الأدوية</a>
+                                <div class="cardText">
+                                    <h6>العناية بالبشرة</h6>
+                                    <span>452 منتج</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-md-3">
+                            <div class="poster-card">
+                                <img src="/images/categoriesImg/برد وأنفلونزا.jfif" alt="poster">
+                                <a class="">عرض الأدوية</a>
+                                <div class="cardText">
+                                    <h6>برد وأنفلونزا.</h6>
+                                    <span>210 منتج</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-md-3">
+                            <div class="poster-card">
+                                <img src="/images/categoriesImg/فيتامينات ومكملات.jfif" alt="poster">
+                                <a class="">عرض الأدوية</a>
+                                <div class="cardText">
+                                    <h6>فيتامينات ومكملات</h6>
+                                    <span>48 منتج</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="cateContainer">
+                    <div class="row g-3">
+                        <div class="col-6 col-md-3">
+                            <div class="poster-card">
+                                <img src="/images/categoriesImg/ألم وإلتهاب.webp" alt="poster">
+                                <a class="">عرض الأدوية</a>
+                                <div class="cardText">
+                                    <h6>أدوية الألم والالتهاب</h6>
+                                    <span>542 منتج</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-md-3">
+                            <div class="poster-card">
+                                <img src="/images/categoriesImg/امراض الجهاز الهضمي.jpg" alt="poster">
+                                <a class="">عرض الأدوية</a>
+                                <div class="cardText">
+                                    <h6>امراض الجهاز الهضمي</h6>
+                                    <span>321 منتج</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-md-3">
+                            <div class="poster-card">
+                                <img src="/images/categoriesImg/امراض القلب وضغط الدم.jpg" alt="poster">
+                                <a class="">عرض الأدوية</a>
+                                <div class="cardText">
+                                    <h6>امراض القلب وضغط الدم</h6>
+                                    <span>18 منتج</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-md-3">
+                            <div class="poster-card">
+                                <img src="/images/categoriesImg/مرض السكري.webp" alt="poster">
+                                <a class="">عرض الأدوية</a>
+                                <div class="cardText">
+                                    <h6>مرض السكري</h6>
+                                    <span>200 منتج</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="cateContainer">
+                    <div class="row g-3">
+                        <div class="col-6 col-md-3">
+                            <div class="poster-card">
+                                <img src="/images/categoriesImg/منتجات اطفال.jfif" alt="poster">
+                                <a class="">عرض الأدوية</a>
+                                <div class="cardText">
+                                    <h6>منتجات اطفال</h6>
+                                    <span>27 منتج</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-md-3">
+                            <div class="poster-card">
+                                <img src="/images/categoriesImg/العناية بالبشرة.jfif" alt="poster">
+                                <a class="">عرض الأدوية</a>
+                                <div class="cardText">
+                                    <h6>العناية بالبشرة</h6>
+                                    <span>452 منتج</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-md-3">
+                            <div class="poster-card">
+                                <img src="/images/categoriesImg/برد وأنفلونزا.jfif" alt="poster">
+                                <a class="">عرض الأدوية</a>
+                                <div class="cardText">
+                                    <h6>برد وأنفلونزا.</h6>
+                                    <span>210 منتج</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-md-3">
+                            <div class="poster-card">
+                                <img src="/images/categoriesImg/فيتامينات ومكملات.jfif" alt="poster">
+                                <a class="">عرض الأدوية</a>
+                                <div class="cardText">
+                                    <h6>فيتامينات ومكملات</h6>
+                                    <span>48 منتج</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+
+
+            <%- include('../components/doUser.ejs') %> <!-- make an acount -->
+                <%- include('../components/doUhave.ejs') %> <!-- make an acount -->
+                    <%- include('../components/disclaimer.ejs') %> <!-- disclaimer section -->
+        </div>
+        <%- include('../components/footer.ejs') %> <!-- footer -->
+
+            <!-- Libraries -->
+            <script src="/Libraries/bootstrap/js/bootstrap.bundle.min.js"></script> <!-- bootstrap js min.js -->
+
+            <!-- js files -->
+            <script src="/js/navbar.js"></script> <!-- navbar js -->
+
+</body>
+
+</html>

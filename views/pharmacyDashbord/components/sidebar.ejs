@@ -1,0 +1,92 @@
+<aside class="sidebar" id="sidebar">
+
+    <!-- Logo + Pharmacy Name -->
+    <div class="sidebar-header">
+        <div class="sidebar-logo">
+            <div class="logo-icon"><i class="fa-solid fa-capsules"></i></div>
+            <div class="logo-text">
+                <span class="logo-title">
+                    <%= pharmacy.pharmName %>
+                </span>
+                <span class="logo-sub">لوحة التحكم</span>
+            </div>
+        </div>
+        <button class="sidebar-toggle" id="sidebarToggle">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sidebar-nav">
+        <div class="nav-group">
+            <a href="/pharmacy_dashbord/<%= pharmacy._id %>" class="nav-item active" data-page="overview">
+                <span class="nav-icon"><i class="fa-solid fa-chart-pie"></i></span>
+                <span class="nav-label">الرئيسية</span>
+            </a>
+            <a href="/pharmacy_dashbord/<%= pharmacy._id %>/notifications?key=today_note" class="nav-item"
+                data-page="alerts" id="alertsNavItem">
+                <span class="nav-icon"><i class="fa-solid fa-bell"></i></span>
+                <span class="nav-label">التنبيهات</span>
+                <span class="nav-badge note_num <%= notificationCount > 0 ? '' : 'note_h' %>" id="alertsBadge">
+                    <%= notificationCount> 0 ? notificationCount : '' %>
+                </span>
+            </a>
+        </div>
+
+        <div class="nav-group">
+            <span class="nav-group-label">الصيدلية</span>
+            <a href="/medicine_home/<%= pharmacy._id %>?key=avail" class="nav-item" data-page="inventory">
+                <span class="nav-icon"><i class="fa-solid fa-pills"></i></span>
+                <span class="nav-label">أدوية و منتجات</span>
+            </a>
+            <a href="/offers_home/<%= pharmacy._id %>?key=all" class="nav-item" data-page="inventory">
+                <span class="nav-icon"><i class="fa-solid fa-tag"></i></span>
+                <span class="nav-label">عروض</span>
+            </a>
+            <a href="/medicine_home/<%= pharmacy._id %>?key=all" class="nav-item" data-page="inventory">
+                <span class="nav-icon"><i class="fa-solid fa-lightbulb me-1"></i></span>
+                <span class="nav-label">نصائح وإرشادات</span>
+            </a>
+            <a href="#" class="nav-item" data-page="sales">
+                <span class="nav-icon"><i class="fa-solid fa-receipt"></i></span>
+                <span class="nav-label">المبيعات والفواتير</span>
+            </a>
+            <a href="#" class="nav-item" data-page="prescriptions">
+                <span class="nav-icon"><i class="fa-solid fa-file-medical"></i></span>
+                <span class="nav-label">الوصفات الطبية</span>
+            </a>
+        </div>
+
+        <div class="nav-group">
+            <span class="nav-group-label">الإدارة</span>
+            <a href="#" class="nav-item" data-page="suppliers">
+                <span class="nav-icon"><i class="fa-solid fa-truck"></i></span>
+                <span class="nav-label">الموردون</span>
+            </a>
+            <a href="#" class="nav-item" data-page="reports">
+                <span class="nav-icon"><i class="fa-solid fa-chart-line"></i></span>
+                <span class="nav-label">التقارير</span>
+            </a>
+            <a href="#" class="nav-item" data-page="staff">
+                <span class="nav-icon"><i class="fa-solid fa-user-tie"></i></span>
+                <span class="nav-label">الموظفون</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Sidebar Footer -->
+    <div class="sidebar-footer">
+        <a href="#" class="nav-item" data-page="settings">
+            <span class="nav-icon"><i class="fa-solid fa-gear"></i></span>
+            <span class="nav-label">الإعدادات</span>
+        </a>
+        <a href="/" class="nav-item" data-page="settings">
+            <span class="nav-icon"><i class="fa-solid fa-gear"></i></span>
+            <span class="nav-label">عودة إلى الموقع</span>
+        </a>
+        <a href="/logout" class="nav-item nav-item--logout">
+            <span class="nav-icon"><i class="fa-solid fa-arrow-right-from-bracket"></i></span>
+            <span class="nav-label">تسجيل الخروج</span>
+        </a>
+    </div>
+</aside>

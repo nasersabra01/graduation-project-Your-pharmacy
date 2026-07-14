@@ -1,0 +1,72 @@
+.pharmacy-cta {
+    margin: 60px 0;
+    padding: 40px 20px;
+    border-radius: var(--mainBorderRadius);
+    background: linear-gradient(135deg, #01AF8F, #2B3970);
+    color: #fff;
+}
+
+.pharmacy-cta-content {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+/* Icon */
+.cta-icon {
+    font-size: 48px;
+    opacity: 0.95;
+}
+
+.cta-text h2 {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.cta-text p {
+    font-size: 15px;
+    opacity: 0.9;
+    line-height: 1.7;
+    max-width: 420px;
+}
+
+.cta-btn {
+    background: #ffffff;
+    color: var(--secondColor);
+    padding: 12px 28px;
+    border-radius: var(--mainBorderRadius);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s ease;
+    white-space: nowrap;
+}
+
+.cta-btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .pharmacy-cta-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .cta-icon {
+        font-size: 42px;
+    }
+
+    .cta-text h2 {
+        font-size: 20px;
+    }
+
+    .cta-text p {
+        font-size: 14px;
+    }
+}

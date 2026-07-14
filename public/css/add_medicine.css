@@ -1,0 +1,289 @@
+        .add-med-wrap {
+            padding: 1.5rem 1.75rem 3rem;
+            /* max-width: 860px; */
+        }
+
+        .form-card {
+            background: #fff;
+            border: 1px solid #e8e8f0;
+            border-radius: 12px;
+            margin-bottom: 1.1rem;
+            overflow: hidden;
+        }
+
+        .form-card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0.85rem 1.25rem;
+            border-bottom: 1px solid #f0f0f6;
+            background: #fafafa;
+        }
+
+        .form-card-header .section-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        .form-card-header h3 {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #555;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .form-card-body {
+            padding: 1.25rem 1.25rem;
+        }
+
+        /* ─── Field grid ─── */
+        .fg {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .fg-2 {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .fg-3 {
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+
+        .fg-1 {
+            grid-template-columns: 1fr;
+        }
+
+        /* ─── Field ─── */
+        .fld {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .fld label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #666;
+        }
+
+        .fld .req {
+            color: #e04040;
+            margin-left: 2px;
+        }
+
+        .fld input,
+        .fld select,
+        .fld textarea {
+            border: 1px solid #dde0ea;
+            border-radius: 7px;
+            padding: 8px 11px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            font-family: inherit;
+            background: #fff;
+            color: #1a1a2e;
+            outline: none;
+            width: 100%;
+            transition: border-color 0.15s, box-shadow 0.15s;
+            --webkit-appearance: none;
+        }
+
+        .fld input::placeholder,
+        .fld textarea::placeholder {
+            color: #b0b3c0;
+        }
+
+        .fld input:focus,
+        .fld select:focus,
+        .fld textarea:focus {
+            border-color: #6c63d6;
+            box-shadow: 0 0 0 3px rgba(108, 99, 214, 0.11);
+        }
+
+        .fld input.err {
+            border-color: #e04040;
+            background: #fff5f5;
+        }
+
+        .fld textarea {
+            resize: vertical;
+            min-height: 76px;
+            line-height: 1.6;
+        }
+
+        .fld .hint {
+            font-size: 0.7rem;
+            color: #b0b3c0;
+        }
+
+        /* ─── Unit input ─── */
+        .unit-wrap {
+            display: flex;
+        }
+
+        .unit-wrap input {
+            border-radius: 7px 0 0 7px;
+            border-left: none;
+        }
+
+        .unit-wrap select {
+            border-radius: 0 7px 7px 0;
+            border-right: 1px solid #dde0ea;
+            width: auto;
+            min-width: 72px;
+            background: #f6f6fb;
+            flex-shrink: 0;
+        }
+
+        /* ─── Badge picker ─── */
+        .badge-picker {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .bp-opt {
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            border: 1px solid #dde0ea;
+            cursor: pointer;
+            background: #fff;
+            color: #777;
+            transition: all 0.12s;
+            user-select: none;
+        }
+
+        .bp-opt:hover {
+            border-color: #9f9ae0;
+            color: #6c63d6;
+        }
+
+        .bp-opt.active {
+            background: #eeecfc;
+            border-color: #a9a5e8;
+            color: #4e46c0;
+            font-weight: 600;
+        }
+
+        /* ─── Toggle ─── */
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 13px;
+            border: 1px solid #dde0ea;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: background 0.12s;
+        }
+
+        .toggle-row:hover {
+            background: #fafafa;
+        }
+
+        .toggle-label {
+            font-size: 0.83rem;
+            color: #555;
+        }
+
+        .tog {
+            width: 36px;
+            height: 20px;
+            background: #d0d3de;
+            border-radius: 10px;
+            position: relative;
+            transition: background 0.2s;
+            flex-shrink: 0;
+        }
+
+        .tog::after {
+            content: '';
+            width: 14px;
+            height: 14px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 3px;
+            right: 3px;
+            transition: transform 0.2s;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+        }
+
+        .tog.on {
+            background: #6c63d6;
+        }
+
+        .tog.on::after {
+            transform: translateX(-16px);
+        }
+
+        /* ─── Actions bar ─── */
+        .form-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+            padding: 1rem 0 0.5rem;
+            border-top: 1px solid #f0f0f6;
+            margin-top: 0.3rem;
+        }
+
+        .btn-add {
+            padding: 9px 22px;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.15s;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .btn-save {
+            background: #6c63d6;
+            color: white;
+        }
+
+        .btn-save:hover {
+            background: #574ec4;
+        }
+
+        .btn-save:active {
+            transform: scale(0.98);
+        }
+
+        .btn-reset {
+            background: transparent;
+            color: #888;
+            border: 1px solid #dde0ea;
+        }
+
+        .btn-reset:hover {
+            background: #f5f5fb;
+        }
+
+        
+
+        @media (max-width: 620px) {
+
+            .fg-2,
+            .fg-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .add-med-wrap {
+                padding: 1rem;
+            }
+        }

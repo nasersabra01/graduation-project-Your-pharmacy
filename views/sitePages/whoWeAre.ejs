@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>من نحن</title>
+
+    <!-- Libraries -->
+    <link rel="stylesheet" href="/Libraries/fontawesome/css/all.min.css"> <!-- fontawesome css file -->
+    <link rel="stylesheet" href="/Libraries/bootstrap/css/bootstrap.rtl.min.css"> <!-- bootstrap css min file -->
+
+    <!-- css files -->
+    <link rel="stylesheet" href="/css/index.css"> <!-- homeSite css -->
+    <link rel="stylesheet" href="/css/navbar.css"> <!-- nav bar css -->
+    <link rel="stylesheet" href="/css/whoWeAre.css"> <!--whoWeAre css -->
+    <link rel="stylesheet" href="/css/footer.css"> <!-- footer css -->
+</head>
+
+<body>
+    <%- include('../components/nav.ejs') %><!-- nav bar -->
+
+        <section class="about-hero">
+            <div class="container">
+                            <div class="notes" style="
+                position: fixed;
+                background-color: rgba(245, 9, 9, 0.596);
+                padding: 10px 15px;
+                border-radius: 8px;
+                top: 200px;
+                left: 0;
+                z-index: 8888888888;
+                ">
+                <a style="color: white;font-weight: bold;" href="/viewNotes">ملاحظات للتطوير</a>
+            </div>
+                <div class="row align-items-center">
+
+                    <div class="col-lg-6 text-white">
+                        <h1>من نحن</h1>
+                        <p class="lead">
+                            منصة صيدلانية رقمية تهدف إلى توفير الأدوية
+                            والخدمات الصيدلانية بطريقة آمنة وموثوقة.
+                        </p>
+                        <a href="/contact" class="btn btn-accent">تواصل معنا</a>
+                    </div>
+
+                    <!-- <div class="col-lg-6 text-center">
+                        <img src="/images/etactics-inc-PD8sqLM0Xq8-unsplash.jpg" class="img-fluid hero-img" alt="Pharmacy">
+                    </div> -->
+
+                </div>
+            </div>
+        </section>
+
+        <section class="about-info py-5">
+            <div class="container">
+                <div class="row align-items-center g-5">
+
+                    <div class="col-lg-6">
+                        <img src="images/pharmacy-team.jpg" class="img-fluid rounded-4 shadow" alt="Pharmacy Team">
+                    </div>
+
+                    <div class="col-lg-6">
+                        <h2>رسالتنا</h2>
+                        <p>
+                            نعمل على ربط المرضى بصيدليات مرخّصة
+                            وكوادر صيدلانية مؤهلة، مع الالتزام
+                            بأعلى معايير الجودة والسلامة.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="services py-5">
+            <div class="container">
+                <h2 class="text-center mb-5">ماذا نقدم؟</h2>
+
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="service-card">
+                            <img src="images/icon-pharmacy.svg">
+                            <h5>صيدليات مرخّصة</h5>
+                            <p>نتعامل مع صيدليات معتمدة فقط</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                        <div class="service-card">
+                            <img src="images/icon-doctor.svg">
+                            <h5>إشراف مختص</h5>
+                            <p>معلومات دقيقة من صيدلانيين</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                        <div class="service-card">
+                            <img src="images/icon-delivery.svg">
+                            <h5>توصيل آمن</h5>
+                            <p>حماية جودة الدواء</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                        <div class="service-card">
+                            <img src="images/icon-security.svg">
+                            <h5>خصوصية</h5>
+                            <p>أمان بيانات المستخدم</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+
+
+
+        <%- include('../components/footer.ejs') %> <!-- footer -->
+
+            <!-- Libraries -->
+            <script src="/Libraries/bootstrap/js/bootstrap.bundle.min.js"></script> <!-- bootstrap js min.js -->
+
+            <!-- js files -->
+            <script src="/js/navbar.js"></script> <!-- navbar js -->
+
+</body>
+
+</html>

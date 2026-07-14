@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+        <%= page %>
+    </title>
+    <link rel="stylesheet" href="/Libraries/fontawesome/css/all.min.css"> <!-- fontawesome css file -->
+    <link rel="stylesheet" href="/Libraries/bootstrap/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="/css/pharmcyDashbord.css">
+    <link rel="stylesheet" href="/css/add_medicine.css">
+</head>
+
+<body>
+    <%- include('../components/sidebar.ejs') %>
+
+        <div class="main-wrapper" id="mainWrapper">
+            <%- include('../components/topBar.ejs') %>
+                <!-- <div id="errorMsg"></div> -->
+                <div class="content-area">
+                    <div class="add-med-wrap">
+                        <form id="add_med_form">
+                            <div class="form-card">
+                                <div class="form-card-header">
+                                    <div class="section-icon" style="background:#eeecfc; color:#6c63d6;">
+                                        <i class="fa-solid fa-pills"></i>
+                                    </div>
+                                    <h3>المعلومات الأساسية</h3>
+
+                                </div>
+                                <div class="form-card-body">
+                                    <div class="fg fg-2">
+                                        <div class="fld">
+                                            <label>اسم الدواء (عربي) <span class="req">*</span></label>
+                                            <input type="text" class="form-control" name="medName_ar" id="name_ar" required
+                                                placeholder="مثال: أموكسيسيلين" />
+                                        </div>
+                                        <div class="fld">
+                                            <label>اسم الدواء (إنجليزي) <span class="req">*</span></label>
+                                            <input type="text" class="form-control" name="medName_en" id="name_en" required
+                                                placeholder="Amoxicillin" dir="ltr" />
+
+                                            <!-- <input type="text" id="medicine_input" placeholder="ابحث عن دواء">
+                                            <div id="suggestions"></div> -->
+
+
+                                        </div>
+                                        <div class="fld">
+                                            <label>المادة الفعّالة</label>
+                                            <input type="text" id="active" name="active_ingredient"
+                                                placeholder="مثال: أموكسيسيلين ثلاثي الماء" />
+                                        </div>
+                                        <div class="fld">
+                                            <label>الفئة العلاجية <span class="req">*</span></label>
+                                            <select id="category" class="form-control" name="category" required>
+                                                <option value="">اختر الفئة...</option>
+                                                <option>مضادات حيوية</option>
+                                                <option>مسكنات ألم</option>
+                                                <option>أدوية ضغط الدم</option>
+                                                <option>أدوية السكري</option>
+                                                <option>مضادات التهاب</option>
+                                                <option>فيتامينات ومكملات</option>
+                                                <option>أدوية الجهاز الهضمي</option>
+                                                <option>أدوية الجهاز التنفسي</option>
+                                                <option>أخرى</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ── Card 2: Form & Dose ── -->
+                            <div class="form-card">
+                                <div class="form-card-header">
+                                    <div class="section-icon" style="background:#e6f9f3; color:#1a9e76;">
+                                        <i class="fa-solid fa-syringe"></i>
+                                    </div>
+                                    <h3>الشكل والجرعة</h3>
+                                </div>
+                                <div class="form-card-body" style="display:flex;flex-direction:column;gap:1.1rem;">
+
+                                    <div class="fg fg-3">
+                                        <div class="fld">
+                                            <label>شكل الدواء <span class="req">*</span></label>
+                                            <select class="badge-picker" id="form-type" name="med_form" required>
+                                                <option class="bp-opt active" value="أقراص">أقراص</option>
+                                                <option class="bp-opt" value="كبسولات">كبسولات</option>
+                                                <option class="bp-opt" value="شراب">شراب</option>
+                                                <option class="bp-opt" value="حقن">حقن</option>
+                                                <option class="bp-opt" value="مرهم">مرهم</option>
+                                                <option class="bp-opt" value="قطرات">قطرات</option>
+                                                <option class="bp-opt" value="لصقة">لصقة</option>
+                                                <option class="bp-opt" value="تحاميل">تحاميل</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="fld">
+                                            <label>تركيز الجرعة <span class="req">*</span></label>
+                                            <div class="unit-wrap">
+                                                <input type="number" class="form-control" name="concentration"
+                                                    id="dose_val" placeholder="500" min="0" required />
+                                                <select id="dose_unit" class="form-control" name="mg" required>
+                                                    <option value="mg">mg</option>
+                                                    <option value="mcg">mcg</option>
+                                                    <option value="g">g</option>
+                                                    <option value="ml">ml</option>
+                                                    <option value="IU">IU</option>
+                                                    <option value="%">%</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="fld">
+                                            <label>وحدات في العبوة</label>
+                                            <input type="number" name="units" id="units_count" placeholder="20"
+                                                min="1" />
+                                            <span class="hint">حبة / كبسولة / مل</span>
+                                        </div>
+                                    </div>
+                                    <div class="toggle-row" name="need_dec" onclick="togglePrescription()">
+                                        <span class="toggle-label"><i class="fa-solid fa-file-prescription"
+                                                style="margin-left:7px;color:#6c63d6;"></i>يحتاج وصفة طبية <span
+                                                style="color: red;font-size: 16px;" class="req">*</span></span>
+                                        <div class="tog" id="prescription-toggle"></div>
+                                    </div>
+                                    <input type="hidden" name="need_prescription" id="need_pre_val" value="false">
+                                </div>
+                            </div>
+
+                            <!-- ── Card 3: Stock & Price ── -->
+                            <div class="form-card">
+                                <div class="form-card-header">
+                                    <div class="section-icon" style="background:#fff8e6; color:#c07a10;">
+                                        <i class="fa-solid fa-boxes-stacked"></i>
+                                    </div>
+                                    <h3>المخزون والسعر</h3>
+                                </div>
+                                <div class="form-card-body">
+                                    <div class="fg fg-3">
+                                        <div class="fld">
+                                            <label>سعر البيع (₪) <span class="req">*</span></label>
+                                            <input type="number" class="form-control" name="selling_price"
+                                                id="selling_price" placeholder="0.00" min="0" step="0.01" dir="ltr" required />
+                                        </div>
+                                        <div class="fld">
+                                            <label>سعر التكلفة (₪)</label>
+                                            <input type="number" class="form-control" name="wholesale_price"
+                                                id="wholesale_price" placeholder="0.00" min="0" step="0.01" dir="ltr" />
+                                        </div>
+                                        <div class="fld">
+                                            <label>الكمية الحالية <span class="req">*</span></label>
+                                            <input type="number" class="form-control" name="quantity" id="stock_qty"
+                                                placeholder="0" min="0" required />
+                                        </div>
+                                        <div class="fld">
+                                            <label>الحد الأدنى للتنبيه <span class="req">*</span></label>
+                                            <input type="number" class="form-control" name="alert_limit" id="stock_min"
+                                                placeholder="10" min="0" required />
+                                            <span class="hint">ينبّه عند الوصول لهذا الرقم</span>
+                                        </div>
+                                        <div class="fld">
+                                            <label>تاريخ انتهاء الصلاحية <span class="req">*</span></label>
+                                            <input type="date" class="form-control" name="exp_date" id="expiry" required />
+                                        </div>
+                                        <div class="fld">
+                                            <label>بلد المنشأ <span class="req">*</span></label>
+                                            <input type="text" class="form-control" name="origin_country" id="origin" required
+                                                placeholder="مثال: الأردن" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ── Card 4: Notes ── -->
+                            <div class="form-card">
+                                <div class="form-card-header">
+                                    <div class="section-icon" style="background:#fdf0f5; color:#c0336a;">
+                                        <i class="fa-solid fa-note-sticky"></i>
+                                    </div>
+                                    <h3>ملاحظات وتعليمات</h3>
+                                </div>
+                                <div class="form-card-body">
+                                    <div class="fg fg-1">
+                                        <div class="fld">
+                                            <label>تعليمات الاستخدام <span class="req">*</span></label>
+                                            <textarea id="instructions" class="form-control" name="use_instructions" required
+                                                placeholder="مثال: يؤخذ مع الطعام، مرتين يومياً..."></textarea>
+                                        </div>
+                                        <div class="fld">
+                                            <label>موانع الاستخدام / آثار جانبية <span class="req">*</span></label>
+                                            <textarea id="contraindications" class="form-control" name="side_effects" required
+                                                placeholder="مثال: لا يُستخدم في حالة الحساسية من البنسلين..."></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ── Actions ── -->
+                            <div class="form-actions">
+                                <button type="button" class="btn-add btn-reset" onclick="resetForm()">
+                                    <i class="fa-solid fa-rotate-left"></i> مسح الحقول
+                                </button>
+                                <button type="submit" class="btn-add btn-save">
+                                    <i class="fa-solid fa-floppy-disk"></i> حفظ الدواء
+                                </button>
+                            </div>
+                        </form>
+
+
+                    </div>
+                </div>
+        </div>
+
+        <!-- Toast -->
+        <div style="background-color: rgba(233, 50, 50, 0.912);" class="med-toast" id="errorMsg">
+        </div>
+
+        <script src="/Libraries/bootstrap/js/bootstrap.bundle.min.js"></script>
+        <!-- <script src="/js/add_med.js"></script> -->
+        <script src="/js/pharmDashdord.js"></script>
+
+        <script>
+            const ph_id = '<%= pharmacy._id %>';
+
+            let prescriptionOn = false;
+            function togglePrescription() {
+                prescriptionOn = !prescriptionOn;
+                document.getElementById('prescription-toggle').classList.toggle('on', prescriptionOn);
+                document.getElementById('need_pre_val').value = prescriptionOn;
+            }
+
+            function showToast() {
+                window.scrollTo({ left: 0, top: 0, behavior: `smooth` });
+                const t = document.getElementById('errorMsg');
+                t.classList.add('show');
+                setTimeout(() => t.classList.remove('show'), 3000);
+            }
+
+            function resetForm() {
+                window.scrollTo({ left: 0, top: 0, behavior: `smooth` });
+                document.querySelectorAll('.add-med-wrap input, .add-med-wrap select, .add-med-wrap textarea').forEach(el => {
+                    el.value = '';
+                    el.classList.remove('err');
+                });
+                document.querySelectorAll('#form-type .bp-opt').forEach((b, i) => b.classList.toggle('active', i === 0));
+                document.getElementById('form-type').selectedIndex = 0;
+                prescriptionOn = false;
+                document.getElementById('prescription-toggle').classList.remove('on');
+                document.getElementById('need_pre_val').value = 'false';
+            }
+
+            document.getElementById('add_med_form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const btn = document.querySelector('.btn-save');
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري الحفظ...';
+
+                const formData = new FormData(e.target);
+
+                const data = {
+                    medName_ar: formData.get('medName_ar'),
+                    medName_en: formData.get('medName_en'),
+                    active_ingredient: formData.get('active_ingredient'),
+                    category: formData.get('category'),
+                    med_form: formData.get('med_form'),
+                    concentration: formData.get('concentration'),
+                    mg: formData.get('mg'),
+                    units: formData.get('units'),
+                    need_prescription: formData.get('need_prescription'),
+                    selling_price: formData.get('selling_price'),
+                    wholesale_price: formData.get('wholesale_price'),
+                    quantity: formData.get('quantity'),
+                    alert_limit: formData.get('alert_limit'),
+                    exp_date: formData.get('exp_date'),
+                    origin_country: formData.get('origin_country'),
+                    use_instructions: formData.get('use_instructions'),
+                    side_effects: formData.get('side_effects'),
+                };
+
+                try {
+                    const res = await fetch(`/add_medicine/${ph_id}`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(data)
+                    });
+
+                    const result = await res.json();
+
+                    if (!result.success) {
+                        document.getElementById('errorMsg').textContent = result.msg || 'حدث خطأ أثناء حفظ الدواء.';
+                        showToast();
+                        btn.disabled = false;
+                        btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> حفظ الدواء';
+                        return;
+                    }
+
+                    window.location.href = result.redirect;
+                } catch (error) {
+                    document.getElementById('errorMsg').textContent = 'فشل الاتصال بالسيرفر. حاول مرة أخرى.';
+                    showToast();
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> حفظ الدواء';
+                }
+            });
+        </script>
+
+        <!-- <script>
+            const input = document.getElementById('medicine_input');
+            const box = document.getElementById('suggestions');
+
+            let timeout;
+
+            input.addEventListener('input', () => {
+
+                clearTimeout(timeout);
+
+                timeout = setTimeout(async () => {
+
+                    const value = input.value;
+
+                    if (value.length < 2) {
+                        box.innerHTML = '';
+                        return;
+                    }
+
+                    const res = await fetch(`/api/medicines/search?name=${value}`);
+                    const data = await res.json();
+
+                    box.innerHTML = '';
+
+                    data.forEach(med => {
+                        const div = document.createElement('div');
+                        div.classList.add('item');
+
+                    div.innerHTML = `
+                        <b>${med.brand_name}</b><br>
+                        <small>${med.generic_name || ''}</small>
+                    `;
+
+                        div.onclick = () => {
+                            input.value = med.brand_name;
+                            box.innerHTML = '';
+                        };
+
+                        box.appendChild(div);
+                    });
+
+                }, 400); // debounce
+
+            });
+        </script> -->
+</body>
+
+</html>

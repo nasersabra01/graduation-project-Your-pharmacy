@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كل الصيدليات</title>
+
+    <!-- Libraries -->
+    <link rel="stylesheet" href="/Libraries/fontawesome/css/all.min.css"> <!-- fontawesome css file -->
+    <link rel="stylesheet" href="/Libraries/bootstrap/css/bootstrap.rtl.min.css"> <!-- bootstrap css min file -->
+
+    <!-- css files -->
+    <link rel="stylesheet" href="/css/index.css"> <!-- homeSite css -->
+    <link rel="stylesheet" href="/css/serBar.css"> <!-- serBar css -->
+    <link rel="stylesheet" href="/css/navbar.css"> <!-- nav bar css -->
+    <link rel="stylesheet" href="/css/categories.css"> <!-- nav bar css -->
+    <link rel="stylesheet" href="/css/doUhave.css"> <!-- doUhave css -->
+    <link rel="stylesheet" href="/css/disclaimer.css"> <!-- disclaimer css -->
+    <link rel="stylesheet" href="/css/footer.css"> <!-- footer css -->
+</head>
+
+<body>
+    <%- include('../components/nav.ejs') %><!-- nav bar -->
+
+        <div class="containert">
+
+
+            <section class="categoriesSection my-4">
+                <div class="categoriesHeader">
+                    <div class="part-header">
+                        <h2 class="section-title"><i style="margin-left: 12px;" class="fa-solid fa-border-all"></i>كل
+                            الصيدليات </h2>
+                        <p class="text-muted fs-6 mt-2">اختر الصيدلية المناسبة للعثور على الأدوية والمنتجات المتوفرة في
+                            صيدليات غزة.</p>
+                    </div>
+                    <a href="#" class="showAllBtn">
+                        28 قسم
+                    </a>
+                </div>
+
+
+                <div class="mt-3 mb-4 serBarCat">
+                    <div class="row justify-content-center">
+                        <div class="col-md-8">
+                            <div class="search-box d-flex align-items-center">
+
+                                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+
+                                <input type="text" class="form-control search-input" placeholder=" ابحث عن صيدلية...">
+
+                                <button class="search-btn">
+                                    بحث
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="cateContainer">
+
+
+
+                    <div class="row mb-3 g-3 d-flex align-items-center">
+                        <% pharms.forEach(ph=> { %>
+                            <div class="pharmacy-card m-1">
+                                <div class="h-Card d-flex justify-content-between align-items-center">
+                                    <div class="nam">
+                                        <div class="parmName" title="الإنتقال إلى صفحة الصيدلية">
+                                            <a href="/pharmPage/<%= ph._id %>">
+                                                <%= ph.pharmName %>
+                                            </a>
+                                        </div>
+                                        <div class="rating">
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-regular fa-star"></i>
+                                        </div>
+                                    </div>
+                                    <p class="op" style="color: #01AF8F;">مفتوحة</p>
+                                </div>
+                                <div class="mm d-flex justify-content-between align-items-center mt-4">
+                                    <div class="lef ">
+                                        <p class="text-muted"><i class="fa-solid fa-location-dot"></i>
+                                            <%= ph.address %>
+                                        </p>
+                                        <p class="text-muted"><i class="fa-solid fa-clock"></i> 24 ساعة</p>
+                                    </div>
+
+                                    <div class="ri">
+                                        <p class="text-muted copyPhone" style="cursor: pointer; user-select: none;">
+                                            <i class="fa-solid fa-phone"></i>
+                                            <%= ph.phone %>
+                                        </p>
+                                        <a class="whats" style="color: #01AF8F; cursor: pointer;user-select: none;"><i
+                                                class="fa-solid fa-comment-dots"></i> واتساب</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <% }) %>
+
+
+                    </div>
+                </div>
+
+            </section>
+
+
+
+            <%- include('../components/doUser.ejs') %> <!-- make an acount -->
+                <%- include('../components/doUhave.ejs') %> <!-- make an acount -->
+                    <%- include('../components/disclaimer.ejs') %> <!-- disclaimer section -->
+        </div>
+        <%- include('../components/footer.ejs') %> <!-- footer -->
+
+            <!-- Libraries -->
+            <script src="/Libraries/bootstrap/js/bootstrap.bundle.min.js"></script> <!-- bootstrap js min.js -->
+
+            <!-- js files -->
+            <script src="/js/navbar.js"></script> <!-- navbar js -->
+
+</body>
+
+</html>

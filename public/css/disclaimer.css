@@ -1,0 +1,61 @@
+.disclaimer-section {
+    display: flex;
+    justify-content: center;
+}
+
+.disclaimer-box {
+    width: 100%;
+    max-width: 900px;
+    border: 1.5px solid #ff4d6d;
+    border-radius: 12px;
+    padding: 24px 28px;
+    text-align: center;
+}
+
+.disclaimer-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #ff4d6d;
+    margin-bottom: 10px;
+}
+
+.disclaimer-header i {
+    font-size: 18px;
+}
+
+.disclaimer-header h6 {
+    font-weight: 700;
+    margin: 0;
+}
+
+.disclaimer-text {
+    font-size: 14px;
+    color: #8b8b8b;
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+.disclaimer-link {
+    color: #ff4d6d;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.disclaimer-link:hover {
+    text-decoration: underline;
+    opacity: 0.8;
+}
+
+/* responsive */
+@media (max-width: 576px) {
+    .disclaimer-box {
+        padding: 20px 16px;
+    }
+
+    .disclaimer-text {
+        font-size: 13px;
+    }
+}

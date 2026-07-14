@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>لوحة التحكم - <%= pharmacy.pharmName %> </title>
+    <link rel="stylesheet" href="/Libraries/fontawesome/css/all.min.css"> <!-- fontawesome css file -->
+    <link rel="stylesheet" href="/css/pharmcyDashbord.css">
+
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <%- include('./components/sidebar.ejs') %>
+
+
+        <!-- MAIN CONTENT -->
+        <div class="main-wrapper" id="mainWrapper">
+
+            <!-- Top Bar -->
+            <%- include('./components/topBar.ejs') %>
+
+                <div class="content-area">
+
+                    <section class="page active" id="page-overview">
+
+                        <!-- KPI Cards -->
+                        <div class="kpi-grid">
+                            <div class="kpi-card kpi-card--green">
+                                <div class="kpi-icon"><i class="fa-solid fa-coins"></i></div>
+                                <div class="kpi-body">
+                                    <span class="kpi-label">مبيعات اليوم</span>
+                                    <span class="kpi-value">₪ 4,280</span>
+                                    <span class="kpi-change kpi-change--up"><i class="fa-solid fa-arrow-trend-up"></i>
+                                        +12% عن أمس</span>
+                                </div>
+                            </div>
+                            <div class="kpi-card kpi-card--blue">
+                                <div class="kpi-icon"><i class="fa-solid fa-file-invoice"></i></div>
+                                <div class="kpi-body">
+                                    <span class="kpi-label">فواتير اليوم</span>
+                                    <span class="kpi-value">63</span>
+                                    <span class="kpi-change kpi-change--up"><i class="fa-solid fa-arrow-trend-up"></i>
+                                        +8 عن أمس</span>
+                                </div>
+                            </div>
+                            <div class="kpi-card kpi-card--orange">
+                                <div class="kpi-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                                <div class="kpi-body">
+                                    <span class="kpi-label">مخزون منخفض</span>
+                                    <span class="kpi-value">13</span>
+                                    <span class="kpi-change kpi-change--warn">تحتاج طلب عاجل</span>
+                                </div>
+                            </div>
+                            <div class="kpi-card kpi-card--red">
+                                <div class="kpi-icon"><i class="fa-solid fa-calendar-xmark"></i></div>
+                                <div class="kpi-body">
+                                    <span class="kpi-label">منتهية الصلاحية</span>
+                                    <span class="kpi-value">7</span>
+                                    <span class="kpi-change kpi-change--danger">هذا الشهر</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Charts Row -->
+                        <div class="charts-row">
+                            <div class="card card--chart">
+                                <div class="card-header">
+                                    <h3 class="card-title">المبيعات — آخر 7 أيام</h3>
+                                    <div class="card-actions">
+                                        <button class="chip chip--active">أسبوع</button>
+                                        <button class="chip">شهر</button>
+                                    </div>
+                                </div>
+                                <div class="chart-container">
+                                    <div class="bar-chart" id="salesChart">
+                                        <div class="bar-col">
+                                            <div class="bar" style="--h:60%"></div><span>الأحد</span>
+                                        </div>
+                                        <div class="bar-col">
+                                            <div class="bar" style="--h:80%"></div><span>الاثنين</span>
+                                        </div>
+                                        <div class="bar-col">
+                                            <div class="bar" style="--h:55%"></div><span>الثلاثاء</span>
+                                        </div>
+                                        <div class="bar-col">
+                                            <div class="bar" style="--h:90%"></div><span>الأربعاء</span>
+                                        </div>
+                                        <div class="bar-col">
+                                            <div class="bar" style="--h:70%"></div><span>الخميس</span>
+                                        </div>
+                                        <div class="bar-col">
+                                            <div class="bar bar--today" style="--h:95%"></div><span>الجمعة</span>
+                                        </div>
+                                        <div class="bar-col">
+                                            <div class="bar" style="--h:40%"></div><span>السبت</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card card--list">
+                                <div class="card-header">
+                                    <h3 class="card-title">أكثر الأدوية مبيعاً</h3>
+                                    <a href="#" class="card-link">عرض الكل</a>
+                                </div>
+                                <ul class="top-meds-list">
+                                    <li class="top-med-item">
+                                        <span class="med-rank">01</span>
+                                        <div class="med-info"><span class="med-name">أموكسيسيلين 500mg</span>
+                                            <div class="med-bar-wrap">
+                                                <div class="med-bar" style="width:88%"></div>
+                                            </div>
+                                        </div>
+                                        <span class="med-revenue">₪340</span>
+                                    </li>
+                                    <li class="top-med-item">
+                                        <span class="med-rank">02</span>
+                                        <div class="med-info"><span class="med-name">باراسيتامول 1g</span>
+                                            <div class="med-bar-wrap">
+                                                <div class="med-bar" style="width:70%"></div>
+                                            </div>
+                                        </div>
+                                        <span class="med-revenue">₪210</span>
+                                    </li>
+                                    <li class="top-med-item">
+                                        <span class="med-rank">03</span>
+                                        <div class="med-info"><span class="med-name">أتورفاستاتين 20mg</span>
+                                            <div class="med-bar-wrap">
+                                                <div class="med-bar" style="width:55%"></div>
+                                            </div>
+                                        </div>
+                                        <span class="med-revenue">₪190</span>
+                                    </li>
+                                    <li class="top-med-item">
+                                        <span class="med-rank">04</span>
+                                        <div class="med-info"><span class="med-name">ميتفورمين 850mg</span>
+                                            <div class="med-bar-wrap">
+                                                <div class="med-bar" style="width:42%"></div>
+                                            </div>
+                                        </div>
+                                        <span class="med-revenue">₪140</span>
+                                    </li>
+                                    <li class="top-med-item">
+                                        <span class="med-rank">05</span>
+                                        <div class="med-info"><span class="med-name">فيتامين D3</span>
+                                            <div class="med-bar-wrap">
+                                                <div class="med-bar" style="width:30%"></div>
+                                            </div>
+                                        </div>
+                                        <span class="med-revenue">₪95</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Recent Transactions -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">آخر المبيعات</h3>
+                                <a href="#" class="card-link" data-page="sales">عرض الكل <i
+                                        class="fa-solid fa-arrow-left"></i></a>
+                            </div>
+                            <div class="table-wrapper">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>رقم الفاتورة</th>
+                                            <th>اسم العميل</th>
+                                            <th>الأدوية</th>
+                                            <th>الوقت</th>
+                                            <th>المبلغ</th>
+                                            <th>الحالة</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><span class="invoice-num">#1042</span></td>
+                                            <td>أحمد محمود</td>
+                                            <td>3 أصناف</td>
+                                            <td>10:34 ص</td>
+                                            <td class="fw-bold">₪87</td>
+                                            <td><span class="badge badge--success">مدفوعة</span></td>
+                                            <td><button class="btn-icon"><i class="fa-solid fa-eye"></i></button></td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="invoice-num">#1041</span></td>
+                                            <td>سارة خالد</td>
+                                            <td>2 صنفين</td>
+                                            <td>10:23 ص</td>
+                                            <td class="fw-bold">₪215</td>
+                                            <td><span class="badge badge--success">مدفوعة</span></td>
+                                            <td><button class="btn-icon"><i class="fa-solid fa-eye"></i></button></td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="invoice-num">#1040</span></td>
+                                            <td>محمد علي</td>
+                                            <td>1 صنف</td>
+                                            <td>10:11 ص</td>
+                                            <td class="fw-bold">₪52</td>
+                                            <td><span class="badge badge--warn">آجل</span></td>
+                                            <td><button class="btn-icon"><i class="fa-solid fa-eye"></i></button></td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="invoice-num">#1039</span></td>
+                                            <td>ريم يوسف</td>
+                                            <td>4 أصناف</td>
+                                            <td>09:55 ص</td>
+                                            <td class="fw-bold">₪310</td>
+                                            <td><span class="badge badge--success">مدفوعة</span></td>
+                                            <td><button class="btn-icon"><i class="fa-solid fa-eye"></i></button></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+
+
+                </div>
+        </div>
+
+
+
+        <script src="/js/pharmDashdord.js"></script>
+
+</body>
+
+</html>

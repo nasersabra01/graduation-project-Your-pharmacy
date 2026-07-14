@@ -1,0 +1,60 @@
+body {
+    background-color: #f8f9fa;
+    direction: rtl;
+    font-family: 'Tajawal', sans-serif;
+}
+
+.login-header{
+    color: var(--secondColor);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    border-radius: var(--mainBorderRadius);
+    position: relative;
+}
+
+form .mb-3 input{
+    font-weight: bold;
+    color: var(--secondColor);
+    font-size: 14px;
+    letter-spacing: 2px;
+    
+}
+
+.login-card .otherBtn a:nth-of-type(1){
+    color: var(--mainColor);
+    font-weight: bolder;
+    transition: var(--mainTran);
+}
+
+.login-card .otherBtn a:hover{
+    text-decoration: underline;
+}
+
+.loginNow{
+    background-color: var(--mainColor);
+    color: white;
+    font-weight: bolder;
+    border: none;
+    outline: none;
+    border-radius: var(--mainBorderRadius);
+    transition: var(--mainTran);
+}
+
+.loginNow:hover{
+    opacity: var(--mainOpacity);
+}
+
+.why{
+    padding: 10px 10px 0 10px;
+    border-radius: var(--mainBorderRadius);
+    border: 1px solid #d5e9fe;
+    margin-top: 15px;
+}
+
+.why p:nth-child(1){
+    color: var(--mainColor);
+    font-weight: bolder;
+}

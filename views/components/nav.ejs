@@ -1,0 +1,168 @@
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+
+        <!-- الشعار -->
+        <a href="/">
+            <img src="/images/logo/Logo.png" alt="logo" style="height:40px;">
+        </a>
+
+        <!-- زر القائمة للجوال -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+            aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- المحتوى -->
+        <div class="collapse navbar-collapse" id="navbarNavDropdown">
+
+            <!-- الروابط الرئيسية -->
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0 ngfhfgnn">
+                <li class="nav-item">
+                    <a href="/" class="nav-link <%= page === 'siteHome' ? 'activee' : '' %>">الرئيسية</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link <%= page === 'allPharms' ? 'activee' : '' %>" href="/allPharms">الصيدليات</a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="/categoriesSite"
+                        class="nav-link <%= page === 'categoriesSite' ? 'activee' : '' %>">الأقسام</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#">الأدوية</a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="/offersSite" class="nav-link <%= page === 'offersSite' ? 'activee' : '' %>">العروض</a>
+                </li>
+                <li class="nav-item">
+                    <a class="dropdown-item" href="#">
+                        نصائح وإرشادات
+                    </a>
+                </li>
+
+                <!-- Dropdown للروابط الثانوية -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle nav-more-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                        المزيد
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-more">
+                        <li>
+                            <a class="dropdown-item" href="#">
+                                <i class="fa-solid fa-map-location-dot me-2"></i>
+                                دليل الصيدليات
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="#">
+                                <i class="fa-regular fa-circle-question me-2"></i>
+                                الأسئلة الشائعة
+                            </a>
+                        </li>
+
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="/we">
+                                <i class="fa-solid fa-users me-2"></i>
+                                من نحن
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+
+            <!-- المستخدم (Dropdown أو أزرار) -->
+            <div class="nav-actions">
+
+                <% if (pharm && pharm.isLOggedIn===true) { %>
+                    <div class="dropdown">
+                        <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            <span class="user-avatar">
+                                <%= pharm.pharmName.charAt(0) %>
+                            </span>
+                            <%= pharm.pharmName %>
+                        </button>
+
+                        <ul class="dropdown-menu">
+
+                            <!-- هيدر المستخدم -->
+                            <li>
+                                <div class="dropdown-user-header">
+                                    <div class="user-avatar-lg">
+                                        <%= pharm.pharmName.charAt(0) %>
+                                    </div>
+                                    <div class="user-info">
+                                        <p class="user-name">
+                                            <%= pharm.pharmName %>
+                                        </p>
+                                        <p class="user-badge">صيدلية موثّقة</p>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <!-- عناصر القائمة -->
+                            <li class="dropdown-body">
+
+                                <a class="dropdown-item" href="/pharmPage/<%= pharm._id %>">
+                                    <span class="dropdown-item-icon green">
+                                        <i class="fa-regular fa-user" style="color:#0f6e56;font-size:13px;"></i>
+                                    </span>
+                                    <span class="dropdown-item-text">
+                                        <span class="item-title">الصفحة الشخصية</span>
+                                        <span class="item-sub">بياناتك ومعلوماتك</span>
+                                    </span>
+                                </a>
+
+                                <a class="dropdown-item" href="/pharmacy_dashbord/<%= pharm._id %>">
+                                    <span class="dropdown-item-icon blue">
+                                        <i class="fa-solid fa-gauge-high" style="color:#185fa5;font-size:13px;"></i>
+                                    </span>
+                                    <span class="dropdown-item-text">
+                                        <span class="item-title">لوحة التحكم</span>
+                                        <span class="item-sub">إدارة الصيدلية</span>
+                                    </span>
+                                </a>
+
+                                <hr class="dropdown-divider my-1">
+
+                                <a class="dropdown-item logout-item" href="/logout">
+                                    <span class="dropdown-item-icon red">
+                                        <i class="fa-solid fa-right-from-bracket"
+                                            style="color:#991b1b;font-size:13px;"></i>
+                                    </span>
+                                    <span class="dropdown-item-text">
+                                        <span class="item-title">تسجيل خروج</span>
+                                    </span>
+                                </a>
+
+                            </li>
+                        </ul>
+                    </div>
+                    <% } %>
+                    
+
+                <% if (!pharm) { %>
+                    <div class="d-flex gap-2 btns">
+                        <a href="/login"
+                            class="btn <%= page === 'login' ? 'activeBtnNav' : 'notActiveBtnNav' %>">
+                            <i class="fa-solid fa-arrow-right-to-bracket" style="margin-left: 3px;"></i>
+                            تسجيل دخول
+                        </a>
+                        <a href="/register"
+                            class="btn <%= page !== 'login' ? 'activeBtnNav' : 'notActiveBtnNav' %>">
+                            <i class="fa-solid fa-user" style="margin-left: 3px;"></i>
+                            إنشاء حساب
+                        </a>
+                    </div>
+                    <% } %>
+
+            </div>
+        </div>
+    </div>
+</nav>
