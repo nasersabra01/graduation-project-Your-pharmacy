@@ -1,9 +1,10 @@
 const mongoose = require('mongoose');
 
 const medisencSchema = new mongoose.Schema({
-    medName_ar: { 
-        type: String, 
-        required: true
+    medName_ar: {
+        type: String,
+        required: true,
+        index: true
     },
     medName_en: {
         type: String,

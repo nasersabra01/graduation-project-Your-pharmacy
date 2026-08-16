@@ -1,0 +1,108 @@
+<aside class="sidebar" id="sidebar" style="background: linear-gradient(135deg, #06312c , #070808);">
+
+    <!-- Logo + Admin Header -->
+    <div class="sidebar-header">
+        <div class="sidebar-logo">
+            <div class="logo-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <div class="logo-text">
+                <span class="logo-title">لوحة الإدارة</span>
+                <span class="logo-sub">نظام المنصة المركزي</span>
+            </div>
+        </div>
+        <button class="sidebar-toggle" id="sidebarToggle">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sidebar-nav">
+        <div class="nav-group">
+            <a href="/admin/dashboard" class="nav-item <%= (typeof page !== 'undefined' && page === 'adminDashboard') ? 'active' : '' %>" data-page="dashboard" id="adminNavDashboard">
+                <span class="nav-icon"><i class="fa-solid fa-chart-pie"></i></span>
+                <span class="nav-label">الرئيسية</span>
+            </a>
+            <a href="/admin/pharmacy-requests" class="nav-item <%= (typeof page !== 'undefined' && page === 'pharmacyRequests') ? 'active' : '' %>" data-page="requests" id="adminNavRequests">
+                <span class="nav-icon"><i class="fa-solid fa-file-circle-plus"></i></span>
+                <span class="nav-label">طلبات الانضمام</span>
+                <% if (typeof stats !== 'undefined' && stats && stats.pendingPharmacies > 0) { %>
+                    <span class="nav-badge note_num" id="pendingBadge">
+                        <%= stats.pendingPharmacies %>
+                    </span>
+                <% } %>
+            </a>
+        </div>
+
+        <div class="nav-group">
+            <span class="nav-group-label">إدارة المنظومة</span>
+            <a href="/admin/pharmacies" class="nav-item <%= (typeof page !== 'undefined' && page === 'pharmacies') ? 'active' : '' %>" data-page="pharmacies" id="adminNavPharmacies">
+                <span class="nav-icon"><i class="fa-solid fa-hospital"></i></span>
+                <span class="nav-label">الصيدليات</span>
+            </a>
+            <a href="/admin/medicines" class="nav-item <%= (typeof page !== 'undefined' && page === 'adminMedicines') ? 'active' : '' %>" data-page="medicines" id="adminNavMedicines">
+                <span class="nav-icon"><i class="fa-solid fa-pills"></i></span>
+                <span class="nav-label">الأدوية المعتمدة</span>
+            </a>
+            <a href="/admin/users" class="nav-item <%= (typeof page !== 'undefined' && page === 'adminUsers') ? 'active' : '' %>" data-page="users" id="adminNavUsers">
+                <span class="nav-icon"><i class="fa-solid fa-users"></i></span>
+                <span class="nav-label">المستخدمون</span>
+            </a>
+            <a href="/admin/licenses" class="nav-item <%= (typeof page !== 'undefined' && page === 'adminLicenses') ? 'active' : '' %>" data-page="licenses" id="adminNavLicenses">
+                <span class="nav-icon"><i class="fa-solid fa-id-card"></i></span>
+                <span class="nav-label">إدارة التراخيص</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Sidebar Footer -->
+    <div class="sidebar-footer">
+        <a href="/" class="nav-item" data-page="home">
+            <span class="nav-icon"><i class="fa-solid fa-house"></i></span>
+            <span class="nav-label">عودة إلى الموقع</span>
+        </a>
+        <a href="/logout" class="nav-item nav-item--logout">
+            <span class="nav-icon"><i class="fa-solid fa-arrow-right-from-bracket"></i></span>
+            <span class="nav-label">تسجيل الخروج</span>
+        </a>
+    </div>
+</aside>
+
+<script>
+    (function () {
+        const path = window.location.pathname;
+        const navLinks = document.querySelectorAll('.sidebar-nav .nav-item, .sidebar-footer .nav-item');
+
+        function setActiveByUrl() {
+            if (path.includes('/admin/pharmacy-requests')) {
+                activateId('adminNavRequests');
+            } else if (path.includes('/admin/pharmacies')) {
+                activateId('adminNavPharmacies');
+            } else if (path.includes('/admin/medicines')) {
+                activateId('adminNavMedicines');
+            } else if (path.includes('/admin/users')) {
+                activateId('adminNavUsers');
+            } else if (path.includes('/admin/licenses')) {
+                activateId('adminNavLicenses');
+            } else if (path.includes('/admin/dashboard') || path === '/admin') {
+                activateId('adminNavDashboard');
+            }
+
+            function activateId(id) {
+                const target = document.getElementById(id);
+                if (target) {
+                    navLinks.forEach(link => {
+                        if (link !== target && !link.classList.contains('nav-item--logout')) {
+                            link.classList.remove('active');
+                        }
+                    });
+                    target.classList.add('active');
+                }
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', setActiveByUrl);
+        } else {
+            setActiveByUrl();
+        }
+    })();
+</script>

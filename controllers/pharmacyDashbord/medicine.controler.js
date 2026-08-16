@@ -3,6 +3,7 @@ const Medisen = require('../../models/Medisenc.model');
 const PhMedicen = require('../../models/PhMedicine.model');
 const ExcelJS = require('exceljs');
 const Notification = require('../../models/Notifications.model');
+const Offer = require('../../models/Offers.model');
 
 const getStatusNotifications = require('../../utils/getStatusNotifications');
 
@@ -13,8 +14,36 @@ const medicineHome = async (req, res) => {
         const pharmacy = await Pharmacy.findById(req.params.id);
 
         const searchQuery = req.query.q?.trim();
-        const allMedss = await PhMedicen.find({ pharmacy: pharmacy._id }).populate('medisenc');
+
+        // const allMedss = await PhMedicen.find({ pharmacy: pharmacy._id }).populate('medisenc');
+        // let medss = allMedss;
+
+        const allMedss = await PhMedicen.find({
+            pharmacy: pharmacy._id
+        }).populate('medisenc');
+
+        const offers = await Offer.find({
+            pharmacy: pharmacy._id,
+            isActive: true
+        }).lean({ virtuals: true });
+
+        const offersMap = new Map();
+
+        offers.forEach(offer => {
+            offersMap.set(offer.medicine.toString(), offer);
+        });
+
+        allMedss.forEach(med => {
+
+            const currentOffer = offersMap.get(med._id.toString());
+
+            med.currentOffer = currentOffer || null;
+
+        });
+
         let medss = allMedss;
+
+
 
         if (searchQuery) {
             const searchRegex = new RegExp(searchQuery, 'i');
@@ -36,6 +65,10 @@ const medicineHome = async (req, res) => {
                     pharmacy: pharmacy._id,
                     medisenc: { $in: matchedIds }
                 }).populate('medisenc');
+
+                medss.forEach(med => {
+                    med.currentOffer = offersMap.get(med._id.toString()) || null;
+                });
             } else {
                 medss = [];
             }
@@ -53,7 +86,7 @@ const medicineHome = async (req, res) => {
         const exp = medss.filter(m => m.exp_date && new Date(m.exp_date) < today);
         const avail = medss.filter(m => m.exp_date && new Date(m.exp_date) > today && m.quantity > 0);
         const unavailable = medss.filter(m => m.quantity === 0);
-        const offer= medss.filter(m => m.offer === true);
+        const offer = medss.filter(m => m.currentOffer);
 
         medss.forEach(m => {
             if (m.exp_date && new Date(m.exp_date) < today) {
@@ -104,7 +137,7 @@ const medicineHome = async (req, res) => {
             msg,
             low,
             exp,
-            avail,offer,
+            avail, offer,
             medss: allMedss,
             unavailable,
             q: searchQuery || '',
@@ -395,11 +428,6 @@ const showMedicine = async (req, res) => {
     }
 }
 
-
-
-
-
-
 const exportMedicines = async (req, res) => {
     try {
         const pharmacy = await Pharmacy.findById(req.params.id);
@@ -467,5 +495,6 @@ const exportMedicines = async (req, res) => {
         console.log(error);
         res.redirect(`/medicine_home/${req.params.id}?msg=1`);
     }
-};
+}
+
 module.exports = { medicineHome, addMedicinePage, addMedicine, editMedicinePage, updateMedicine, deleteMedicine, showMedicine, exportMedicines };

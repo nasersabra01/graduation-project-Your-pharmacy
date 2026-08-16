@@ -42,13 +42,26 @@
 }
 
 @keyframes pop123 {
-    from { margin-right: -200px; margin-bottom: 200px; }
-    to   { margin-right: 100px; }
+    from {
+        margin-right: -200px;
+        margin-bottom: 200px;
+    }
+
+    to {
+        margin-right: 100px;
+    }
 }
 
 @keyframes pop1234 {
-    from { bottom: -120px; left: -120px; }
-    to   { bottom: -200px; left: -200px; }
+    from {
+        bottom: -120px;
+        left: -120px;
+    }
+
+    to {
+        bottom: -200px;
+        left: -200px;
+    }
 }
 
 /* ===== HERO LAYOUT ===== */
@@ -109,8 +122,8 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: rgba(255,255,255,0.15);
-    border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
     color: #fff;
     padding: 6px 16px;
     border-radius: 20px;
@@ -121,7 +134,7 @@
 }
 
 .hero-quick-btn:hover {
-    background: rgba(255,255,255,0.25);
+    background: rgba(255, 255, 255, 0.25);
     color: #fff;
 }
 
@@ -156,8 +169,15 @@
 }
 
 @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50%       { opacity: 0.4; }
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
 }
 
 /* ===== PHARMACY IMAGE ===== */
@@ -166,17 +186,19 @@
     height: 130px;
     border-radius: 50%;
     overflow: hidden;
-    border: 4px solid rgba(255,255,255,0.8);
+    border: 4px solid rgba(255, 255, 255, 0.8);
     flex-shrink: 0;
     position: relative;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
 .pharmacyImg::before {
     content: '';
     position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
     border-radius: 50%;
     background: #088a6720;
     z-index: 1;
@@ -212,7 +234,7 @@
     z-index: 2;
 }
 
-.info-card + .info-card {
+.info-card+.info-card {
     margin-top: 10px;
 }
 
@@ -236,7 +258,9 @@
     border-bottom: 1px solid var(--gray-mid);
 }
 
-.info-row:last-child { border-bottom: none; }
+.info-row:last-child {
+    border-bottom: none;
+}
 
 .info-icon {
     width: 40px;
@@ -440,13 +464,29 @@
     opacity: 1;
 }
 
-.sicon-btn:active { transform: translateY(-1px); }
+.sicon-btn:active {
+    transform: translateY(-1px);
+}
 
-.sl-wa { background: #25d366; }
-.sl-fb { background: #1877f2; }
-.sl-x  { background: #000; }
-.sl-ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
-.sl-tg { background: #0088cc; }
+.sl-wa {
+    background: #25d366;
+}
+
+.sl-fb {
+    background: #1877f2;
+}
+
+.sl-x {
+    background: #000;
+}
+
+.sl-ig {
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+}
+
+.sl-tg {
+    background: #0088cc;
+}
 
 /* ===== OFFER CARD ===== */
 .offer-card {
@@ -459,14 +499,14 @@
 }
 
 .offer-card:hover {
-    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
     transform: translateY(-3px);
 }
 
 .offer-img {
     height: 160px;
     overflow: hidden;
-    background: var(--primary-light);
+    /* background: var(--primary-light); */
 }
 
 .offer-img img {
@@ -507,7 +547,7 @@
         flex: 1 1 280px;
     }
 
-    .sidebar-sticky .info-card + .info-card {
+    .sidebar-sticky .info-card+.info-card {
         margin-top: 0;
     }
 
@@ -560,10 +600,19 @@
         margin-top: -24px;
     }
 
-    .stat-number { font-size: 1.4rem; }
-    .stat-icon { width: 40px; height: 40px; font-size: 16px; }
+    .stat-number {
+        font-size: 1.4rem;
+    }
 
-    .info-card { padding: 20px; }
+    .stat-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+
+    .info-card {
+        padding: 20px;
+    }
 
     .tabs-wrapper .nav-pills {
         justify-content: center;
@@ -574,11 +623,11 @@
     }
 }
 
-.mainContent{
+.mainContent {
     position: relative;
 }
 
-.mainContent .phTabs{
+.mainContent .phTabs {
     position: sticky;
     top: 75px;
     z-index: 20;

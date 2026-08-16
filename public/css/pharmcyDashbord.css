@@ -1,26 +1,45 @@
-/* @font-face {
+@font-face {
+    font-family: 'Tajawal';
+    src: url('/fonts/Tajawal/Tajawal-Light.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+}
+
+@font-face {
     font-family: 'Tajawal';
     src: url('/fonts/Tajawal/Tajawal-Regular.ttf') format('truetype');
     font-weight: 400;
+    font-style: normal;
 }
 
 @font-face {
     font-family: 'Tajawal';
     src: url('/fonts/Tajawal/Tajawal-Medium.ttf') format('truetype');
     font-weight: 500;
+    font-style: normal;
 }
 
 @font-face {
     font-family: 'Tajawal';
     src: url('/fonts/Tajawal/Tajawal-Bold.ttf') format('truetype');
     font-weight: 700;
+    font-style: normal;
 }
 
 @font-face {
     font-family: 'Tajawal';
     src: url('/fonts/Tajawal/Tajawal-ExtraBold.ttf') format('truetype');
     font-weight: 800;
-} */
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Tajawal';
+    src: url('/fonts/Tajawal/Tajawal-Black.ttf') format('truetype');
+    font-weight: 900;
+    font-style: normal;
+}
+
 
 /* ── RESET & BASE ── */
 *,
@@ -99,7 +118,7 @@ body {
     border-left: 1px solid var(--sidebar-border);
 }
 
-a{
+a {
     text-decoration: none;
 }
 
@@ -407,7 +426,7 @@ a{
     justify-content: center;
 }
 
-.note_h{
+.note_h {
     display: none;
 }
 
@@ -1898,17 +1917,17 @@ a{
 
 }
 
-.activeTab{
-    background-color: var(--primary-dark);
+.activeTab {
+    background: linear-gradient(135deg, #0a7c6e, #08332e);
     color: white;
     font-weight: 600;
 }
 
-.activeTab .inv-stat-num{
+.activeTab .inv-stat-num {
     color: var(--info-light);
 }
 
-.activeTab .inv-stat-label{
+.activeTab .inv-stat-label {
     color: var(--info-light);
 }
 

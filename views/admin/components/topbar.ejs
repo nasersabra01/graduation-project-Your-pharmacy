@@ -1,0 +1,42 @@
+<header class="topbar">
+    <div class="topbar-right">
+        <h1 class="page-title" id="pageTitle">
+            <% if (typeof page !== 'undefined') { %>
+                <% if (page === 'pharmacyRequests') { %>
+                    طلبات انضمام الصيدليات
+                <% } else if (page === 'pharmacies') { %>
+                    إدارة الصيدليات
+                <% } else if (page === 'adminMedicines') { %>
+                    إدارة الأدوية المعتمدة
+                <% } else if (page === 'adminUsers') { %>
+                    إدارة المستخدمين
+                <% } else if (page === 'adminLicenses') { %>
+                    إدارة التراخيص الطبية
+                <% } else { %>
+                    لوحة تحكم الإدارة
+                <% } %>
+            <% } else { %>
+                لوحة تحكم الإدارة
+            <% } %>
+        </h1>
+    </div>
+
+    <div class="topbar-left">
+        <a href="/admin/pharmacy-requests" class="topbar-btn" id="adminNotifBtn" title="الطلبات المعلقة">
+            <i class="fa-solid fa-bell"></i>
+            <% if (typeof stats !== 'undefined' && stats && stats.pendingPharmacies > 0) { %>
+                <span class="topbar-badge note_num"><%= stats.pendingPharmacies %></span>
+            <% } %>
+        </a>
+
+        <div class="topbar-user">
+            <div class="user-avatar" style="background: linear-gradient(135deg, #0a7c6e, #076358); color: #fff; font-weight: 800;">
+                <%= (typeof user !== 'undefined' && user && user.userName && user.userName.length > 0) ? user.userName.charAt(0).toUpperCase() : 'A' %>
+            </div>
+            <div class="user-info">
+                <span class="user-name"><%= (typeof user !== 'undefined' && user && user.userName) ? user.userName : 'مدير النظام' %></span>
+                <span class="user-role">Super Admin</span>
+            </div>
+        </div>
+    </div>
+</header>

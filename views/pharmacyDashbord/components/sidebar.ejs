@@ -1,92 +1,148 @@
-<aside class="sidebar" id="sidebar">
+<% const currentPage=typeof page !=='undefined' ? String(page) : '' ; const currentTab=typeof activeTab !=='undefined' ?
+    String(activeTab) : '' ; const isSettings=currentTab==='settings' || currentPage.includes('الإعدادات'); const
+    isNotifications=currentPage.includes('إشعار') || currentPage.includes('تنبيه') || currentPage.includes('التنبيهات')
+    || currentPage.includes('مركز الإشعارات'); const isMedicine=currentPage.includes('الأدوية') ||
+    currentPage.includes('أدوية') || currentPage.includes('دواء') || currentPage.includes('منتجات') || (typeof med
+    !=='undefined' ); const isOffers=currentPage.includes('العروض') || currentPage.includes('عرض'); const
+    isTips=currentPage.includes('tips') || currentPage.includes('نصائح') || currentPage.includes('نصيحة') ||
+    currentPage.includes('إرشادات') || currentPage==='tips_home' || currentPage==='add_tip' || currentPage==='edit_tip'
+    ; const isPOS=currentPage.includes('نقطة بيع') || currentPage.includes('POS') || currentPage==='pos' ; const
+    isOverview=!isSettings && !isNotifications && !isMedicine && !isOffers && !isTips && !isPOS &&
+    (currentTab==='overview' || currentPage.includes('الرئيسية') || currentPage==='الصفحة الرئيسية' || currentPage===''
+    ); %>
 
-    <!-- Logo + Pharmacy Name -->
-    <div class="sidebar-header">
-        <div class="sidebar-logo">
-            <div class="logo-icon"><i class="fa-solid fa-capsules"></i></div>
-            <div class="logo-text">
-                <span class="logo-title">
-                    <%= pharmacy.pharmName %>
-                </span>
-                <span class="logo-sub">لوحة التحكم</span>
+    <aside class="sidebar" id="sidebar" style="background: linear-gradient(135deg, #06312c , #070808);">
+
+        <!-- Logo + Pharmacy Name -->
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <div class="logo-icon"><i class="fa-solid fa-capsules"></i></div>
+                <div class="logo-text">
+                    <span class="logo-title">
+                        <%= pharmacy.pharmName %>
+                    </span>
+                    <span class="logo-sub">لوحة التحكم</span>
+                </div>
             </div>
-        </div>
-        <button class="sidebar-toggle" id="sidebarToggle">
-            <i class="fa-solid fa-bars"></i>
-        </button>
-    </div>
-
-    <!-- Navigation -->
-    <nav class="sidebar-nav">
-        <div class="nav-group">
-            <a href="/pharmacy_dashbord/<%= pharmacy._id %>" class="nav-item active" data-page="overview">
-                <span class="nav-icon"><i class="fa-solid fa-chart-pie"></i></span>
-                <span class="nav-label">الرئيسية</span>
-            </a>
-            <a href="/pharmacy_dashbord/<%= pharmacy._id %>/notifications?key=today_note" class="nav-item"
-                data-page="alerts" id="alertsNavItem">
-                <span class="nav-icon"><i class="fa-solid fa-bell"></i></span>
-                <span class="nav-label">التنبيهات</span>
-                <span class="nav-badge note_num <%= notificationCount > 0 ? '' : 'note_h' %>" id="alertsBadge">
-                    <%= notificationCount> 0 ? notificationCount : '' %>
-                </span>
-            </a>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
         </div>
 
-        <div class="nav-group">
-            <span class="nav-group-label">الصيدلية</span>
-            <a href="/medicine_home/<%= pharmacy._id %>?key=avail" class="nav-item" data-page="inventory">
-                <span class="nav-icon"><i class="fa-solid fa-pills"></i></span>
-                <span class="nav-label">أدوية و منتجات</span>
+        <!-- Navigation -->
+        <nav class="sidebar-nav">
+            <div class="nav-group">
+                <a href="/pharmacy_dashbord/<%= pharmacy._id %>" class="nav-item <%= isOverview ? 'active' : '' %>"
+                    data-page="overview" id="navItemOverview">
+                    <span class="nav-icon"><i class="fa-solid fa-chart-pie"></i></span>
+                    <span class="nav-label">الرئيسية</span>
+                </a>
+                <a href="/pos/<%= pharmacy._id %>" class="nav-item <%= isPOS ? 'active' : '' %>" data-page="pos"
+                    id="navItemPOS">
+                    <span class="nav-icon"><i class="fa-solid fa-cash-register"></i></span>
+                    <span class="nav-label">نقطة البيع (POS)</span>
+                </a>
+                <a href="/pharmacy_dashbord/<%= pharmacy._id %>/notifications?key=today_note"
+                    class="nav-item <%= isNotifications ? 'active' : '' %>" data-page="alerts" id="alertsNavItem">
+                    <span class="nav-icon"><i class="fa-solid fa-bell"></i></span>
+                    <span class="nav-label">التنبيهات</span>
+                    <% const notifCount=typeof notificationCount !=='undefined' ? notificationCount : (typeof locals
+                        !=='undefined' && locals.notificationCount ? locals.notificationCount : 0); %>
+                        <span class="nav-badge note_num <%= notifCount > 0 ? '' : 'note_h' %>" id="alertsBadge">
+                            <%= notifCount> 0 ? notifCount : '' %>
+                        </span>
+                </a>
+            </div>
+
+            <div class="nav-group">
+                <span class="nav-group-label">الصيدلية</span>
+                <a href="/medicine_home/<%= pharmacy._id %>?key=avail"
+                    class="nav-item <%= isMedicine ? 'active' : '' %>" data-page="inventory" id="navItemMedicine">
+                    <span class="nav-icon"><i class="fa-solid fa-pills"></i></span>
+                    <span class="nav-label">أدوية و منتجات</span>
+                </a>
+                <a href="/offers_home/<%= pharmacy._id %>?key=all" class="nav-item <%= isOffers ? 'active' : '' %>"
+                    data-page="offers" id="navItemOffers">
+                    <span class="nav-icon"><i class="fa-solid fa-tag"></i></span>
+                    <span class="nav-label">عروض</span>
+                </a>
+                <a href="/tips_home/<%= pharmacy._id %>" class="nav-item <%= isTips ? 'active' : '' %>" data-page="tips"
+                    id="navItemTips">
+                    <span class="nav-icon"><i class="fa-solid fa-lightbulb me-1"></i></span>
+                    <span class="nav-label">نصائح وإرشادات</span>
+                </a>
+            </div>
+
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+            <a href="/pharmacy_dashbord/<%= pharmacy._id %>?tab=settings"
+                class="nav-item <%= isSettings ? 'active' : '' %>" data-page="settings" id="navItemSettings">
+                <span class="nav-icon"><i class="fa-solid fa-gear"></i></span>
+                <span class="nav-label">الإعدادات</span>
             </a>
-            <a href="/offers_home/<%= pharmacy._id %>?key=all" class="nav-item" data-page="inventory">
-                <span class="nav-icon"><i class="fa-solid fa-tag"></i></span>
-                <span class="nav-label">عروض</span>
+            <a href="/" class="nav-item" data-page="home">
+                <span class="nav-icon"><i class="fa-solid fa-house"></i></span>
+                <span class="nav-label">عودة إلى الموقع</span>
             </a>
-            <a href="/medicine_home/<%= pharmacy._id %>?key=all" class="nav-item" data-page="inventory">
-                <span class="nav-icon"><i class="fa-solid fa-lightbulb me-1"></i></span>
-                <span class="nav-label">نصائح وإرشادات</span>
-            </a>
-            <a href="#" class="nav-item" data-page="sales">
-                <span class="nav-icon"><i class="fa-solid fa-receipt"></i></span>
-                <span class="nav-label">المبيعات والفواتير</span>
-            </a>
-            <a href="#" class="nav-item" data-page="prescriptions">
-                <span class="nav-icon"><i class="fa-solid fa-file-medical"></i></span>
-                <span class="nav-label">الوصفات الطبية</span>
+            <a href="/logout" class="nav-item nav-item--logout">
+                <span class="nav-icon"><i class="fa-solid fa-arrow-right-from-bracket"></i></span>
+                <span class="nav-label">تسجيل الخروج</span>
             </a>
         </div>
+    </aside>
 
-        <div class="nav-group">
-            <span class="nav-group-label">الإدارة</span>
-            <a href="#" class="nav-item" data-page="suppliers">
-                <span class="nav-icon"><i class="fa-solid fa-truck"></i></span>
-                <span class="nav-label">الموردون</span>
-            </a>
-            <a href="#" class="nav-item" data-page="reports">
-                <span class="nav-icon"><i class="fa-solid fa-chart-line"></i></span>
-                <span class="nav-label">التقارير</span>
-            </a>
-            <a href="#" class="nav-item" data-page="staff">
-                <span class="nav-icon"><i class="fa-solid fa-user-tie"></i></span>
-                <span class="nav-label">الموظفون</span>
-            </a>
-        </div>
-    </nav>
+    <script>
+        (function () {
+            const path = window.location.pathname;
+            const search = window.location.search;
 
-    <!-- Sidebar Footer -->
-    <div class="sidebar-footer">
-        <a href="#" class="nav-item" data-page="settings">
-            <span class="nav-icon"><i class="fa-solid fa-gear"></i></span>
-            <span class="nav-label">الإعدادات</span>
-        </a>
-        <a href="/" class="nav-item" data-page="settings">
-            <span class="nav-icon"><i class="fa-solid fa-gear"></i></span>
-            <span class="nav-label">عودة إلى الموقع</span>
-        </a>
-        <a href="/logout" class="nav-item nav-item--logout">
-            <span class="nav-icon"><i class="fa-solid fa-arrow-right-from-bracket"></i></span>
-            <span class="nav-label">تسجيل الخروج</span>
-        </a>
-    </div>
-</aside>
+            const navLinks = document.querySelectorAll('.sidebar-nav .nav-item, .sidebar-footer .nav-item');
+
+            function setActiveByUrl() {
+                let matched = false;
+
+                if (search.includes('tab=settings') || path.includes('/settings')) {
+                    activateId('navItemSettings');
+                    matched = true;
+                } else if (path.includes('/notifications')) {
+                    activateId('alertsNavItem');
+                    matched = true;
+                } else if (path.includes('/medicine_home') || path.includes('/add_medicine') || path.includes('/edit_medicine') || path.includes('/med_details')) {
+                    activateId('navItemMedicine');
+                    matched = true;
+                } else if (path.includes('/offers_home') || path.includes('/add_offer') || path.includes('/edit_offer')) {
+                    activateId('navItemOffers');
+                    matched = true;
+                } else if (path.includes('/tips_home') || path.includes('/add_tip') || path.includes('/edit_tip')) {
+                    activateId('navItemTips');
+                    matched = true;
+                } else if (path.includes('/pos/')) {
+                    activateId('navItemPOS');
+                    matched = true;
+                } else if (path.includes('/pharmacy_dashbord/')) {
+                    activateId('navItemOverview');
+                    matched = true;
+                }
+
+                function activateId(id) {
+                    const target = document.getElementById(id);
+                    if (target) {
+                        navLinks.forEach(link => {
+                            if (link !== target && !link.classList.contains('nav-item--logout')) {
+                                link.classList.remove('active');
+                            }
+                        });
+                        target.classList.add('active');
+                    }
+                }
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', setActiveByUrl);
+            } else {
+                setActiveByUrl();
+            }
+        })();
+    </script>

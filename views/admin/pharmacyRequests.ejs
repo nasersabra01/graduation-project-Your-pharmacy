@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طلبات الصيدليات | لوحة التحكم</title>
+    <link rel="stylesheet" href="/Libraries/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="/Libraries/bootstrap/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="/css/pharmcyDashbord.css">
+    <link rel="stylesheet" href="/css/admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        .content-area { padding: 24px 30px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; margin-bottom: 24px; }
+        .stat-card-adm { background: #fff; border-radius: 16px; padding: 20px; display: flex; align-items: center; gap: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); border: 1px solid #eef2f6; transition: transform .2s; }
+        .stat-card-adm:hover { transform: translateY(-3px); }
+        .stat-icon-adm { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+        .icon-blue { background: #eef2ff; color: #4f46e5; }
+        .icon-green { background: #ecfdf5; color: #059669; }
+        .icon-amber { background: #fffbeb; color: #d97706; }
+        .icon-red { background: #fef2f2; color: #dc2626; }
+        .stat-details h4 { font-size: 24px; font-weight: 800; margin: 0; color: #1e293b; }
+        .stat-details p { font-size: 13px; margin: 0; color: #64748b; }
+        .table-card { background: #fff; border-radius: 20px; padding: 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.04); border: 1px solid #eef2f6; }
+        .search-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+        .search-input-group { position: relative; flex: 1; max-width: 420px; }
+        .search-input-group input { width: 100%; padding: 10px 42px 10px 16px; border-radius: 12px; border: 1px solid #cbd5e1; font-size: 14px; outline: none; transition: border-color .2s; }
+        .search-input-group input:focus { border-color: #0f766e; }
+        .search-input-group i { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: #94a3b8; }
+        .pharm-avatar { width: 40px; height: 40px; border-radius: 10px; background: #e6f9f3; color: #0f766e; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+        .action-btn { width: 34px; height: 34px; border-radius: 8px; border: none; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; transition: all .2s; cursor: pointer; text-decoration: none; }
+        .btn-view { background: #eaf3ff; color: #2563eb; }
+        .btn-view:hover { background: #2563eb; color: #fff; }
+        .btn-approve { background: #ecfdf5; color: #059669; }
+        .btn-approve:hover { background: #059669; color: #fff; }
+        .btn-reject { background: #fff7ed; color: #d97706; }
+        .btn-reject:hover { background: #d97706; color: #fff; }
+        .badge-approved { background: #dcfce7; color: #166534; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+        .badge-pending { background: #fef9c3; color: #854d0e; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+        .badge-rejected { background: #fee2e2; color: #991b1b; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    </style>
+</head>
+<body>
+    <%- include('./components/sidebar.ejs') %>
+    <div class="main-wrapper" id="mainWrapper">
+        <%- include('./components/topbar.ejs') %>
+        <div class="content-area">
+            <!-- Header -->
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                <div>
+                    <h3 class="fw-bold mb-1" style="color:#0f172a;"><i class="fa-solid fa-file-circle-plus text-success me-2"></i> طلبات انضمام الصيدليات</h3>
+                    <p class="text-muted small mb-0">مراجعة وقبول أو رفض طلبات الصيدليات الجديدة.</p>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card-adm">
+                    <div class="stat-icon-adm icon-blue"><i class="fa-solid fa-file-circle-plus"></i></div>
+                    <div class="stat-details"><h4><%= stats.totalPharmacies %></h4><p>إجمالي الطلبات</p></div>
+                </div>
+                <div class="stat-card-adm">
+                    <div class="stat-icon-adm icon-amber"><i class="fa-solid fa-clock"></i></div>
+                    <div class="stat-details"><h4><%= stats.pendingPharmacies %></h4><p>قيد المراجعة</p></div>
+                </div>
+                <div class="stat-card-adm">
+                    <div class="stat-icon-adm icon-green"><i class="fa-solid fa-circle-check"></i></div>
+                    <div class="stat-details"><h4><%= stats.approvedPharmacies %></h4><p>طلبات مقبولة</p></div>
+                </div>
+                <div class="stat-card-adm">
+                    <div class="stat-icon-adm icon-red"><i class="fa-solid fa-circle-xmark"></i></div>
+                    <div class="stat-details"><h4><%= stats.rejectedPharmacies || 0 %></h4><p>طلبات مرفوضة</p></div>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="table-card">
+                <div class="search-toolbar">
+                    <div class="search-input-group">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="searchInput" placeholder="ابحث بالاسم أو المالك أو البريد...">
+                    </div>
+                    <div class="text-muted small"><%= pharmacies.length %> طلب</div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>#</th>
+                                <th>الصيدلية</th>
+                                <th>المالك</th>
+                                <th>الهاتف</th>
+                                <th>المدينة</th>
+                                <th>الترخيص</th>
+                                <th>الحالة</th>
+                                <th class="text-center">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pharmacyTable">
+                            <% if (pharmacies.length > 0) { %>
+                                <% pharmacies.forEach((pharmacy, index) => { %>
+                                <tr data-search="<%= pharmacy.pharmName %> <%= pharmacy.owner %> <%= pharmacy.email %>">
+                                    <td><strong><%= index + 1 %></strong></td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <div class="pharm-avatar"><i class="fa-solid fa-prescription-bottle-medical"></i></div>
+                                            <div>
+                                                <div class="fw-bold text-dark"><%= pharmacy.pharmName %></div>
+                                                <small class="text-muted"><%= pharmacy.email %></small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><%= pharmacy.owner %></td>
+                                    <td><%= pharmacy.phone %></td>
+                                    <td><i class="fa-solid fa-location-dot text-muted me-1"></i><%= pharmacy.city %></td>
+                                    <td><small><%= pharmacy.license %></small></td>
+                                    <td>
+                                        <% if (pharmacy.status === 'approved') { %>
+                                            <span class="badge-approved"><i class="fa-solid fa-circle-check me-1"></i>مقبولة</span>
+                                        <% } else if (pharmacy.status === 'rejected') { %>
+                                            <span class="badge-rejected"><i class="fa-solid fa-circle-xmark me-1"></i>مرفوضة</span>
+                                        <% } else { %>
+                                            <span class="badge-pending"><i class="fa-solid fa-clock me-1"></i>قيد المراجعة</span>
+                                        <% } %>
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="d-inline-flex gap-1">
+                                            <a class="action-btn btn-view" title="عرض التفاصيل" href="/admin/pharmacies/<%= pharmacy._id %>/details">
+                                                <i class="fa-solid fa-eye"></i>
+                                            </a>
+                                            <% if (pharmacy.status !== 'approved') { %>
+                                            <button class="action-btn btn-approve" title="قبول" onclick="approvePharmacy('<%= pharmacy._id %>')">
+                                                <i class="fa-solid fa-check"></i>
+                                            </button>
+                                            <% } %>
+                                            <% if (pharmacy.status !== 'rejected') { %>
+                                            <button class="action-btn btn-reject" title="رفض" onclick="rejectPharmacy('<%= pharmacy._id %>')">
+                                                <i class="fa-solid fa-xmark"></i>
+                                            </button>
+                                            <% } %>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                            <% } else { %>
+                            <tr>
+                                <td colspan="8" class="text-center py-5 text-muted">
+                                    <i class="fa-solid fa-circle-check fa-3x mb-3 text-secondary"></i>
+                                    <h5>لا توجد طلبات جديدة</h5>
+                                    <p class="small mb-0">جميع طلبات الصيدليات تمت مراجعتها.</p>
+                                </td>
+                            </tr>
+                            <% } %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/Libraries/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Live search
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) {
+            searchInput.addEventListener('input', function () {
+                const value = this.value.toLowerCase();
+                document.querySelectorAll('#pharmacyTable tr[data-search]').forEach(row => {
+                    row.style.display = row.dataset.search.toLowerCase().includes(value) ? '' : 'none';
+                });
+            });
+        }
+
+        async function approvePharmacy(id) {
+            const result = await Swal.fire({ title: 'قبول الطلب', text: 'هل أنت متأكد من قبول طلب هذه الصيدلية؟', icon: 'success', showCancelButton: true, confirmButtonColor: '#059669', cancelButtonColor: '#64748b', confirmButtonText: 'نعم، اقبل', cancelButtonText: 'إلغاء' });
+            if (!result.isConfirmed) return;
+            try {
+                const res = await fetch(`/admin/pharmacy-requests/${id}/approve`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' } });
+                const data = await res.json();
+                if (data.success) { Swal.fire({ icon: 'success', title: 'تم القبول', text: data.msg, timer: 1500, showConfirmButton: false }).then(() => location.reload()); }
+                else { Swal.fire({ icon: 'error', title: 'خطأ', text: data.msg }); }
+            } catch (e) { Swal.fire({ icon: 'error', title: 'خطأ', text: 'حدث خطأ أثناء الاتصال بالخادم.' }); }
+        }
+
+        async function rejectPharmacy(id) {
+            const result = await Swal.fire({ title: 'رفض الطلب', text: 'هل أنت متأكد من رفض طلب هذه الصيدلية؟', icon: 'warning', showCancelButton: true, confirmButtonColor: '#d97706', cancelButtonColor: '#64748b', confirmButtonText: 'نعم، ارفض', cancelButtonText: 'إلغاء' });
+            if (!result.isConfirmed) return;
+            try {
+                const res = await fetch(`/admin/pharmacy-requests/${id}/reject`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' } });
+                const data = await res.json();
+                if (data.success) { Swal.fire({ icon: 'success', title: 'تم الرفض', text: data.msg, timer: 1500, showConfirmButton: false }).then(() => location.reload()); }
+                else { Swal.fire({ icon: 'error', title: 'خطأ', text: data.msg }); }
+            } catch (e) { Swal.fire({ icon: 'error', title: 'خطأ', text: 'حدث خطأ أثناء الاتصال بالخادم.' }); }
+        }
+    </script>
+</body>
+</html>

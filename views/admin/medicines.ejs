@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الأدوية المعتمدة - لوحة الإدارة</title>
+    <link rel="stylesheet" href="/Libraries/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="/css/pharmcyDashbord.css">
+    <link rel="stylesheet" href="/css/topDownArrow.css">
+
+    <style>
+        .page-header-banner {
+            background: linear-gradient(135deg, #076358 0%, #0d1f1c 100%);
+            color: #fff;
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 10px 25px rgba(10, 124, 110, 0.18);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+        .page-header-banner .watermark-icon {
+            position: absolute;
+            left: -20px;
+            bottom: -20px;
+            font-size: 150px;
+            color: rgba(255, 255, 255, 0.03);
+            pointer-events: none;
+        }
+        .admin-table th {
+            background: #f8fafc;
+            color: #475569;
+            font-weight: 700;
+            padding: 14px 16px;
+            font-size: 13px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .admin-table td {
+            padding: 14px 16px;
+            vertical-align: middle;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 13px;
+        }
+        .admin-table tr:hover td {
+            background-color: #f8fafc;
+        }
+        .pill-badge-prescription {
+            display: inline-flex;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        .pill-badge--req {
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecdd3;
+        }
+        .pill-badge--not-req {
+            background: #f0fdf4;
+            color: #16a34a;
+            border: 1px solid #bbf7d0;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <%- include('./components/sidebar.ejs') %>
+
+    <!-- MAIN WRAPPER -->
+    <div class="main-wrapper" id="mainWrapper">
+        <%- include('./components/topbar.ejs') %>
+
+        <div class="content-area">
+            <!-- Header Banner -->
+            <div class="page-header-banner">
+                <div class="watermark-icon">
+                    <i class="fa-solid fa-pills"></i>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; position:relative; z-index:1;">
+                    <div>
+                        <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+                            <span style="background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 700;">
+                                <i class="fa-solid fa-database"></i> الدليل الدوائي المركزي
+                            </span>
+                        </div>
+                        <h2 style="margin:0 0 6px; font-size:24px; font-weight:800;">إدارة الأدوية والمستحضرات المعتمدة</h2>
+                        <p style="margin:0; opacity:0.85; font-size:14px;">
+                            قاعدة البيانات الوطنية للأدوية، المواد الفعالة، الأشكال الصيدلانية، وتصنيفات الأدوية.
+                        </p>
+                    </div>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                        <a href="/admin/medicines/export/excel"
+                            style="background:#fff; color:#076358; font-weight:700; padding:11px 18px; border-radius:12px; text-decoration:none; display:inline-flex; align-items:center; gap:8px; font-size:14px; box-shadow:0 4px 12px rgba(0,0,0,0.1); transition: transform 0.2s ease;">
+                            <i class="fa-solid fa-file-excel text-success"></i> تصدير Excel
+                        </a>
+                        <a href="/admin/medicines/export/pdf"
+                            style="background:rgba(255,255,255,0.15); color:#fff; font-weight:700; padding:11px 16px; border-radius:12px; text-decoration:none; display:inline-flex; align-items:center; gap:8px; font-size:14px; border:1px solid rgba(255,255,255,0.25);">
+                            <i class="fa-solid fa-file-pdf text-danger"></i> تصدير PDF
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table Card -->
+            <div class="card" style="border-radius:16px; border:1px solid #e2e8f0; box-shadow:0 4px 20px rgba(0,0,0,0.03); background:#fff; overflow:hidden;">
+                <!-- Card Header with Search Toolbar -->
+                <div class="card-header" style="border-bottom:1px solid #f1f5f9; padding:18px 22px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                    <div>
+                        <h3 class="card-title" style="font-size:17px; margin:0 0 4px 0; color:#0f172a; display:flex; align-items:center; gap:8px;">
+                            <i class="fa-solid fa-capsules" style="color:#0f766e;"></i> جميع الأدوية المسجلة
+                        </h3>
+                        <p style="margin:0; font-size:13px; color:#64748b;">
+                            إجمالي الأدوية المعروضة: <%= medicines.length %> دواء
+                        </p>
+                    </div>
+                    <div>
+                        <form method="get" action="/admin/medicines" style="display:flex; gap:8px; align-items:center;">
+                            <div style="position:relative;">
+                                <i class="fa-solid fa-magnifying-glass" style="position:absolute; right:12px; top:50%; transform:translateY(-50%); color:#94a3b8; font-size:13px;"></i>
+                                <input type="text" name="q" value="<%= searchTerm || '' %>"
+                                    placeholder="ابحث عن دواء أو مادة فعالة..."
+                                    style="padding:8px 36px 8px 14px; border-radius:10px; border:1px solid #cbd5e1; font-size:13px; outline:none; width:260px; font-family:inherit;" />
+                            </div>
+                            <button type="submit"
+                                style="background:#0f766e; color:#fff; border:none; padding:8px 16px; border-radius:10px; font-size:13px; font-weight:700; cursor:pointer; font-family:inherit;">
+                                بحث
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Table Content -->
+                <div class="table-wrapper" style="padding:0;">
+                    <% if (medicines.length > 0) { %>
+                        <table class="admin-table" style="width:100%; border-collapse:collapse;">
+                            <thead>
+                                <tr>
+                                    <th style="width:50px; text-align:center;">#</th>
+                                    <th>اسم الدواء والتركيز</th>
+                                    <th>المادة الفعالة</th>
+                                    <th>الفئة الدوائية</th>
+                                    <th>الشكل الصيدلاني</th>
+                                    <th>بلد المنشأ</th>
+                                    <th style="text-align:center;">الوصفة الطبية</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% medicines.forEach((medicine, i) => { %>
+                                    <tr>
+                                        <td style="text-align:center; font-weight:700; color:#94a3b8;"><%= i + 1 %></td>
+                                        <td>
+                                            <div style="font-weight:700; color:#0f172a; font-size:14px;">
+                                                <%= medicine.medName_ar || 'غير محدد' %>
+                                                <span style="font-weight:500; color:#64748b; font-size:12px;">
+                                                    - <%= medicine.concentration || '' %> <%= medicine.mg || '' %>
+                                                </span>
+                                            </div>
+                                            <div style="font-size:12px; color:#94a3b8;">
+                                                <%= medicine.medName_en || '' %>
+                                            </div>
+                                        </td>
+                                        <td style="color:#475569; font-weight:600;"><%= medicine.active_ingredient || '-' %></td>
+                                        <td>
+                                            <span style="background:#f1f5f9; padding:3px 8px; border-radius:6px; font-size:12px; color:#475569;">
+                                                <%= medicine.category || 'عام' %>
+                                            </span>
+                                        </td>
+                                        <td style="color:#64748b;"><%= medicine.med_form || '-' %></td>
+                                        <td style="color:#64748b;"><%= medicine.origin_country || '-' %></td>
+                                        <td style="text-align:center;">
+                                            <% if (medicine.need_prescription) { %>
+                                                <span class="pill-badge-prescription pill-badge--req">
+                                                    <i class="fa-solid fa-file-prescription me-1"></i> تتطلب وصفة
+                                                </span>
+                                            <% } else { %>
+                                                <span class="pill-badge-prescription pill-badge--not-req">
+                                                    <i class="fa-solid fa-check me-1"></i> OTC بدون وصفة
+                                                </span>
+                                            <% } %>
+                                        </td>
+                                    </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    <% } else { %>
+                        <div style="text-align:center; padding:50px 20px; color:#94a3b8;">
+                            <div style="width:60px; height:60px; border-radius:50%; background:#f1f5f9; display:inline-flex; align-items:center; justify-content:center; font-size:26px; color:#94a3b8; margin-bottom:14px;">
+                                <i class="fa-solid fa-pills"></i>
+                            </div>
+                            <h4 style="color:#475569; font-size:16px; margin-bottom:6px;">لا توجد أدوية مطابقة للبحث</h4>
+                            <p style="font-size:13px; margin:0; color:#94a3b8;">جرب البحث بكلمات أخرى أو تحقق من الحروف.</p>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/pharmDashdord.js"></script>
+</body>
+
+</html>

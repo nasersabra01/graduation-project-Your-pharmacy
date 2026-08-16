@@ -4,228 +4,1082 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>لوحة التحكم - <%= pharmacy.pharmName %> </title>
-    <link rel="stylesheet" href="/Libraries/fontawesome/css/all.min.css"> <!-- fontawesome css file -->
+    <title>لوحة التحكم - <%= pharmacy.pharmName %>
+    </title>
+    <link rel="stylesheet" href="/Libraries/fontawesome/css/all.min.css">
     <link rel="stylesheet" href="/css/pharmcyDashbord.css">
-
 </head>
 
 <body>
-    <!-- SIDEBAR -->
     <%- include('./components/sidebar.ejs') %>
 
-
-        <!-- MAIN CONTENT -->
         <div class="main-wrapper" id="mainWrapper">
 
-            <!-- Top Bar -->
             <%- include('./components/topBar.ejs') %>
 
                 <div class="content-area">
+                    <% var activeTabPage = typeof activeTab !== 'undefined' ? activeTab : 'overview'; %>
+                    <% var social = pharmacy.socialLinks || {}; %>
+                    <% var _loc = (typeof loc !== 'undefined' && loc) ? loc : (pharmacy.location && pharmacy.location.coordinates && pharmacy.location.coordinates.length === 2 ? { lng: pharmacy.location.coordinates[0], lat: pharmacy.location.coordinates[1] } : null); %>
 
-                    <section class="page active" id="page-overview">
 
-                        <!-- KPI Cards -->
-                        <div class="kpi-grid">
-                            <div class="kpi-card kpi-card--green">
-                                <div class="kpi-icon"><i class="fa-solid fa-coins"></i></div>
-                                <div class="kpi-body">
-                                    <span class="kpi-label">مبيعات اليوم</span>
-                                    <span class="kpi-value">₪ 4,280</span>
-                                    <span class="kpi-change kpi-change--up"><i class="fa-solid fa-arrow-trend-up"></i>
-                                        +12% عن أمس</span>
-                                </div>
-                            </div>
-                            <div class="kpi-card kpi-card--blue">
-                                <div class="kpi-icon"><i class="fa-solid fa-file-invoice"></i></div>
-                                <div class="kpi-body">
-                                    <span class="kpi-label">فواتير اليوم</span>
-                                    <span class="kpi-value">63</span>
-                                    <span class="kpi-change kpi-change--up"><i class="fa-solid fa-arrow-trend-up"></i>
-                                        +8 عن أمس</span>
-                                </div>
-                            </div>
-                            <div class="kpi-card kpi-card--orange">
-                                <div class="kpi-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
-                                <div class="kpi-body">
-                                    <span class="kpi-label">مخزون منخفض</span>
-                                    <span class="kpi-value">13</span>
-                                    <span class="kpi-change kpi-change--warn">تحتاج طلب عاجل</span>
-                                </div>
-                            </div>
-                            <div class="kpi-card kpi-card--red">
-                                <div class="kpi-icon"><i class="fa-solid fa-calendar-xmark"></i></div>
-                                <div class="kpi-body">
-                                    <span class="kpi-label">منتهية الصلاحية</span>
-                                    <span class="kpi-value">7</span>
-                                    <span class="kpi-change kpi-change--danger">هذا الشهر</span>
-                                </div>
-                            </div>
-                        </div>
+                                <% if (activeTabPage==='settings' ) { %>
+                                    <section class="page active" id="page-settings">
+                                        <div style="display:grid; gap:20px;">
+                                            <div
+                                                style="background:#fff; border-radius:16px; padding:24px; box-shadow:0 10px 30px rgba(0,0,0,0.08);">
+                                                <div
+                                                    style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                                                    <h3 style="margin:0; color:#0f766e;"><i
+                                                            class="fa-solid fa-gear"></i> إعدادات الحساب والصيدلية</h3>
+                                                    <span
+                                                        style="padding:6px 12px; border-radius:999px; background:#ecfeff; color:#0f766e; font-size:13px;">تعديل
+                                                        مباشر</span>
+                                                </div>
 
-                        <!-- Charts Row -->
-                        <div class="charts-row">
-                            <div class="card card--chart">
-                                <div class="card-header">
-                                    <h3 class="card-title">المبيعات — آخر 7 أيام</h3>
-                                    <div class="card-actions">
-                                        <button class="chip chip--active">أسبوع</button>
-                                        <button class="chip">شهر</button>
-                                    </div>
-                                </div>
-                                <div class="chart-container">
-                                    <div class="bar-chart" id="salesChart">
-                                        <div class="bar-col">
-                                            <div class="bar" style="--h:60%"></div><span>الأحد</span>
-                                        </div>
-                                        <div class="bar-col">
-                                            <div class="bar" style="--h:80%"></div><span>الاثنين</span>
-                                        </div>
-                                        <div class="bar-col">
-                                            <div class="bar" style="--h:55%"></div><span>الثلاثاء</span>
-                                        </div>
-                                        <div class="bar-col">
-                                            <div class="bar" style="--h:90%"></div><span>الأربعاء</span>
-                                        </div>
-                                        <div class="bar-col">
-                                            <div class="bar" style="--h:70%"></div><span>الخميس</span>
-                                        </div>
-                                        <div class="bar-col">
-                                            <div class="bar bar--today" style="--h:95%"></div><span>الجمعة</span>
-                                        </div>
-                                        <div class="bar-col">
-                                            <div class="bar" style="--h:40%"></div><span>السبت</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                                                <% if (message) { %>
+                                                    <div
+                                                        style="margin-bottom:16px; padding:10px 14px; border-radius:10px; background:#ecfdf5; color:#047857; border:1px solid #a7f3d0;">
+                                                        <%= message %>
+                                                    </div>
+                                                    <% } %>
 
-                            <div class="card card--list">
-                                <div class="card-header">
-                                    <h3 class="card-title">أكثر الأدوية مبيعاً</h3>
-                                    <a href="#" class="card-link">عرض الكل</a>
-                                </div>
-                                <ul class="top-meds-list">
-                                    <li class="top-med-item">
-                                        <span class="med-rank">01</span>
-                                        <div class="med-info"><span class="med-name">أموكسيسيلين 500mg</span>
-                                            <div class="med-bar-wrap">
-                                                <div class="med-bar" style="width:88%"></div>
+                                                        <form action="/pharmacy_dashbord/<%= pharmacy._id %>/settings"
+                                                            method="POST">
+                                                            <div
+                                                                style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px;">
+
+                                                                <div
+                                                                    style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:16px;">
+                                                                    <h4 style="margin:0 0 12px; color:#0f172a;"><i
+                                                                            class="fa-solid fa-id-card"
+                                                                            style="color:#0f766e;"></i> بيانات الحساب
+                                                                        والعنوان</h4>
+                                                                    <div style="display:grid; gap:12px;">
+                                                                        <div>
+                                                                            <label
+                                                                                style="display:block; margin-bottom:6px; font-weight:600;">اسم
+                                                                                الصيدلية</label>
+                                                                            <input type="text" name="pharmName"
+                                                                                value="<%= pharmacy.pharmName %>"
+                                                                                style="width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px;"
+                                                                                required />
+                                                                        </div>
+                                                                        <div>
+                                                                            <label
+                                                                                style="display:block; margin-bottom:6px; font-weight:600;">اسم
+                                                                                المالك / الصيدلي المسؤول</label>
+                                                                            <input type="text" name="owner"
+                                                                                value="<%= pharmacy.owner %>"
+                                                                                style="width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px;"
+                                                                                required />
+                                                                        </div>
+                                                                        <div>
+                                                                            <label
+                                                                                style="display:block; margin-bottom:6px; font-weight:600;">رقم
+                                                                                الهاتف</label>
+                                                                            <input type="text" name="phone"
+                                                                                value="<%= pharmacy.phone %>"
+                                                                                style="width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px;"
+                                                                                required />
+                                                                        </div>
+                                                                        <div>
+                                                                            <label
+                                                                                style="display:block; margin-bottom:6px; font-weight:600;">المدينة
+                                                                                / المحافظة</label>
+                                                                            <select name="city"
+                                                                                style="width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px;">
+                                                                                <option value="غزة"
+                                                                                    <%=pharmacy.city==='غزة'
+                                                                                    ? 'selected' : '' %>>غزة</option>
+                                                                                <option value="الوسطى"
+                                                                                    <%=pharmacy.city==='الوسطى'
+                                                                                    ? 'selected' : '' %>>الوسطى</option>
+                                                                                <option value="خانيونس"
+                                                                                    <%=pharmacy.city==='خانيونس'
+                                                                                    ? 'selected' : '' %>>خانيونس
+                                                                                </option>
+                                                                                <option value="رفح"
+                                                                                    <%=pharmacy.city==='رفح'
+                                                                                    ? 'selected' : '' %>>رفح</option>
+                                                                                <option value="الشمال"
+                                                                                    <%=pharmacy.city==='الشمال'
+                                                                                    ? 'selected' : '' %>>الشمال</option>
+                                                                            </select>
+                                                                        </div>
+                                                                        <div>
+                                                                            <label
+                                                                                style="display:block; margin-bottom:6px; font-weight:600;">العنوان
+                                                                                الرئيسي</label>
+                                                                            <input type="text" name="address"
+                                                                                value="<%= pharmacy.address %>"
+                                                                                style="width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px;"
+                                                                                placeholder="مثال: شارع الوحدة - غزة"
+                                                                                required />
+                                                                        </div>
+                                                                        <div>
+                                                                            <label
+                                                                                style="display:block; margin-bottom:6px; font-weight:600;"><i
+                                                                                    class="fa-solid fa-map-pin text-danger"></i>
+                                                                                العنوان التفصيلي (لإرشاد المرضى
+                                                                                والزوار)</label>
+                                                                            <input type="text" name="detailedAddress"
+                                                                                value="<%= pharmacy.detailedAddress || '' %>"
+                                                                                style="width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px;"
+                                                                                placeholder="مثال: بجوار مسجد التقوى، عمارة الأمل، الطابق الأرضي - مقابل سوبرماركت الهدى" />
+                                                                        </div>
+                                                                        <div>
+                                                                            <label
+                                                                                style="display:block; margin-bottom:6px; font-weight:600;">رقم
+                                                                                الترخيص</label>
+                                                                            <input type="text" name="license"
+                                                                                value="<%= pharmacy.license %>"
+                                                                                style="width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px;" />
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+                                                                <div
+                                                                    style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:16px;">
+                                                                    <h4 style="margin:0 0 12px; color:#0f172a;"><i
+                                                                            class="fa-solid fa-user-clock"
+                                                                            style="color:#0f766e;"></i> مواعيد العمل
+                                                                        ودوام الكادر</h4>
+                                                                    <div style="display:grid; gap:12px;">
+                                                                        <!-- General Work Hours -->
+                                                                        <div>
+                                                                            <label
+                                                                                style="display:block; margin-bottom:6px; font-weight:600;"><i
+                                                                                    class="fa-solid fa-clock text-primary"></i>
+                                                                                ساعات العمل العامة للصيدلية</label>
+                                                                            <div
+                                                                                style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                                                                                <select name="workStart"
+                                                                                    style="width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px;">
+                                                                                    <option value="">اختر البداية
+                                                                                    </option>
+                                                                                    <% [ '12:00 AM' , '1:00 AM'
+                                                                                        , '2:00 AM' , '3:00 AM'
+                                                                                        , '4:00 AM' , '5:00 AM'
+                                                                                        , '6:00 AM' , '7:00 AM'
+                                                                                        , '8:00 AM' , '9:00 AM'
+                                                                                        , '10:00 AM' , '11:00 AM'
+                                                                                        , '12:00 PM' , '1:00 PM'
+                                                                                        , '2:00 PM' , '3:00 PM'
+                                                                                        , '4:00 PM' , '5:00 PM'
+                                                                                        , '6:00 PM' , '7:00 PM'
+                                                                                        , '8:00 PM' , '9:00 PM'
+                                                                                        , '10:00 PM' , '11:00 PM'
+                                                                                        ].forEach((time)=> {
+                                                                                        %>
+                                                                                        <option value="<%= time %>"
+                                                                                            <%=pharmacy.workHours &&
+                                                                                            pharmacy.workHours.indexOf(time)===0
+                                                                                            ? 'selected' : '' %>><%=
+                                                                                                time %>
+                                                                                        </option>
+                                                                                        <% }); %>
+                                                                                </select>
+                                                                                <select name="workEnd"
+                                                                                    style="width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px;">
+                                                                                    <option value="">اختر النهاية
+                                                                                    </option>
+                                                                                    <% [ '12:00 AM' , '1:00 AM'
+                                                                                        , '2:00 AM' , '3:00 AM'
+                                                                                        , '4:00 AM' , '5:00 AM'
+                                                                                        , '6:00 AM' , '7:00 AM'
+                                                                                        , '8:00 AM' , '9:00 AM'
+                                                                                        , '10:00 AM' , '11:00 AM'
+                                                                                        , '12:00 PM' , '1:00 PM'
+                                                                                        , '2:00 PM' , '3:00 PM'
+                                                                                        , '4:00 PM' , '5:00 PM'
+                                                                                        , '6:00 PM' , '7:00 PM'
+                                                                                        , '8:00 PM' , '9:00 PM'
+                                                                                        , '10:00 PM' , '11:00 PM'
+                                                                                        ].forEach((time)=> {
+                                                                                        %>
+                                                                                        <option value="<%= time %>"
+                                                                                            <%=pharmacy.workHours &&
+                                                                                            pharmacy.workHours.indexOf(time)>
+                                                                                            0 ? 'selected' : '' %>><%=
+                                                                                                time %>
+                                                                                        </option>
+                                                                                        <% }); %>
+                                                                                </select>
+                                                                            </div>
+                                                                        </div>
+
+                                                                        <!-- Female Pharmacist Shift -->
+                                                                        <div
+                                                                            style="background:#fff; border:1px solid #fbcfe8; border-radius:10px; padding:12px;">
+                                                                            <label
+                                                                                style="display:block; margin-bottom:6px; font-weight:700; color:#be185d;">
+                                                                                <i class="fa-solid fa-user-nurse"></i>
+                                                                                موعد دوام الصيدلانية (أنثى)
+                                                                            </label>
+                                                                            <div
+                                                                                style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:6px;">
+                                                                                <select name="femaleStart"
+                                                                                    style="width:100%; padding:8px 10px; border:1px solid #f472b6; border-radius:8px; font-size:13px;">
+                                                                                    <option value="">بداية دوام
+                                                                                        الصيدلانية</option>
+                                                                                    <% [ '12:00 AM' , '1:00 AM'
+                                                                                        , '2:00 AM' , '3:00 AM'
+                                                                                        , '4:00 AM' , '5:00 AM'
+                                                                                        , '6:00 AM' , '7:00 AM'
+                                                                                        , '8:00 AM' , '9:00 AM'
+                                                                                        , '10:00 AM' , '11:00 AM'
+                                                                                        , '12:00 PM' , '1:00 PM'
+                                                                                        , '2:00 PM' , '3:00 PM'
+                                                                                        , '4:00 PM' , '5:00 PM'
+                                                                                        , '6:00 PM' , '7:00 PM'
+                                                                                        , '8:00 PM' , '9:00 PM'
+                                                                                        , '10:00 PM' , '11:00 PM'
+                                                                                        ].forEach((time)=> {
+                                                                                        %>
+                                                                                        <option value="<%= time %>"
+                                                                                            <%=pharmacy.femalePharmacistHours
+                                                                                            &&
+                                                                                            pharmacy.femalePharmacistHours.indexOf(time)===0
+                                                                                            ? 'selected' : '' %>><%=
+                                                                                                time %>
+                                                                                        </option>
+                                                                                        <% }); %>
+                                                                                </select>
+                                                                                <select name="femaleEnd"
+                                                                                    style="width:100%; padding:8px 10px; border:1px solid #f472b6; border-radius:8px; font-size:13px;">
+                                                                                    <option value="">نهاية دوام
+                                                                                        الصيدلانية</option>
+                                                                                    <% [ '12:00 AM' , '1:00 AM'
+                                                                                        , '2:00 AM' , '3:00 AM'
+                                                                                        , '4:00 AM' , '5:00 AM'
+                                                                                        , '6:00 AM' , '7:00 AM'
+                                                                                        , '8:00 AM' , '9:00 AM'
+                                                                                        , '10:00 AM' , '11:00 AM'
+                                                                                        , '12:00 PM' , '1:00 PM'
+                                                                                        , '2:00 PM' , '3:00 PM'
+                                                                                        , '4:00 PM' , '5:00 PM'
+                                                                                        , '6:00 PM' , '7:00 PM'
+                                                                                        , '8:00 PM' , '9:00 PM'
+                                                                                        , '10:00 PM' , '11:00 PM'
+                                                                                        ].forEach((time)=> {
+                                                                                        %>
+                                                                                        <option value="<%= time %>"
+                                                                                            <%=pharmacy.femalePharmacistHours
+                                                                                            &&
+                                                                                            pharmacy.femalePharmacistHours.indexOf(time)>
+                                                                                            0 ? 'selected' : '' %>><%=
+                                                                                                time %>
+                                                                                        </option>
+                                                                                        <% }); %>
+                                                                                </select>
+                                                                            </div>
+                                                                            <input type="text"
+                                                                                name="femalePharmacistHours"
+                                                                                value="<%= pharmacy.femalePharmacistHours || '' %>"
+                                                                                placeholder="أو اكتب الموعد نصياً (مثال: الفترة الصباحية من 8:00 ص إلى 2:00 م)"
+                                                                                style="width:100%; padding:6px 10px; border:1px solid #fbcfe8; border-radius:8px; font-size:12px;" />
+                                                                        </div>
+
+                                                                        <!-- Male Pharmacist Shift -->
+                                                                        <div
+                                                                            style="background:#fff; border:1px solid #bfdbfe; border-radius:10px; padding:12px;">
+                                                                            <label
+                                                                                style="display:block; margin-bottom:6px; font-weight:700; color:#1d4ed8;">
+                                                                                <i class="fa-solid fa-user-doctor"></i>
+                                                                                موعد دوام الصيدلي (ذكر)
+                                                                            </label>
+                                                                            <div
+                                                                                style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:6px;">
+                                                                                <select name="maleStart"
+                                                                                    style="width:100%; padding:8px 10px; border:1px solid #60a5fa; border-radius:8px; font-size:13px;">
+                                                                                    <option value="">بداية دوام الصيدلي
+                                                                                    </option>
+                                                                                    <% [ '12:00 AM' , '1:00 AM'
+                                                                                        , '2:00 AM' , '3:00 AM'
+                                                                                        , '4:00 AM' , '5:00 AM'
+                                                                                        , '6:00 AM' , '7:00 AM'
+                                                                                        , '8:00 AM' , '9:00 AM'
+                                                                                        , '10:00 AM' , '11:00 AM'
+                                                                                        , '12:00 PM' , '1:00 PM'
+                                                                                        , '2:00 PM' , '3:00 PM'
+                                                                                        , '4:00 PM' , '5:00 PM'
+                                                                                        , '6:00 PM' , '7:00 PM'
+                                                                                        , '8:00 PM' , '9:00 PM'
+                                                                                        , '10:00 PM' , '11:00 PM'
+                                                                                        ].forEach((time)=> {
+                                                                                        %>
+                                                                                        <option value="<%= time %>"
+                                                                                            <%=pharmacy.malePharmacistHours
+                                                                                            &&
+                                                                                            pharmacy.malePharmacistHours.indexOf(time)===0
+                                                                                            ? 'selected' : '' %>><%=
+                                                                                                time %>
+                                                                                        </option>
+                                                                                        <% }); %>
+                                                                                </select>
+                                                                                <select name="maleEnd"
+    style="width:100%; padding:8px 10px; border:1px solid #60a5fa; border-radius:8px; font-size:13px;">
+
+    <option value="">نهاية دوام الصيدلي</option>
+
+    <%
+        [
+            '12:00 PM',
+            '01:00 PM',
+            '02:00 PM',
+            '03:00 PM',
+            '04:00 PM',
+            '05:00 PM',
+            '06:00 PM',
+            '07:00 PM',
+            '08:00 PM',
+            '09:00 PM',
+            '10:00 PM',
+            '11:00 PM',
+            '12:00 AM',
+            '01:00 AM',
+            '02:00 AM'
+        ].forEach((time) => {
+    %>
+
+        <option value="<%= time %>"
+            <%= pharmacy.malePharmacistHours &&
+                pharmacy.malePharmacistHours.indexOf(time) > 0
+                ? 'selected'
+                : '' %>>
+            <%= time %>
+        </option>
+
+    <% }); %>
+
+</select>
+                                                                            </div>
+                                                                            <input type="text"
+                                                                                name="malePharmacistHours"
+                                                                                value="<%= pharmacy.malePharmacistHours || '' %>"
+                                                                                placeholder="أو اكتب الموعد نصياً (مثال: الفترة المسائية من 2:00 م إلى 10:00 م)"
+                                                                                style="width:100%; padding:6px 10px; border:1px solid #bfdbfe; border-radius:8px; font-size:12px;" />
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+                                                                <!-- User Notes & Announcements -->
+                                                                <div
+                                                                    style="grid-column: 1 / -1; background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:16px;">
+                                                                    <h4 style="margin:0 0 8px; color:#0f172a;">
+                                                                        <i class="fa-solid fa-bullhorn"
+                                                                            style="color:#f59e0b;"></i> ملاحظات وتنبيهات
+                                                                        للمستخدمين والزوار
+                                                                    </h4>
+                                                                    <p
+                                                                        style="color:#64748b; font-size:13px; margin-bottom:10px;">
+                                                                        ستظهر هذه الملاحظات بشكل بارز في صفحة صيدليتك
+                                                                        للزوار والمرضى (مثل: خدمات الفحص المجاني،
+                                                                        التوصيل، الإجازات، استشارات دوائية).
+                                                                    </p>
+                                                                    <textarea name="userNotes" rows="3"
+                                                                        style="width:100%; padding:10px 14px; border:1px solid #cbd5e1; border-radius:10px; font-family:inherit; font-size:14px; resize:vertical;"
+                                                                        placeholder="اكتب هنا أي ملاحظات أو إرشادات ترغب في إظهارها لزوار صفحة الصيدلية..."><%= pharmacy.userNotes || '' %></textarea>
+                                                                </div>
+
+                                                                <!-- Social Links -->
+                                                                <div
+                                                                    style="grid-column: 1 / -1; background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:16px;">
+                                                                    <h4 style="margin:0 0 12px; color:#0f172a;"><i
+                                                                            class="fa-solid fa-share-nodes"
+                                                                            style="color:#0f766e;"></i> روابط التواصل
+                                                                        والموقع الإلكتروني</h4>
+                                                                    <div
+                                                                        style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+                                                                        <div>
+                                                                            <label
+                                                                                style="display:block; margin-bottom:6px; font-weight:600;"><i
+                                                                                    class="fa-brands fa-facebook text-primary"></i>
+                                                                                فيسبوك</label>
+                                                                            <input type="text" name="facebook"
+                                                                                value="<%= social.facebook || '' %>"
+                                                                                style="width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px;"
+                                                                                placeholder="رابط الصفحة أو المعرف" />
+                                                                        </div>
+                                                                        <div>
+                                                                            <label
+                                                                                style="display:block; margin-bottom:6px; font-weight:600;"><i
+                                                                                    class="fa-brands fa-instagram text-danger"></i>
+                                                                                إنستغرام</label>
+                                                                            <input type="text" name="instagram"
+                                                                                value="<%= social.instagram || '' %>"
+                                                                                style="width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px;"
+                                                                                placeholder="رابط الحساب" />
+                                                                        </div>
+                                                                        <div>
+                                                                            <label
+                                                                                style="display:block; margin-bottom:6px; font-weight:600;"><i
+                                                                                    class="fa-brands fa-whatsapp text-success"></i>
+                                                                                واتساب</label>
+                                                                            <input type="text" name="whatsapp"
+                                                                                value="<%= social.whatsapp || '' %>"
+                                                                                style="width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px;"
+                                                                                placeholder="مثال: 0599123456" />
+                                                                        </div>
+                                                                        <div>
+                                                                            <label
+                                                                                style="display:block; margin-bottom:6px; font-weight:600;"><i
+                                                                                    class="fa-solid fa-globe text-secondary"></i>
+                                                                                الموقع الإلكتروني</label>
+                                                                            <input type="text" name="website"
+                                                                                value="<%= social.website || '' %>"
+                                                                                style="width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px;"
+                                                                                placeholder="https://example.com" />
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+                                                                <div
+                                                                    style="grid-column: 1 / -1; background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:16px;">
+                                                                    <div
+                                                                        style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+                                                                        <h4 style="margin:0; color:#0f172a;"><i
+                                                                                class="fa-solid fa-map-location-dot"
+                                                                                style="color:#0f766e;"></i> موقع
+                                                                            الصيدلية على الخريطة</h4>
+                                                                        <button type="button" id="locateMeSettingsBtn"
+                                                                            style="background:#ecfeff; color:#0f766e; border:1px solid #a5f3fc; border-radius:999px; padding:6px 16px; font-size:13px; font-weight:700; cursor:pointer;">
+                                                                            <i
+                                                                                class="fa-solid fa-location-crosshairs"></i>
+                                                                            استخدام موقعي الحالي
+                                                                        </button>
+                                                                    </div>
+                                                                    <p
+                                                                        style="color:#64748b; font-size:13px; margin-bottom:10px;">
+                                                                        اضغط على الخريطة لتحديد موقع الصيدلية أو قم بسحب
+                                                                        العلامة (Marker) لتعديل الموقع.</p>
+
+                                                                    <div id="settingsPharmacyMap"
+                                                                        style="height:300px; width:100%; border-radius:12px; border:1px solid #cbd5e1;">
+                                                                    </div>
+
+                                                                    <div
+                                                                        style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px;">
+                                                                        <div>
+                                                                            <label
+                                                                                style="display:block; margin-bottom:4px; font-size:13px; color:#475569; font-weight:600;">خط
+                                                                                العرض (Latitude)</label>
+                                                                            <input type="text" id="settingsLatInput"
+                                                                                name="latitude"
+                                                                                value="<%= loc ? loc.lat : '' %>"
+                                                                                readonly
+                                                                                style="width:100%; padding:8px 12px; border:1px solid #cbd5e1; border-radius:10px; background:#fff;"
+                                                                                placeholder="مثال: 31.509">
+                                                                        </div>
+                                                                        <div>
+                                                                            <label
+                                                                                style="display:block; margin-bottom:4px; font-size:13px; color:#475569; font-weight:600;">خط
+                                                                                الطول (Longitude)</label>
+                                                                            <input type="text" id="settingsLngInput"
+                                                                                name="longitude"
+                                                                                value="<%= loc ? loc.lng : '' %>"
+                                                                                readonly
+                                                                                style="width:100%; padding:8px 12px; border:1px solid #cbd5e1; border-radius:10px; background:#fff;"
+                                                                                placeholder="مثال: 34.463">
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </form>
                                             </div>
                                         </div>
-                                        <span class="med-revenue">₪340</span>
-                                    </li>
-                                    <li class="top-med-item">
-                                        <span class="med-rank">02</span>
-                                        <div class="med-info"><span class="med-name">باراسيتامول 1g</span>
-                                            <div class="med-bar-wrap">
-                                                <div class="med-bar" style="width:70%"></div>
-                                            </div>
-                                        </div>
-                                        <span class="med-revenue">₪210</span>
-                                    </li>
-                                    <li class="top-med-item">
-                                        <span class="med-rank">03</span>
-                                        <div class="med-info"><span class="med-name">أتورفاستاتين 20mg</span>
-                                            <div class="med-bar-wrap">
-                                                <div class="med-bar" style="width:55%"></div>
-                                            </div>
-                                        </div>
-                                        <span class="med-revenue">₪190</span>
-                                    </li>
-                                    <li class="top-med-item">
-                                        <span class="med-rank">04</span>
-                                        <div class="med-info"><span class="med-name">ميتفورمين 850mg</span>
-                                            <div class="med-bar-wrap">
-                                                <div class="med-bar" style="width:42%"></div>
-                                            </div>
-                                        </div>
-                                        <span class="med-revenue">₪140</span>
-                                    </li>
-                                    <li class="top-med-item">
-                                        <span class="med-rank">05</span>
-                                        <div class="med-info"><span class="med-name">فيتامين D3</span>
-                                            <div class="med-bar-wrap">
-                                                <div class="med-bar" style="width:30%"></div>
-                                            </div>
-                                        </div>
-                                        <span class="med-revenue">₪95</span>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
+                                    </section>
+                                    <% } else { %>
+                                        <section class="page active" id="page-overview">
 
-                        <!-- Recent Transactions -->
-                        <div class="card">
-                            <div class="card-header">
-                                <h3 class="card-title">آخر المبيعات</h3>
-                                <a href="#" class="card-link" data-page="sales">عرض الكل <i
-                                        class="fa-solid fa-arrow-left"></i></a>
-                            </div>
-                            <div class="table-wrapper">
-                                <table class="data-table">
-                                    <thead>
-                                        <tr>
-                                            <th>رقم الفاتورة</th>
-                                            <th>اسم العميل</th>
-                                            <th>الأدوية</th>
-                                            <th>الوقت</th>
-                                            <th>المبلغ</th>
-                                            <th>الحالة</th>
-                                            <th></th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td><span class="invoice-num">#1042</span></td>
-                                            <td>أحمد محمود</td>
-                                            <td>3 أصناف</td>
-                                            <td>10:34 ص</td>
-                                            <td class="fw-bold">₪87</td>
-                                            <td><span class="badge badge--success">مدفوعة</span></td>
-                                            <td><button class="btn-icon"><i class="fa-solid fa-eye"></i></button></td>
-                                        </tr>
-                                        <tr>
-                                            <td><span class="invoice-num">#1041</span></td>
-                                            <td>سارة خالد</td>
-                                            <td>2 صنفين</td>
-                                            <td>10:23 ص</td>
-                                            <td class="fw-bold">₪215</td>
-                                            <td><span class="badge badge--success">مدفوعة</span></td>
-                                            <td><button class="btn-icon"><i class="fa-solid fa-eye"></i></button></td>
-                                        </tr>
-                                        <tr>
-                                            <td><span class="invoice-num">#1040</span></td>
-                                            <td>محمد علي</td>
-                                            <td>1 صنف</td>
-                                            <td>10:11 ص</td>
-                                            <td class="fw-bold">₪52</td>
-                                            <td><span class="badge badge--warn">آجل</span></td>
-                                            <td><button class="btn-icon"><i class="fa-solid fa-eye"></i></button></td>
-                                        </tr>
-                                        <tr>
-                                            <td><span class="invoice-num">#1039</span></td>
-                                            <td>ريم يوسف</td>
-                                            <td>4 أصناف</td>
-                                            <td>09:55 ص</td>
-                                            <td class="fw-bold">₪310</td>
-                                            <td><span class="badge badge--success">مدفوعة</span></td>
-                                            <td><button class="btn-icon"><i class="fa-solid fa-eye"></i></button></td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </section>
+                                            <!-- Pharmacy Welcome Banner -->
+                                            <div class="overview-welcome-card mb-4"
+                                                style="background: linear-gradient(135deg, #076358 0%, #0d1f1c 100%); color: #fff; border-radius: 18px; padding: 24px; box-shadow: 0 10px 25px rgba(10, 124, 110, 0.18); position: relative; overflow: hidden;">
+                                                <div
+                                                    style="position: absolute; left: -20px; bottom: -20px; font-size: 150px; color: rgba(255,255,255,0.03); pointer-events: none;">
+                                                    <i class="fa-solid fa-hospital"></i>
+                                                </div>
+                                                <div
+                                                    style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; position:relative; z-index:1;">
+                                                    <div>
+                                                        <div
+                                                            style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+                                                            <span
+                                                                style="background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 700;">
+                                                                <i class="fa-solid fa-circle-check"></i>
+                                                                <%= pharmacy.status==='approved' ? 'صيدلية معتمدة ونشطة'
+                                                                    : 'قيد المراجعة' %>
+                                                            </span>
+                                                            <% if (pharmacy.license) { %>
+                                                                <span
+                                                                    style="background: rgba(255, 255, 255, 0.1); color: #e2e8f0; border-radius: 999px; padding: 4px 12px; font-size: 12px;">
+                                                                    ترخيص رقم: <%= pharmacy.license %>
+                                                                </span>
+                                                                <% } %>
+                                                        </div>
+                                                        <h2 style="margin:0 0 6px; font-size:24px; font-weight:800;">
+                                                            <%= pharmacy.pharmName %>
+                                                        </h2>
+                                                        <p style="margin:0; opacity:0.85; font-size:14px;">
+                                                            <i class="fa-solid fa-location-dot me-1 text-warning"></i>
+                                                            <%= pharmacy.city %> — <%= pharmacy.address %>
+                                                                    <% if (pharmacy.detailedAddress) { %>
+                                                                        <span style="opacity:0.75; font-size:13px;">(<%=
+                                                                                pharmacy.detailedAddress %>)</span>
+                                                                        <% } %>
+                                                        </p>
+                                                    </div>
+                                                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                                                        <a href="/pharmPage/<%= pharmacy._id %>" target="_blank"
+                                                            style="background:#fff; color:#076358; font-weight:700; padding:10px 18px; border-radius:12px; text-decoration:none; display:inline-flex; align-items:center; gap:8px; font-size:14px; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
+                                                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                                            معاينة الصفحة الشخصية
+                                                        </a>
+                                                        <a href="/pharmacy_dashbord/<%= pharmacy._id %>?tab=settings"
+                                                            style="background:rgba(255,255,255,0.15); color:#fff; font-weight:700; padding:10px 18px; border-radius:12px; text-decoration:none; display:inline-flex; align-items:center; gap:8px; font-size:14px; border:1px solid rgba(255,255,255,0.25);">
+                                                            <i class="fa-solid fa-gear"></i> الإعدادات
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
 
+                                            <!-- Real Statistics KPI Grid -->
+                                            <div class="kpi-grid mb-4">
+                                                <!-- Medicines KPI -->
+                                                <div class="kpi-card kpi-card--green">
+                                                    <div class="kpi-icon"><i class="fa-solid fa-pills"></i></div>
+                                                    <div class="kpi-body">
+                                                        <span class="kpi-label">الأدوية المتوفرة بالمخزون</span>
+                                                        <span class="kpi-value">
+                                                            <%= stats ? stats.medicinesCount : 0 %> دواء
+                                                        </span>
+                                                        <a href="/medicine_home/<%= pharmacy._id %>?key=avail"
+                                                            class="kpi-change kpi-change--up"
+                                                            style="text-decoration:none;">
+                                                            <i class="fa-solid fa-plus-circle"></i> إضافة وإدارة الأدوية
+                                                        </a>
+                                                    </div>
+                                                </div>
 
+                                                <!-- Offers KPI -->
+                                                <div class="kpi-card kpi-card--orange">
+                                                    <div class="kpi-icon"><i class="fa-solid fa-tags"></i></div>
+                                                    <div class="kpi-body">
+                                                        <span class="kpi-label">العروض النشطة</span>
+                                                        <span class="kpi-value">
+                                                            <%= stats ? stats.activeOffersCount : 0 %> عرض
+                                                        </span>
+                                                        <a href="/offers_home/<%= pharmacy._id %>?key=all"
+                                                            class="kpi-change kpi-change--up"
+                                                            style="text-decoration:none;">
+                                                            <i class="fa-solid fa-percent"></i> من إجمالي <%= stats ?
+                                                                stats.totalOffersCount : 0 %> عرض
+                                                        </a>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Tips KPI -->
+                                                <div class="kpi-card kpi-card--blue">
+                                                    <div class="kpi-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                                                    <div class="kpi-body">
+                                                        <span class="kpi-label">النصائح المنشورة</span>
+                                                        <span class="kpi-value">
+                                                            <%= stats ? stats.tipsCount : 0 %> نصيحة
+                                                        </span>
+                                                        <a href="/tips_home/<%= pharmacy._id %>"
+                                                            class="kpi-change kpi-change--up"
+                                                            style="text-decoration:none;">
+                                                            <i class="fa-solid fa-file-pen"></i> نشر وإدارة النصائح
+                                                        </a>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Rating KPI -->
+                                                <div class="kpi-card kpi-card--red">
+                                                    <div class="kpi-icon" style="background:#fef3c7; color:#d97706;"><i
+                                                            class="fa-solid fa-star"></i></div>
+                                                    <div class="kpi-body">
+                                                        <span class="kpi-label">متوسط التقييم العام</span>
+                                                        <span class="kpi-value">
+                                                            <%= stats ? stats.averageRating : 0 %> / 5
+                                                        </span>
+                                                        <span class="kpi-change"
+                                                            style="color:#0f766e; font-weight:700;">
+                                                            <i class="fa-solid fa-users"></i> إجمالي <span
+                                                                id="kpiRatingCount">
+                                                                <%= stats ? stats.ratingsCount : 0 %>
+                                                            </span> تقييم
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Working Schedule & Quick Summary Widget -->
+                                            <div
+                                                style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:18px; margin-bottom:24px;">
+
+                                                <!-- Shifts & Hours Widget -->
+                                                <div class="card" style="margin:0;">
+                                                    <div class="card-header"
+                                                        style="border-bottom:1px solid #f1f5f9; padding-bottom:12px;">
+                                                        <h3 class="card-title" style="font-size:16px;"><i
+                                                                class="fa-solid fa-user-clock text-primary"></i> مواعيد
+                                                            العمل ودوام الكادر الصيدلاني</h3>
+                                                        <a href="/pharmacy_dashbord/<%= pharmacy._id %>?tab=settings"
+                                                            class="card-link"><i class="fa-solid fa-pen-to-square"></i>
+                                                            تعديل</a>
+                                                    </div>
+                                                    <div style="display:grid; gap:12px; margin-top:14px;">
+                                                        <div
+                                                            style="display:flex; justify-content:space-between; align-items:center; background:#f8fafc; padding:10px 14px; border-radius:10px; border:1px solid #e2e8f0;">
+                                                            <span
+                                                                style="font-size:13px; font-weight:600; color:#475569;"><i
+                                                                    class="fa-solid fa-clock text-muted me-1"></i> دوام
+                                                                الصيدلية العام</span>
+                                                            <span
+                                                                style="font-size:13px; font-weight:700; color:#0f172a;">
+                                                                <%= pharmacy.workHours || '8:00 AM - 6:00 PM' %>
+                                                            </span>
+                                                        </div>
+                                                        <div
+                                                            style="display:flex; justify-content:space-between; align-items:center; background:#fdf2f8; padding:10px 14px; border-radius:10px; border:1px solid #fbcfe8;">
+                                                            <span
+                                                                style="font-size:13px; font-weight:700; color:#be185d;"><i
+                                                                    class="fa-solid fa-user-nurse me-1"></i> دوام
+                                                                الصيدلانية (أنثى)</span>
+                                                            <span
+                                                                style="font-size:13px; font-weight:700; color:#9d174d;">
+                                                                <%= pharmacy.femalePharmacistHours || 'غير محدد' %>
+                                                            </span>
+                                                        </div>
+                                                        <div
+                                                            style="display:flex; justify-content:space-between; align-items:center; background:#eff6ff; padding:10px 14px; border-radius:10px; border:1px solid #bfdbfe;">
+                                                            <span
+                                                                style="font-size:13px; font-weight:700; color:#1d4ed8;"><i
+                                                                    class="fa-solid fa-user-doctor me-1"></i> دوام
+                                                                الصيدلي (ذكر)</span>
+                                                            <span
+                                                                style="font-size:13px; font-weight:700; color:#1e40af;">
+                                                                <%= pharmacy.malePharmacistHours || 'غير محدد' %>
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Live Pharmacy Notes & Highlights -->
+                                                <div class="card" style="margin:0;">
+                                                    <div class="card-header"
+                                                        style="border-bottom:1px solid #f1f5f9; padding-bottom:12px;">
+                                                        <h3 class="card-title" style="font-size:16px;"><i
+                                                                class="fa-solid fa-bullhorn text-warning"></i> ملاحظات
+                                                            وتنبيهات الزوار</h3>
+                                                        <a href="/pharmacy_dashbord/<%= pharmacy._id %>?tab=settings"
+                                                            class="card-link"><i class="fa-solid fa-pen-to-square"></i>
+                                                            تعديل</a>
+                                                    </div>
+                                                    <div style="margin-top:14px;">
+                                                        <% if (pharmacy.userNotes && pharmacy.userNotes.trim()) { %>
+                                                            <div
+                                                                style="background:#fffbeb; border:1px solid #fde68a; border-right:4px solid #f59e0b; border-radius:12px; padding:14px; color:#78350f; font-size:13px; line-height:1.7; white-space:pre-line;">
+                                                                <%= pharmacy.userNotes %>
+                                                            </div>
+                                                            <% } else { %>
+                                                                <div
+                                                                    style="background:#f8fafc; border:1px dashed #cbd5e1; border-radius:12px; padding:24px; text-align:center; color:#94a3b8;">
+                                                                    <i
+                                                                        class="fa-solid fa-message fa-2x mb-2 text-muted"></i>
+                                                                    <p style="margin:0; font-size:13px;">لم تقم بإضافة
+                                                                        ملاحظات خاصة بالزوار بعد. يمكنك إضافتها من تبويب
+                                                                        الإعدادات لتظهر للزوار في صفحة صيدليتك.</p>
+                                                                </div>
+                                                                <% } %>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Recent Medicines & Offers Row -->
+                                            <div
+                                                style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:18px; margin-bottom:24px;">
+
+                                                <!-- In-Stock Medicines -->
+                                                <div class="card" style="margin:0;">
+                                                    <div class="card-header"
+                                                        style="border-bottom:1px solid #f1f5f9; padding-bottom:12px;">
+                                                        <h3 class="card-title" style="font-size:16px;"><i
+                                                                class="fa-solid fa-pills text-success"></i> أحدث الأدوية
+                                                            المضافة</h3>
+                                                        <a href="/medicine_home/<%= pharmacy._id %>?key=avail" class="card-link">إدارة
+                                                            الأدوية (<%= stats ? stats.medicinesCount : 0 %>) <i
+                                                                    class="fa-solid fa-arrow-left"></i></a>
+                                                    </div>
+                                                    <div style="margin-top:12px;">
+                                                        <% if (typeof recentMedicines !=='undefined' && recentMedicines
+                                                            && recentMedicines.length> 0) { %>
+                                                            <div class="table-wrapper">
+                                                                <table class="data-table" style="font-size:13px;">
+                                                                    <thead>
+                                                                        <tr>
+                                                                            <th>اسم الدواء</th>
+                                                                            <th>الجرعة</th>
+                                                                            <th>السعر</th>
+                                                                            <th>الحالة</th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                        <% recentMedicines.forEach((item)=> { %>
+                                                                            <% const med=item.medisenc || {}; %>
+                                                                                <tr>
+                                                                                    <td>
+                                                                                        <div
+                                                                                            style="font-weight:700; color:#0f172a;">
+                                                                                            <%= med.tradeName ||
+                                                                                                med.genericName
+                                                                                                || 'دواء مسجل' %>
+                                                                                        </div>
+                                                                                        <div
+                                                                                            style="font-size:11px; color:#64748b;">
+                                                                                            <%= med.genericName || '' %>
+                                                                                        </div>
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        <%= item.dose || med.strength
+                                                                                            || '-' %>
+                                                                                    </td>
+                                                                                    <td class="fw-bold"
+                                                                                        style="color:#0f766e;">
+                                                                                        <%= item.price ? '₪' +
+                                                                                            item.price : '-' %>
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        <% if (item.status==='متاح' ) {
+                                                                                            %>
+                                                                                            <span class="badge"
+                                                                                                style="background:#dcfce7; color:#15803d; border-radius:6px; padding:3px 8px; font-size:11px;">متوفر</span>
+                                                                                            <% } else { %>
+                                                                                                <span class="badge"
+                                                                                                    style="background:#fee2e2; color:#b91c1c; border-radius:6px; padding:3px 8px; font-size:11px;">غير
+                                                                                                    متوفر</span>
+                                                                                                <% } %>
+                                                                                    </td>
+                                                                                </tr>
+                                                                                <% }); %>
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                            <% } else { %>
+                                                                <div
+                                                                    style="text-align:center; padding:30px 10px; color:#94a3b8;">
+                                                                    <i
+                                                                        class="fa-solid fa-pills fa-2x mb-2 text-muted"></i>
+                                                                    <p style="font-size:13px; margin-bottom:10px;">لا
+                                                                        توجد أدوية مضافة في مخزون الصيدلية بعد.</p>
+                                                                    <a href="/add_medicine/<%= pharmacy._id %>"
+                                                                        style="background:#0f766e; color:#fff; padding:6px 14px; border-radius:8px; font-size:12px; text-decoration:none; font-weight:700;">+
+                                                                        إضافة أدوية</a>
+                                                                </div>
+                                                                <% } %>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Recent Active Offers -->
+                                                <div class="card" style="margin:0;">
+                                                    <div class="card-header"
+                                                        style="border-bottom:1px solid #f1f5f9; padding-bottom:12px;">
+                                                        <h3 class="card-title" style="font-size:16px;"><i
+                                                                class="fa-solid fa-tags text-warning"></i> العروض
+                                                            الترويجية</h3>
+                                                        <a href="/offers_home/<%= pharmacy._id %>?key=all" class="card-link">إدارة
+                                                            العروض (<%= stats ? stats.activeOffersCount : 0 %>) <i
+                                                                    class="fa-solid fa-arrow-left"></i></a>
+                                                    </div>
+                                                    <div style="margin-top:12px;">
+                                                        <% if (typeof recentOffers !=='undefined' && recentOffers &&
+                                                            recentOffers.length> 0) { %>
+                                                            <div style="display:grid; gap:10px;">
+                                                                <% recentOffers.forEach((offer)=> { %>
+                                                                    <div
+                                                                        style="display:flex; justify-content:space-between; align-items:center; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px 14px;">
+                                                                        <div>
+                                                                            <div
+                                                                                style="font-weight:700; font-size:13px; color:#0f172a;">
+                                                                                <%= offer.title %>
+                                                                            </div>
+                                                                            <div style="font-size:11px; color:#64748b;">
+                                                                                <% if (offer.discountPercentage) { %>
+                                                                                    خصم <%= offer.discountPercentage %>%
+                                                                                        <% } %>
+                                                                                            <% if (offer.originalPrice
+                                                                                                && offer.offerPrice) {
+                                                                                                %>
+                                                                                                — <span
+                                                                                                    style="text-decoration:line-through;">₪
+                                                                                                    <%= offer.originalPrice
+                                                                                                        %>
+                                                                                                </span>
+                                                                                                <strong
+                                                                                                    style="color:#0f766e;">₪
+                                                                                                    <%= offer.offerPrice
+                                                                                                        %>
+                                                                                                </strong>
+                                                                                                <% } %>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div>
+                                                                            <% if (offer.isActive) { %>
+                                                                                <span class="badge"
+                                                                                    style="background:#dcfce7; color:#15803d; border-radius:6px; padding:4px 8px; font-size:11px;">نشط</span>
+                                                                                <% } else { %>
+                                                                                    <span class="badge"
+                                                                                        style="background:#f1f5f9; color:#64748b; border-radius:6px; padding:4px 8px; font-size:11px;">متوقف</span>
+                                                                                    <% } %>
+                                                                        </div>
+                                                                    </div>
+                                                                    <% }); %>
+                                                            </div>
+                                                            <% } else { %>
+                                                                <div
+                                                                    style="text-align:center; padding:30px 10px; color:#94a3b8;">
+                                                                    <i
+                                                                        class="fa-solid fa-tags fa-2x mb-2 text-muted"></i>
+                                                                    <p style="font-size:13px; margin-bottom:10px;">لا
+                                                                        توجد عروض ترويجية نشطة حالياً.</p>
+                                                                    <a href="/add_offer/<%= pharmacy._id %>"
+                                                                        style="background:#f59e0b; color:#fff; padding:6px 14px; border-radius:8px; font-size:12px; text-decoration:none; font-weight:700;">+
+                                                                        إنشاء عرض جديد</a>
+                                                                </div>
+                                                                <% } %>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Patient Reviews & Comments Management Section -->
+                                            <div class="card" id="reviewsManagementSection">
+                                                <div class="card-header"
+                                                    style="border-bottom:1px solid #f1f5f9; padding-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                                                    <div>
+                                                        <h3 class="card-title"
+                                                            style="font-size:17px; margin-bottom:4px;">
+                                                            <i class="fa-solid fa-star text-warning me-1"></i> إدارة
+                                                            تقييمات وتعليقات المرضى والزوار
+                                                        </h3>
+                                                        <p style="margin:0; font-size:13px; color:#64748b;">
+                                                            يمكنك هنا مراجعة كافة التقييمات والتعليقات الواردة من
+                                                            المستخدمين مع إمكانية حذف أي تعليق غير لائق.
+                                                        </p>
+                                                    </div>
+                                                    <div
+                                                        style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:12px; padding:8px 16px; text-align:center;">
+                                                        <span
+                                                            style="font-size:12px; color:#15803d; font-weight:600; display:block;">متوسط
+                                                            التقييم العام</span>
+                                                        <strong style="color:#0f766e; font-size:18px;">
+                                                            <%= stats ? stats.averageRating : 0 %>
+                                                        </strong> <span style="font-size:12px; color:#64748b;">/ 5 (<%=
+                                                                stats ? stats.ratingsCount : 0 %> تقييم)</span>
+                                                    </div>
+                                                </div>
+
+                                                <div style="margin-top:16px;">
+                                                    <% if (typeof ratings !=='undefined' && ratings && ratings.length>
+                                                        0) { %>
+                                                        <div style="display:grid; gap:14px;" id="ratingsListContainer">
+                                                            <% ratings.forEach((rev)=> { %>
+                                                                <div class="review-item-card"
+                                                                    id="review-card-<%= rev._id %>"
+                                                                    style="background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:16px 20px; box-shadow:0 2px 8px rgba(0,0,0,0.02); transition:all 0.3s ease;">
+                                                                    <div
+                                                                        style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+
+                                                                        <!-- User Info & Rating -->
+                                                                        <div
+                                                                            style="display:flex; align-items:center; gap:12px;">
+                                                                            <div
+                                                                                style="width:40px; height:40px; border-radius:50%; background:linear-gradient(135deg, #0f766e, #0d9488); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:16px; box-shadow:0 3px 10px rgba(15, 118, 110, 0.2);">
+                                                                                <%= (rev.user && rev.user.userName ?
+                                                                                    rev.user.userName.charAt(0) : 'م'
+                                                                                    ).toUpperCase() %>
+                                                                            </div>
+                                                                            <div>
+                                                                                <div
+                                                                                    style="display:flex; align-items:center; gap:8px;">
+                                                                                    <span
+                                                                                        style="font-weight:700; font-size:14px; color:#0f172a;">
+                                                                                        <%= rev.user ? rev.user.userName
+                                                                                            : 'مستخدم زائر' %>
+                                                                                    </span>
+                                                                                    <span
+                                                                                        style="color:#f59e0b; font-size:14px; letter-spacing:1px;">
+                                                                                        <% for (let i=1; i <=5; i++) {
+                                                                                            %>
+                                                                                            <%= i <=rev.rating ? '★'
+                                                                                                : '☆' %>
+                                                                                                <% } %>
+                                                                                    </span>
+                                                                                    <span
+                                                                                        style="font-size:12px; font-weight:700; color:#b45309; background:#fef3c7; border-radius:6px; padding:1px 6px;">
+                                                                                        <%= rev.rating %> / 5
+                                                                                    </span>
+                                                                                </div>
+                                                                                <div
+                                                                                    style="font-size:12px; color:#94a3b8; margin-top:2px;">
+                                                                                    <% if (rev.user && rev.user.email) {
+                                                                                        %>
+                                                                                        <span><i
+                                                                                                class="fa-regular fa-envelope me-1"></i>
+                                                                                            <%= rev.user.email %>
+                                                                                        </span> •
+                                                                                        <% } %>
+                                                                                            <span><i
+                                                                                                    class="fa-regular fa-clock me-1"></i>
+                                                                                                <%= rev.createdAt ? new
+                                                                                                    Date(rev.createdAt).toLocaleDateString('ar-EG',
+                                                                                                    { year: 'numeric' ,
+                                                                                                    month: 'short' ,
+                                                                                                    day: 'numeric' ,
+                                                                                                    hour: '2-digit' ,
+                                                                                                    minute: '2-digit' })
+                                                                                                    : '' %>
+                                                                                            </span>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+
+                                                                        <!-- Delete Action Button -->
+                                                                        <div>
+                                                                            <button type="button"
+                                                                                class="btn-delete-review"
+                                                                                onclick="deletePharmacyReview('<%= pharmacy._id %>', '<%= rev._id %>')"
+                                                                                style="background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:10px; padding:7px 14px; font-size:12px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:6px; transition:all 0.2s ease;">
+                                                                                <i class="fa-solid fa-trash-can"></i>
+                                                                                حذف التقييم والتعليق
+                                                                            </button>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <!-- Comment Text -->
+                                                                    <div
+                                                                        style="margin-top:12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px 14px;">
+                                                                        <span
+                                                                            style="font-size:12px; font-weight:700; color:#64748b; display:block; margin-bottom:4px;">
+                                                                            <i
+                                                                                class="fa-solid fa-comment-dots text-primary me-1"></i>
+                                                                            نص التعليق:
+                                                                        </span>
+                                                                        <% if (rev.comment && rev.comment.trim()) { %>
+                                                                            <p
+                                                                                style="margin:0; font-size:14px; color:#1e293b; line-height:1.6; white-space:pre-line;">
+                                                                                "<%= rev.comment %>"
+                                                                            </p>
+                                                                            <% } else { %>
+                                                                                <p
+                                                                                    style="margin:0; font-size:13px; color:#94a3b8; font-style:italic;">
+                                                                                    (لم يقم المستخدم بكتابة تعليق نصي،
+                                                                                    تم تقديم تقييم نجوم فقط)
+                                                                                </p>
+                                                                                <% } %>
+                                                                    </div>
+                                                                </div>
+                                                                <% }); %>
+                                                        </div>
+                                                        <% } else { %>
+                                                            <div
+                                                                style="text-align:center; padding:40px 15px; color:#94a3b8; background:#f8fafc; border-radius:14px; border:1px dashed #cbd5e1;">
+                                                                <div
+                                                                    style="width:56px; height:56px; border-radius:50%; background:#f1f5f9; color:#94a3b8; display:inline-flex; align-items:center; justify-content:center; font-size:24px; margin-bottom:12px;">
+                                                                    <i class="fa-regular fa-star"></i>
+                                                                </div>
+                                                                <h5
+                                                                    style="color:#475569; font-size:16px; margin-bottom:4px;">
+                                                                    لا توجد تقييمات أو تعليقات بعد</h5>
+                                                                <p style="font-size:13px; margin:0;">عند قيام المرضى
+                                                                    والزوار بتقييم صيدليتك أو ترك تعليقات، ستظهر جميعها
+                                                                    هنا مع إمكانية إدارتها.</p>
+                                                            </div>
+                                                            <% } %>
+                                                </div>
+                                            </div>
+
+                                        </section>
+                                        <% } %>
 
                 </div>
         </div>
 
-
-
+        <script src="/js/pharmacyMapHelper.js"></script>
         <script src="/js/pharmDashdord.js"></script>
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                const editMapContainer = document.getElementById('settingsPharmacyMap');
+
+                if (editMapContainer && window.PharmacyMapHelper) {
+                    PharmacyMapHelper.initPicker({
+                        containerId: 'settingsPharmacyMap',
+                        latInputId: 'settingsLatInput',
+                        lngInputId: 'settingsLngInput',
+                        locateBtnId: 'locateMeSettingsBtn',
+                        apiKey: '<%= locals.googleMapsApiKey || "" %>',
+                        initialLat: '<%= _loc ? _loc.lat : "" %>',
+                        initialLng: '<%= _loc ? _loc.lng : "" %>'
+                    });
+                }
+            });
+
+            function deletePharmacyReview(pharmacyId, ratingId) {
+                if (!confirm('هل أنت متأكد من رغبتك في حذف هذا التقييم والتعليق؟')) {
+                    return;
+                }
+
+                var card = document.getElementById('review-card-' + ratingId);
+                if (card) {
+                    card.style.opacity = '0.5';
+                    card.style.pointerEvents = 'none';
+                }
+
+                fetch('/pharmacy_dashbord/' + pharmacyId + '/ratings/' + ratingId + '/delete', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                })
+                    .then(function (response) {
+                        return response.json().then(function (data) {
+                            if (!response.ok || !data.success) {
+                                throw new Error(data.msg || 'فشل حذف التقييم');
+                            }
+                            return data;
+                        });
+                    })
+                    .then(function () {
+                        if (card) {
+                            card.style.transition = 'all 0.4s ease';
+                            card.style.transform = 'scale(0.9) translateY(-10px)';
+                            card.style.opacity = '0';
+                            setTimeout(function () {
+                                card.remove();
+                                var container = document.getElementById('ratingsListContainer');
+                                if (container && container.children.length === 0) {
+                                    window.location.reload();
+                                }
+                            }, 400);
+                        }
+                        var countElem = document.getElementById('kpiRatingCount');
+                        if (countElem) {
+                            var current = parseInt(countElem.innerText || '0', 10);
+                            if (current > 0) countElem.innerText = current - 1;
+                        }
+                    })
+                    .catch(function (error) {
+                        alert(error.message || 'حدث خطأ أثناء محاولة حذف التقييم.');
+                        if (card) {
+                            card.style.opacity = '1';
+                            card.style.pointerEvents = 'auto';
+                        }
+                    });
+            }
+        </script>
 
 </body>
 

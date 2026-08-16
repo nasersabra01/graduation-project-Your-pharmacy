@@ -33,23 +33,36 @@
             </div>
 
 
-            <div class="mb-4 serBarCat">
+            <form class="mb-4 serBarCat" action="/search" method="get" role="search">
                 <div class="row justify-content-center">
-                    <div class="col-md-8">
-                        <div class="search-box d-flex align-items-center">
+                    <div class="col-md-10">
+                        <div class="search-box d-flex align-items-center flex-wrap gap-2">
 
                             <i class="fa-solid fa-magnifying-glass search-icon"></i>
 
-                            <input type="text" class="form-control search-input" placeholder=" ابحث عن دواء...">
+                            <input type="text" name="q" class="form-control search-input"
+                                placeholder="ابحث عن اسم الدواء...">
 
-                            <button class="search-btn">
+                            <input type="number" name="dose" min="1" step="1" class="form-control search-dose-input"
+                                placeholder="جرعة الدواء">
+
+                            <select name="city" class="form-select search-city-select">
+                                <option value="">كل المدن</option>
+                                <option value="غزة">غزة</option>
+                                <option value="الوسطى">الوسطى</option>
+                                <option value="خانيونس">خانيونس</option>
+                                <option value="رفح">رفح</option>
+                                <option value="الشمال">الشمال</option>
+                            </select>
+
+                            <button type="submit" class="search-btn">
                                 بحث
                             </button>
 
                         </div>
                     </div>
                 </div>
-            </div>
+            </form>
 
 
             <div class="moreSpi">لبحث أكثر دقة يرجي تحري الدقة في إسم الدواء</div>
@@ -196,315 +209,392 @@
                     <div class="slider-wrapper">
                         <button class="arrow prev" id="prevBtn">›</button>
 
-                        <div class="pharmacy-slider" id="pharmacySlider">
+                        <% if (featuredPharmacies && featuredPharmacies.length) { %>
+                            <div class="pharmacy-slider" id="pharmacySlider">
+                                <% featuredPharmacies.forEach(pharmacy=> { %>
+                                    <% const averageRating=pharmacy.ratingAverage || 0; const
+                                        filledStars=Math.round(averageRating); %>
+                                        <div class="pharmacy-card">
+                                            <div class="h-Card d-flex justify-content-between align-items-center">
+                                                <div class="nam">
+                                                    <div class="parmName" title="الإنتقال إلى صفحة الصيدلية">
+                                                        <a href="/pharmPage/<%= pharmacy._id %>">
+                                                            <%= pharmacy.pharmName %>
+                                                        </a>
+                                                    </div>
+                                                    <div class="rating"
+                                                        aria-label="متوسط تقييم الصيدلية <%= averageRating %> من 5">
+                                                        <% for (let i=1; i <=5; i++) { %>
+                                                            <i class="<%= i <= filledStars ? 'fa-solid fa-star' : 'fa-regular fa-star' %>"
+                                                                style="color: <%= i <= filledStars ? '#f5b301' : '#d0d7de' %>;"></i>
+                                                            <% } %>
+                                                    </div>
+                                                </div>
+                                                <p class="op" style="color: #01AF8F;">مفتوحة</p>
+                                            </div>
+                                            <div class="mm d-flex justify-content-between align-items-center mt-4">
+                                                <div class="lef ">
+                                                    <p class="text-muted"><i class="fa-solid fa-location-dot"></i>
+                                                        <%= pharmacy.city || 'غير محدد' %>
+                                                    </p>
+                                                    <p class="text-muted"><i class="fa-solid fa-clock"></i>
+                                                        <%= pharmacy.workHours || '24 ساعة' %>
+                                                    </p>
+                                                </div>
 
-                            <div class="pharmacy-card">
-                                <div class="h-Card d-flex justify-content-between align-items-center">
-                                    <div class="nam">
-                                        <div class="parmName" title="الإنتقال إلى صفحة الصيدلية">
-                                            <a href="/pharmPage">صيدلية الشفاء</a>
+                                                <div class="ri">
+                                                    <p class="text-muted copyPhone"
+                                                        style="cursor: pointer; user-select: none;">
+                                                        <i class="fa-solid fa-phone"></i>
+                                                        <%= pharmacy.phone || 'غير متوفر' %>
+                                                    </p>
+                                                    <a class="whats"
+                                                        style="color: #01AF8F; cursor: pointer;user-select: none;"><i
+                                                            class="fa-solid fa-comment-dots"></i> واتساب</a>
+                                                </div>
+                                            </div>
                                         </div>
-                                        <div class="rating">
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-regular fa-star"></i>
-                                        </div>
-                                    </div>
-                                    <p class="op" style="color: #01AF8F;">مفتوحة</p>
-                                </div>
-                                <div class="mm d-flex justify-content-between align-items-center mt-4">
-                                    <div class="lef ">
-                                        <p class="text-muted"><i class="fa-solid fa-location-dot"></i> غزة.شارع الجلاء
-                                        </p>
-                                        <p class="text-muted"><i class="fa-solid fa-clock"></i> 24 ساعة</p>
-                                    </div>
-
-                                    <div class="ri">
-                                        <p class="text-muted copyPhone" style="cursor: pointer; user-select: none;">
-                                            <i class="fa-solid fa-phone"></i> 0598585525
-                                        </p>
-                                        <a class="whats" style="color: #01AF8F; cursor: pointer;user-select: none;"><i
-                                                class="fa-solid fa-comment-dots"></i> واتساب</a>
-                                    </div>
-                                </div>
+                                        <% }) %>
                             </div>
+                            <% } else { %>
+                                <div class="pharmacy-slider" id="pharmacySlider">
+                                    <div class="pharmacy-card" style="width:100%;">
+                                        <div class="p-4 text-center text-muted">لا توجد صيدليات معتمدة حالياً.</div>
+                                    </div>
+                                </div>
+                                <% } %>
 
-                            <div class="pharmacy-card">
-                                <div class="h-Card d-flex justify-content-between align-items-center">
-                                    <div class="nam">
-                                        <h6>صيدلية الشفاء</h6>
-                                        <div class="rating">
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-regular fa-star"></i>
+                                    <div class="pharmacy-slider legacy-pharmacy-slider" id="legacyPharmacySlider"
+                                        style="display:none;">
+
+                                        <div class="pharmacy-card">
+                                            <div class="h-Card d-flex justify-content-between align-items-center">
+                                                <div class="nam">
+                                                    <div class="parmName" title="الإنتقال إلى صفحة الصيدلية">
+                                                        <a href="/pharmPage">صيدلية الشفاء</a>
+                                                    </div>
+                                                    <div class="rating">
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-regular fa-star"></i>
+                                                    </div>
+                                                </div>
+                                                <p class="op" style="color: #01AF8F;">مفتوحة</p>
+                                            </div>
+                                            <div class="mm d-flex justify-content-between align-items-center mt-4">
+                                                <div class="lef ">
+                                                    <p class="text-muted"><i class="fa-solid fa-location-dot"></i>
+                                                        غزة.شارع الجلاء
+                                                    </p>
+                                                    <p class="text-muted"><i class="fa-solid fa-clock"></i> 24 ساعة</p>
+                                                </div>
+
+                                                <div class="ri">
+                                                    <p class="text-muted copyPhone"
+                                                        style="cursor: pointer; user-select: none;">
+                                                        <i class="fa-solid fa-phone"></i> 0598585525
+                                                    </p>
+                                                    <a class="whats"
+                                                        style="color: #01AF8F; cursor: pointer;user-select: none;"><i
+                                                            class="fa-solid fa-comment-dots"></i> واتساب</a>
+                                                </div>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <p class="op" style="color: #01AF8F;">مفتوحة</p>
-                                </div>
-                                <div class="mm d-flex justify-content-between align-items-center mt-4">
-                                    <div class="lef ">
-                                        <p class="text-muted"><i class="fa-solid fa-location-dot"></i> غزة.شارع الجلاء
-                                        </p>
-                                        <p class="text-muted"><i class="fa-solid fa-clock"></i> 24 ساعة</p>
-                                    </div>
 
-                                    <div class="ri">
-                                        <p class="text-muted" style="cursor: pointer; user-select: none;"><i
-                                                class="fa-solid fa-phone"></i> 0598585525</p>
-                                        <a class="whats" style="color: #01AF8F; cursor: pointer;user-select: none;"><i
-                                                class="fa-solid fa-comment-dots"></i> واتساب</a>
-                                    </div>
-                                </div>
-                            </div>
+                                        <div class="pharmacy-card">
+                                            <div class="h-Card d-flex justify-content-between align-items-center">
+                                                <div class="nam">
+                                                    <h6>صيدلية الشفاء</h6>
+                                                    <div class="rating">
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-regular fa-star"></i>
+                                                    </div>
+                                                </div>
+                                                <p class="op" style="color: #01AF8F;">مفتوحة</p>
+                                            </div>
+                                            <div class="mm d-flex justify-content-between align-items-center mt-4">
+                                                <div class="lef ">
+                                                    <p class="text-muted"><i class="fa-solid fa-location-dot"></i>
+                                                        غزة.شارع الجلاء
+                                                    </p>
+                                                    <p class="text-muted"><i class="fa-solid fa-clock"></i> 24 ساعة</p>
+                                                </div>
 
-                            <div class="pharmacy-card">
-                                <div class="h-Card d-flex justify-content-between align-items-center">
-                                    <div class="nam">
-                                        <h6>صيدلية الشفاء</h6>
-                                        <div class="rating">
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-regular fa-star"></i>
+                                                <div class="ri">
+                                                    <p class="text-muted" style="cursor: pointer; user-select: none;"><i
+                                                            class="fa-solid fa-phone"></i> 0598585525</p>
+                                                    <a class="whats"
+                                                        style="color: #01AF8F; cursor: pointer;user-select: none;"><i
+                                                            class="fa-solid fa-comment-dots"></i> واتساب</a>
+                                                </div>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <p class="op" style="color: #01AF8F;">مفتوحة</p>
-                                </div>
-                                <div class="mm d-flex justify-content-between align-items-center mt-4">
-                                    <div class="lef ">
-                                        <p class="text-muted"><i class="fa-solid fa-location-dot"></i> غزة.شارع الجلاء
-                                        </p>
-                                        <p class="text-muted"><i class="fa-solid fa-clock"></i> 24 ساعة</p>
-                                    </div>
 
-                                    <div class="ri">
-                                        <p class="text-muted" style="cursor: pointer; user-select: none;"><i
-                                                class="fa-solid fa-phone"></i> 0598585525</p>
-                                        <a class="whats" style="color: #01AF8F; cursor: pointer;user-select: none;"><i
-                                                class="fa-solid fa-comment-dots"></i> واتساب</a>
-                                    </div>
-                                </div>
-                            </div>
+                                        <div class="pharmacy-card">
+                                            <div class="h-Card d-flex justify-content-between align-items-center">
+                                                <div class="nam">
+                                                    <h6>صيدلية الشفاء</h6>
+                                                    <div class="rating">
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-regular fa-star"></i>
+                                                    </div>
+                                                </div>
+                                                <p class="op" style="color: #01AF8F;">مفتوحة</p>
+                                            </div>
+                                            <div class="mm d-flex justify-content-between align-items-center mt-4">
+                                                <div class="lef ">
+                                                    <p class="text-muted"><i class="fa-solid fa-location-dot"></i>
+                                                        غزة.شارع الجلاء
+                                                    </p>
+                                                    <p class="text-muted"><i class="fa-solid fa-clock"></i> 24 ساعة</p>
+                                                </div>
 
-                            <div class="pharmacy-card">
-                                <div class="h-Card d-flex justify-content-between align-items-center">
-                                    <div class="nam">
-                                        <h6>صيدلية الشفاء</h6>
-                                        <div class="rating">
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-regular fa-star"></i>
+                                                <div class="ri">
+                                                    <p class="text-muted" style="cursor: pointer; user-select: none;"><i
+                                                            class="fa-solid fa-phone"></i> 0598585525</p>
+                                                    <a class="whats"
+                                                        style="color: #01AF8F; cursor: pointer;user-select: none;"><i
+                                                            class="fa-solid fa-comment-dots"></i> واتساب</a>
+                                                </div>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <p class="op" style="color: #01AF8F;">مفتوحة</p>
-                                </div>
-                                <div class="mm d-flex justify-content-between align-items-center mt-4">
-                                    <div class="lef ">
-                                        <p class="text-muted"><i class="fa-solid fa-location-dot"></i> غزة.شارع الجلاء
-                                        </p>
-                                        <p class="text-muted"><i class="fa-solid fa-clock"></i> 24 ساعة</p>
-                                    </div>
 
-                                    <div class="ri">
-                                        <p class="text-muted" style="cursor: pointer; user-select: none;"><i
-                                                class="fa-solid fa-phone"></i> 0598585525</p>
-                                        <a class="whats" style="color: #01AF8F; cursor: pointer;user-select: none;"><i
-                                                class="fa-solid fa-comment-dots"></i> واتساب</a>
-                                    </div>
-                                </div>
-                            </div>
+                                        <div class="pharmacy-card">
+                                            <div class="h-Card d-flex justify-content-between align-items-center">
+                                                <div class="nam">
+                                                    <h6>صيدلية الشفاء</h6>
+                                                    <div class="rating">
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-regular fa-star"></i>
+                                                    </div>
+                                                </div>
+                                                <p class="op" style="color: #01AF8F;">مفتوحة</p>
+                                            </div>
+                                            <div class="mm d-flex justify-content-between align-items-center mt-4">
+                                                <div class="lef ">
+                                                    <p class="text-muted"><i class="fa-solid fa-location-dot"></i>
+                                                        غزة.شارع الجلاء
+                                                    </p>
+                                                    <p class="text-muted"><i class="fa-solid fa-clock"></i> 24 ساعة</p>
+                                                </div>
 
-                            <div class="pharmacy-card">
-                                <div class="h-Card d-flex justify-content-between align-items-center">
-                                    <div class="nam">
-                                        <h6>صيدلية الشفاء</h6>
-                                        <div class="rating">
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-regular fa-star"></i>
+                                                <div class="ri">
+                                                    <p class="text-muted" style="cursor: pointer; user-select: none;"><i
+                                                            class="fa-solid fa-phone"></i> 0598585525</p>
+                                                    <a class="whats"
+                                                        style="color: #01AF8F; cursor: pointer;user-select: none;"><i
+                                                            class="fa-solid fa-comment-dots"></i> واتساب</a>
+                                                </div>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <p class="op" style="color: #01AF8F;">مفتوحة</p>
-                                </div>
-                                <div class="mm d-flex justify-content-between align-items-center mt-4">
-                                    <div class="lef ">
-                                        <p class="text-muted"><i class="fa-solid fa-location-dot"></i> غزة.شارع الجلاء
-                                        </p>
-                                        <p class="text-muted"><i class="fa-solid fa-clock"></i> 24 ساعة</p>
-                                    </div>
 
-                                    <div class="ri">
-                                        <p class="text-muted" style="cursor: pointer; user-select: none;"><i
-                                                class="fa-solid fa-phone"></i> 0598585525</p>
-                                        <a class="whats" style="color: #01AF8F; cursor: pointer;user-select: none;"><i
-                                                class="fa-solid fa-comment-dots"></i> واتساب</a>
-                                    </div>
-                                </div>
-                            </div>
+                                        <div class="pharmacy-card">
+                                            <div class="h-Card d-flex justify-content-between align-items-center">
+                                                <div class="nam">
+                                                    <h6>صيدلية الشفاء</h6>
+                                                    <div class="rating">
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-regular fa-star"></i>
+                                                    </div>
+                                                </div>
+                                                <p class="op" style="color: #01AF8F;">مفتوحة</p>
+                                            </div>
+                                            <div class="mm d-flex justify-content-between align-items-center mt-4">
+                                                <div class="lef ">
+                                                    <p class="text-muted"><i class="fa-solid fa-location-dot"></i>
+                                                        غزة.شارع الجلاء
+                                                    </p>
+                                                    <p class="text-muted"><i class="fa-solid fa-clock"></i> 24 ساعة</p>
+                                                </div>
 
-
-                            <div class="pharmacy-card">
-                                <div class="h-Card d-flex justify-content-between align-items-center">
-                                    <div class="nam">
-                                        <h6>صيدلية الشفاء</h6>
-                                        <div class="rating">
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-regular fa-star"></i>
+                                                <div class="ri">
+                                                    <p class="text-muted" style="cursor: pointer; user-select: none;"><i
+                                                            class="fa-solid fa-phone"></i> 0598585525</p>
+                                                    <a class="whats"
+                                                        style="color: #01AF8F; cursor: pointer;user-select: none;"><i
+                                                            class="fa-solid fa-comment-dots"></i> واتساب</a>
+                                                </div>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <p class="op" style="color: #01AF8F;">مفتوحة</p>
-                                </div>
-                                <div class="mm d-flex justify-content-between align-items-center mt-4">
-                                    <div class="lef ">
-                                        <p class="text-muted"><i class="fa-solid fa-location-dot"></i> غزة.شارع الجلاء
-                                        </p>
-                                        <p class="text-muted"><i class="fa-solid fa-clock"></i> 24 ساعة</p>
-                                    </div>
 
-                                    <div class="ri">
-                                        <p class="text-muted" style="cursor: pointer; user-select: none;"><i
-                                                class="fa-solid fa-phone"></i> 0598585525</p>
-                                        <a class="whats" style="color: #01AF8F; cursor: pointer;user-select: none;"><i
-                                                class="fa-solid fa-comment-dots"></i> واتساب</a>
-                                    </div>
-                                </div>
-                            </div>
 
-                            <div class="pharmacy-card">
-                                <div class="h-Card d-flex justify-content-between align-items-center">
-                                    <div class="nam">
-                                        <h6>صيدلية الشفاء</h6>
-                                        <div class="rating">
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-regular fa-star"></i>
+                                        <div class="pharmacy-card">
+                                            <div class="h-Card d-flex justify-content-between align-items-center">
+                                                <div class="nam">
+                                                    <h6>صيدلية الشفاء</h6>
+                                                    <div class="rating">
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-regular fa-star"></i>
+                                                    </div>
+                                                </div>
+                                                <p class="op" style="color: #01AF8F;">مفتوحة</p>
+                                            </div>
+                                            <div class="mm d-flex justify-content-between align-items-center mt-4">
+                                                <div class="lef ">
+                                                    <p class="text-muted"><i class="fa-solid fa-location-dot"></i>
+                                                        غزة.شارع الجلاء
+                                                    </p>
+                                                    <p class="text-muted"><i class="fa-solid fa-clock"></i> 24 ساعة</p>
+                                                </div>
+
+                                                <div class="ri">
+                                                    <p class="text-muted" style="cursor: pointer; user-select: none;"><i
+                                                            class="fa-solid fa-phone"></i> 0598585525</p>
+                                                    <a class="whats"
+                                                        style="color: #01AF8F; cursor: pointer;user-select: none;"><i
+                                                            class="fa-solid fa-comment-dots"></i> واتساب</a>
+                                                </div>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <p class="op" style="color: #01AF8F;">مفتوحة</p>
-                                </div>
-                                <div class="mm d-flex justify-content-between align-items-center mt-4">
-                                    <div class="lef ">
-                                        <p class="text-muted"><i class="fa-solid fa-location-dot"></i> غزة.شارع الجلاء
-                                        </p>
-                                        <p class="text-muted"><i class="fa-solid fa-clock"></i> 24 ساعة</p>
-                                    </div>
 
-                                    <div class="ri">
-                                        <p class="text-muted" style="cursor: pointer; user-select: none;"><i
-                                                class="fa-solid fa-phone"></i> 0598585525</p>
-                                        <a class="whats" style="color: #01AF8F; cursor: pointer;user-select: none;"><i
-                                                class="fa-solid fa-comment-dots"></i> واتساب</a>
-                                    </div>
-                                </div>
-                            </div>
+                                        <div class="pharmacy-card">
+                                            <div class="h-Card d-flex justify-content-between align-items-center">
+                                                <div class="nam">
+                                                    <h6>صيدلية الشفاء</h6>
+                                                    <div class="rating">
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-regular fa-star"></i>
+                                                    </div>
+                                                </div>
+                                                <p class="op" style="color: #01AF8F;">مفتوحة</p>
+                                            </div>
+                                            <div class="mm d-flex justify-content-between align-items-center mt-4">
+                                                <div class="lef ">
+                                                    <p class="text-muted"><i class="fa-solid fa-location-dot"></i>
+                                                        غزة.شارع الجلاء
+                                                    </p>
+                                                    <p class="text-muted"><i class="fa-solid fa-clock"></i> 24 ساعة</p>
+                                                </div>
 
-                            <div class="pharmacy-card">
-                                <div class="h-Card d-flex justify-content-between align-items-center">
-                                    <div class="nam">
-                                        <h6>صيدلية الشفاء</h6>
-                                        <div class="rating">
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-regular fa-star"></i>
+                                                <div class="ri">
+                                                    <p class="text-muted" style="cursor: pointer; user-select: none;"><i
+                                                            class="fa-solid fa-phone"></i> 0598585525</p>
+                                                    <a class="whats"
+                                                        style="color: #01AF8F; cursor: pointer;user-select: none;"><i
+                                                            class="fa-solid fa-comment-dots"></i> واتساب</a>
+                                                </div>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <p class="op" style="color: #01AF8F;">مفتوحة</p>
-                                </div>
-                                <div class="mm d-flex justify-content-between align-items-center mt-4">
-                                    <div class="lef ">
-                                        <p class="text-muted"><i class="fa-solid fa-location-dot"></i> غزة.شارع الجلاء
-                                        </p>
-                                        <p class="text-muted"><i class="fa-solid fa-clock"></i> 24 ساعة</p>
-                                    </div>
 
-                                    <div class="ri">
-                                        <p class="text-muted" style="cursor: pointer; user-select: none;"><i
-                                                class="fa-solid fa-phone"></i> 0598585525</p>
-                                        <a class="whats" style="color: #01AF8F; cursor: pointer;user-select: none;"><i
-                                                class="fa-solid fa-comment-dots"></i> واتساب</a>
-                                    </div>
-                                </div>
-                            </div>
+                                        <div class="pharmacy-card">
+                                            <div class="h-Card d-flex justify-content-between align-items-center">
+                                                <div class="nam">
+                                                    <h6>صيدلية الشفاء</h6>
+                                                    <div class="rating">
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-regular fa-star"></i>
+                                                    </div>
+                                                </div>
+                                                <p class="op" style="color: #01AF8F;">مفتوحة</p>
+                                            </div>
+                                            <div class="mm d-flex justify-content-between align-items-center mt-4">
+                                                <div class="lef ">
+                                                    <p class="text-muted"><i class="fa-solid fa-location-dot"></i>
+                                                        غزة.شارع الجلاء
+                                                    </p>
+                                                    <p class="text-muted"><i class="fa-solid fa-clock"></i> 24 ساعة</p>
+                                                </div>
 
-                            <div class="pharmacy-card">
-                                <div class="h-Card d-flex justify-content-between align-items-center">
-                                    <div class="nam">
-                                        <h6>صيدلية الشفاء</h6>
-                                        <div class="rating">
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-regular fa-star"></i>
+                                                <div class="ri">
+                                                    <p class="text-muted" style="cursor: pointer; user-select: none;"><i
+                                                            class="fa-solid fa-phone"></i> 0598585525</p>
+                                                    <a class="whats"
+                                                        style="color: #01AF8F; cursor: pointer;user-select: none;"><i
+                                                            class="fa-solid fa-comment-dots"></i> واتساب</a>
+                                                </div>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <p class="op" style="color: #01AF8F;">مفتوحة</p>
-                                </div>
-                                <div class="mm d-flex justify-content-between align-items-center mt-4">
-                                    <div class="lef ">
-                                        <p class="text-muted"><i class="fa-solid fa-location-dot"></i> غزة.شارع الجلاء
-                                        </p>
-                                        <p class="text-muted"><i class="fa-solid fa-clock"></i> 24 ساعة</p>
-                                    </div>
 
-                                    <div class="ri">
-                                        <p class="text-muted" style="cursor: pointer; user-select: none;"><i
-                                                class="fa-solid fa-phone"></i> 0598585525</p>
-                                        <a class="whats" style="color: #01AF8F; cursor: pointer;user-select: none;"><i
-                                                class="fa-solid fa-comment-dots"></i> واتساب</a>
-                                    </div>
-                                </div>
-                            </div>
+                                        <div class="pharmacy-card">
+                                            <div class="h-Card d-flex justify-content-between align-items-center">
+                                                <div class="nam">
+                                                    <h6>صيدلية الشفاء</h6>
+                                                    <div class="rating">
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-regular fa-star"></i>
+                                                    </div>
+                                                </div>
+                                                <p class="op" style="color: #01AF8F;">مفتوحة</p>
+                                            </div>
+                                            <div class="mm d-flex justify-content-between align-items-center mt-4">
+                                                <div class="lef ">
+                                                    <p class="text-muted"><i class="fa-solid fa-location-dot"></i>
+                                                        غزة.شارع الجلاء
+                                                    </p>
+                                                    <p class="text-muted"><i class="fa-solid fa-clock"></i> 24 ساعة</p>
+                                                </div>
 
-                            <div class="pharmacy-card">
-                                <div class="h-Card d-flex justify-content-between align-items-center">
-                                    <div class="nam">
-                                        <h6>صيدلية الشفاء</h6>
-                                        <div class="rating">
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-regular fa-star"></i>
+                                                <div class="ri">
+                                                    <p class="text-muted" style="cursor: pointer; user-select: none;"><i
+                                                            class="fa-solid fa-phone"></i> 0598585525</p>
+                                                    <a class="whats"
+                                                        style="color: #01AF8F; cursor: pointer;user-select: none;"><i
+                                                            class="fa-solid fa-comment-dots"></i> واتساب</a>
+                                                </div>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <p class="op" style="color: #01AF8F;">مفتوحة</p>
-                                </div>
-                                <div class="mm d-flex justify-content-between align-items-center mt-4">
-                                    <div class="lef ">
-                                        <p class="text-muted"><i class="fa-solid fa-location-dot"></i> غزة.شارع الجلاء
-                                        </p>
-                                        <p class="text-muted"><i class="fa-solid fa-clock"></i> 24 ساعة</p>
+
+                                        <div class="pharmacy-card">
+                                            <div class="h-Card d-flex justify-content-between align-items-center">
+                                                <div class="nam">
+                                                    <h6>صيدلية الشفاء</h6>
+                                                    <div class="rating">
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-regular fa-star"></i>
+                                                    </div>
+                                                </div>
+                                                <p class="op" style="color: #01AF8F;">مفتوحة</p>
+                                            </div>
+                                            <div class="mm d-flex justify-content-between align-items-center mt-4">
+                                                <div class="lef ">
+                                                    <p class="text-muted"><i class="fa-solid fa-location-dot"></i>
+                                                        غزة.شارع الجلاء
+                                                    </p>
+                                                    <p class="text-muted"><i class="fa-solid fa-clock"></i> 24 ساعة</p>
+                                                </div>
+
+                                                <div class="ri">
+                                                    <p class="text-muted" style="cursor: pointer; user-select: none;"><i
+                                                            class="fa-solid fa-phone"></i> 0598585525</p>
+                                                    <a class="whats"
+                                                        style="color: #01AF8F; cursor: pointer;user-select: none;"><i
+                                                            class="fa-solid fa-comment-dots"></i> واتساب</a>
+                                                </div>
+                                            </div>
+                                        </div>
+
                                     </div>
 
-                                    <div class="ri">
-                                        <p class="text-muted" style="cursor: pointer; user-select: none;"><i
-                                                class="fa-solid fa-phone"></i> 0598585525</p>
-                                        <a class="whats" style="color: #01AF8F; cursor: pointer;user-select: none;"><i
-                                                class="fa-solid fa-comment-dots"></i> واتساب</a>
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-
-                        <button class="arrow next" id="nextBtn">‹</button>
+                                    <button class="arrow next" id="nextBtn">‹</button>
                     </div>
                 </div>
             </section>
@@ -730,8 +820,7 @@
                 <section class="faq-section">
                     <div class="categoriesHeader">
                         <h2 class="section-title">الأسئلة الشائعة</h2>
-                        <button class="showAllBtn">عرض جميع الأسئلة الشائعة<i
-                                class="fa-solid fa-angle-left"></i></button>
+
                     </div>
 
                     <div class="faq-grid">

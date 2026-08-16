@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقرير الأدوية</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            color: #1c2e2b;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        th, td {
+            border: 1px solid #dfe8e7;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background: #e8f7f5;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>قائمة الأدوية</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>اسم الدواء عربي</th>
+                <th>اسم الدواء إنجليزي</th>
+                <th>المادة الفعالة</th>
+                <th>الفئة</th>
+                <th>الشكل</th>
+                <th>التركيز</th>
+                <th>الوحدة</th>
+                <th>البلد</th>
+                <th>الوصفة</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% medicines.forEach(medicine => { %>
+                <tr>
+                    <td><%= medicine.medName_ar || 'غير محدد' %></td>
+                    <td><%= medicine.medName_en || '---' %></td>
+                    <td><%= medicine.active_ingredient || 'غير محدد' %></td>
+                    <td><%= medicine.category || 'غير محدد' %></td>
+                    <td><%= medicine.med_form || 'غير محدد' %></td>
+                    <td><%= medicine.concentration || '---' %></td>
+                    <td><%= medicine.mg || '---' %></td>
+                    <td><%= medicine.origin_country || 'غير محدد' %></td>
+                    <td><%= medicine.need_prescription ? 'نعم' : 'لا' %></td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</body>
+
+</html>

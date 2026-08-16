@@ -17,32 +17,136 @@
     <link rel="stylesheet" href="/css/footer.css">
     <link rel="stylesheet" href="/css/topDownArrow.css">
 
+    <style>
+        /* Floating User Notes Card (Right Side) */
+        .floating-user-notes {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            left: auto;
+            z-index: 1060;
+            max-width: 420px;
+            width: calc(100% - 48px);
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(14px);
+            border: 1px solid #fde68a;
+            border-right: 5px solid #f59e0b;
+            border-radius: 18px;
+            padding: 16px 20px;
+            box-shadow: 0 12px 35px rgba(15, 23, 42, 0.14);
+            animation: floatNotesSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
 
+        .floating-user-notes.hidden {
+            opacity: 0;
+            transform: translateY(30px) scale(0.95);
+            pointer-events: none;
+        }
+
+        @keyframes floatNotesSlideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .btn-close-notes {
+            background: #fef3c7;
+            color: #b45309;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .btn-close-notes:hover {
+            background: #fde68a;
+            color: #92400e;
+            transform: scale(1.1);
+        }
+
+        /* Floating Pill to Re-open if dismissed (Right Side) */
+        .floating-notes-pill {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            left: auto;
+            z-index: 1055;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+            border: none;
+            border-radius: 999px;
+            padding: 10px 18px;
+            font-size: 13px;
+            font-weight: 700;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 6px 20px rgba(217, 119, 6, 0.3);
+            cursor: pointer;
+            transition: all 0.25s ease;
+            animation: floatPillIn 0.3s ease forwards;
+        }
+
+        .floating-notes-pill:hover {
+            transform: translateY(-2px) scale(1.04);
+            box-shadow: 0 8px 25px rgba(217, 119, 6, 0.4);
+        }
+
+        .floating-notes-pill.active {
+            display: inline-flex;
+        }
+
+        @keyframes floatPillIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @media (max-width: 576px) {
+            .floating-user-notes {
+                right: 16px;
+                left: 16px;
+                bottom: 16px;
+                width: auto;
+            }
+            .floating-notes-pill {
+                right: 16px;
+                left: auto;
+                bottom: 16px;
+            }
+        }
+    </style>
 </head>
 
 <body style="background: #f4f6f8;">
     <%- include('../components/nav.ejs') %>
 
-        <!-- ===== HERO ===== -->
         <div class="pharm-hero">
             <div class="container" style="position:relative; z-index:1;">
 
-                <!-- Hero Top: Logo + Info -->
                 <div class="hero-layout">
                     <button id="scrollBtn">
                         <i class="fa-solid fa-angle-down"></i>
                     </button>
 
-                    <!-- Logo -->
                     <div class="pharmacyImg">
                         <img src="/images/صيدلية.png" alt="شعار الصيدلية">
                     </div>
 
-                    <!-- Info -->
                     <div class="hero-info">
-                        <div class="badge-verified">
-                            <i class="fa-solid fa-circle-check"></i> صيدلية موثّقة
-                        </div>
+
                         <h1>
                             <%= pharm.pharmName %>
                         </h1>
@@ -51,6 +155,24 @@
                             <span>
                                 <%= pharm.city %> — <%= pharm.address %>
                             </span>
+                            <% if (pharm.detailedAddress) { %>
+                                <span class="badge bg-white text-dark ms-2 fw-normal" style="font-size:12px; border: 1px solid rgba(255,255,255,0.3);">
+                                    <i class="fa-solid fa-map-pin text-danger"></i> <%= pharm.detailedAddress %>
+                                </span>
+                            <% } %>
+                        </div>
+                        <div class="hero-sub" style="margin-top:8px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+                            <span><i class="fa-solid fa-clock"></i> ساعات الدوام: <%= pharm.workHours || 'غير محدد' %></span>
+                            <% if (pharm.femalePharmacistHours) { %>
+                                <span class="badge" style="background: rgba(236, 72, 153, 0.25); border: 1px solid rgba(244, 114, 182, 0.4); color: #fdf2f8; font-size:12px; font-weight:600;">
+                                    <i class="fa-solid fa-user-nurse me-1"></i> دوام الصيدلانية: <%= pharm.femalePharmacistHours %>
+                                </span>
+                            <% } %>
+                            <% if (pharm.malePharmacistHours) { %>
+                                <span class="badge" style="background: rgba(59, 130, 246, 0.25); border: 1px solid rgba(96, 165, 250, 0.4); color: #eff6ff; font-size:12px; font-weight:600;">
+                                    <i class="fa-solid fa-user-doctor me-1"></i> دوام الصيدلي: <%= pharm.malePharmacistHours %>
+                                </span>
+                            <% } %>
                         </div>
                         <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:12px;">
                             <div class="status-badge <%= pharm.status === 'approved' ? 'approved' : 'pending' %>">
@@ -63,6 +185,19 @@
                                             مرفوضة
                                             <% } %>
                             </div>
+                            <div class="d-flex align-items-center gap-2" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); border-radius: 999px; padding: 7px 12px; color: #fff;">
+                                <span class="text-warning" style="font-size: 18px; letter-spacing: 1px;">
+                                    <% for (let i = 1; i <= 5; i++) { %>
+                                        <% if (i <= Math.round(reviewSummary.average || 0)) { %>
+                                            ★
+                                        <% } else { %>
+                                            ☆
+                                        <% } %>
+                                    <% } %>
+                                </span>
+                                <span style="font-weight: 700; font-size: 14px;"><%= reviewSummary.average || 0 %> / 5</span>
+                                <span style="opacity: .8; font-size: 12px;">(<%= reviewSummary.count || 0 %>)</span>
+                            </div>
                             <!-- Quick contact buttons in hero -->
                             <a href="tel:<%= pharm.phone %>" class="hero-quick-btn">
                                 <i class="fa-solid fa-phone"></i> اتصل الآن
@@ -70,18 +205,53 @@
                         </div>
                     </div>
 
+                    <%
+                        const socialLinks = pharm.socialLinks || {};
+                        const socialItems = [];
+                        if (socialLinks.website && socialLinks.website.trim()) {
+                            socialItems.push({
+                                href: socialLinks.website.startsWith('http') ? socialLinks.website : `https://${socialLinks.website}`,
+                                icon: 'fa-solid fa-globe',
+                                title: 'الموقع الإلكتروني',
+                                className: 'sl-web'
+                            });
+                        }
+                        if (socialLinks.whatsapp && socialLinks.whatsapp.trim()) {
+                            socialItems.push({
+                                href: socialLinks.whatsapp.startsWith('http') ? socialLinks.whatsapp : `https://wa.me/${socialLinks.whatsapp}`,
+                                icon: 'fa-brands fa-whatsapp',
+                                title: 'واتساب',
+                                className: 'sl-wa'
+                            });
+                        }
+                        if (socialLinks.facebook && socialLinks.facebook.trim()) {
+                            socialItems.push({
+                                href: socialLinks.facebook.startsWith('http') ? socialLinks.facebook : `https://${socialLinks.facebook}`,
+                                icon: 'fa-brands fa-facebook-f',
+                                title: 'فيسبوك',
+                                className: 'sl-fb'
+                            });
+                        }
+                        if (socialLinks.instagram && socialLinks.instagram.trim()) {
+                            socialItems.push({
+                                href: socialLinks.instagram.startsWith('http') ? socialLinks.instagram : `https://${socialLinks.instagram}`,
+                                icon: 'fa-brands fa-instagram',
+                                title: 'انستغرام',
+                                className: 'sl-ig'
+                            });
+                        }
+                    %>
+
                     <!-- Social Icons (desktop: right side) -->
-                    <div class="hero-social">
-                        <div class="social-icons-row">
-                            <a href="#" class="sicon-btn sl-wa" title="واتساب"><i class="fa-brands fa-whatsapp"></i></a>
-                            <a href="#" class="sicon-btn sl-fb" title="فيسبوك"><i
-                                    class="fa-brands fa-facebook-f"></i></a>
-                            <a href="#" class="sicon-btn sl-x" title="X تويتر"><i
-                                    class="fa-brands fa-x-twitter"></i></a>
-                            <a href="#" class="sicon-btn sl-ig" title="انستغرام"><i
-                                    class="fa-brands fa-instagram"></i></a>
+                    <% if (socialItems.length > 0) { %>
+                        <div class="hero-social">
+                            <div class="social-icons-row">
+                                <% socialItems.forEach((item) => { %>
+                                    <a href="<%= item.href %>" target="_blank" rel="noopener noreferrer" class="sicon-btn <%= item.className %>" title="<%= item.title %>"><i class="<%= item.icon %>"></i></a>
+                                <% }); %>
+                            </div>
                         </div>
-                    </div>
+                    <% } %>
                 </div>
 
             </div>
@@ -104,7 +274,7 @@
 
                                             <i class="fa-solid fa-magnifying-glass search-icon"></i>
 
-                                            <input type="text" class="form-control search-input"\"
+                                            <input type="text" class="form-control search-input" \"
                                                 placeholder=" ابحث عن دواء...">
 
                                             <button class="search-btn">
@@ -143,6 +313,18 @@
                                 </div>
                             </div>
 
+                            <% if (pharm.detailedAddress) { %>
+                            <div class="info-row">
+                                <div class="info-icon" style="background:#fef2f2; color:#ef4444;"><i class="fa-solid fa-map-pin"></i></div>
+                                <div>
+                                    <div class="info-label">العنوان التفصيلي</div>
+                                    <div class="info-value text-dark" style="font-size:13px; line-height:1.5;">
+                                        <%= pharm.detailedAddress %>
+                                    </div>
+                                </div>
+                            </div>
+                            <% } %>
+
                             <div class="info-row">
                                 <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
                                 <div>
@@ -163,21 +345,98 @@
                                 </div>
                             </div>
                         </div>
+
+                        <!-- Working Hours & Shifts Card -->
+                        <div class="info-card">
+                            <div class="card-section-title">
+                                <i class="fa-solid fa-user-clock"></i> مواعيد العمل ودوام الكادر
+                            </div>
+
+                            <div class="info-row">
+                                <div class="info-icon"><i class="fa-solid fa-clock"></i></div>
+                                <div>
+                                    <div class="info-label">الدوام العام</div>
+                                    <div class="info-value"><%= pharm.workHours || '8:00 AM - 6:00 PM' %></div>
+                                </div>
+                            </div>
+
+                            <% if (pharm.femalePharmacistHours) { %>
+                            <div class="info-row">
+                                <div class="info-icon" style="background:#fdf2f8; color:#db2777;"><i class="fa-solid fa-user-nurse"></i></div>
+                                <div>
+                                    <div class="info-label" style="color:#be185d; font-weight:700;">دوام الصيدلانية (أنثى)</div>
+                                    <div class="info-value" style="font-size:13px; font-weight:700;"><%= pharm.femalePharmacistHours %></div>
+                                </div>
+                            </div>
+                            <% } %>
+
+                            <% if (pharm.malePharmacistHours) { %>
+                            <div class="info-row">
+                                <div class="info-icon" style="background:#eff6ff; color:#2563eb;"><i class="fa-solid fa-user-doctor"></i></div>
+                                <div>
+                                    <div class="info-label" style="color:#1d4ed8; font-weight:700;">دوام الصيدلي (ذكر)</div>
+                                    <div class="info-value" style="font-size:13px; font-weight:700;"><%= pharm.malePharmacistHours %></div>
+                                </div>
+                            </div>
+                            <% } %>
+                        </div>
+
+                        <%
+                            const hasLocation = pharm.location && pharm.location.coordinates && pharm.location.coordinates.length === 2;
+                            const pharmLat = hasLocation ? pharm.location.coordinates[1] : null;
+                            const pharmLng = hasLocation ? pharm.location.coordinates[0] : null;
+                        %>
                         <!-- Map -->
                         <div class="info-card p-0 overflow-hidden" style="border-radius:16px;">
-                            <div class="card-section-title px-3 pt-3 mb-0 pb-3">
+                            <div class="card-section-title px-3 pt-3 mb-2 pb-2">
                                 <i class="fa-solid fa-map-location-dot"></i> الموقع على الخريطة
                             </div>
-                            <iframe
-                                src="https://www.google.com/maps?q=<%= 31.509114186135733 %>,<%= 34.46381643064808 %>&output=embed"
-                                style="width:100%; height:150px; border:none; display:block;">
-                            </iframe>
+                            <div class="px-3 pb-3">
+                                <% if (hasLocation) { %>
+                                    <div id="pharmacyProfileMap" style="width:100%; height:200px; border-radius:12px; overflow:hidden; border: 1px solid #e2e8f0;"></div>
+                                    <a href="https://www.google.com/maps?q=<%= pharmLat %>,<%= pharmLng %>" target="_blank" rel="noopener noreferrer" class="btn btn-sm w-100 mt-2 text-white fw-bold" style="background:#01AF8F; border-radius:10px; padding: 8px 12px;">
+                                        <i class="fa-solid fa-up-right-from-square me-1"></i> فتح الموقع في Google Maps
+                                    </a>
+                                <% } else { %>
+                                    <div class="p-3 text-center text-muted" style="background:#f8fafc; border-radius:12px; border: 1px solid #e2e8f0;">
+                                        <i class="fa-solid fa-location-dot fa-2x mb-2 text-warning"></i>
+                                        <p class="mb-0 small fw-bold">لم يتم تحديد موقع هذه الصيدلية بعد.</p>
+                                    </div>
+                                <% } %>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- ===== MAIN CONTENT AREA ===== -->
                 <div class="col-lg-9 col-md-12 mainContent">
+
+                    <% if (pharm.userNotes && pharm.userNotes.trim()) { %>
+                    <!-- Floating User Notes Card -->
+                    <div class="floating-user-notes" id="floatingUserNotes">
+                        <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                            <div class="d-flex align-items-center gap-2">
+                                <div style="background: #fef3c7; color: #d97706; width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px;">
+                                    <i class="fa-solid fa-bullhorn"></i>
+                                </div>
+                                <h6 class="fw-bold mb-0 text-dark" style="font-size: 14px;">ملاحظات وتنبيهات الصيدلية</h6>
+                            </div>
+                            <button type="button" class="btn-close-notes" title="إغلاق التنبيه" onclick="dismissUserNotes()">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                        <p class="mb-0 text-dark small" style="line-height: 1.6; color: #451a03 !important; white-space: pre-line;">
+                            <%= pharm.userNotes %>
+                        </p>
+                    </div>
+
+                    <!-- Minimized Floating Pill to re-open -->
+                    <button type="button" class="floating-notes-pill" id="floatingNotesPill" onclick="reopenUserNotes()" title="عرض ملاحظات الصيدلية">
+                        <i class="fa-solid fa-bullhorn"></i>
+                        <span>ملاحظات الصيدلية</span>
+                    </button>
+                    <% } %>
+
                     <div class="stats-bar">
                         <div class="stat-card">
                             <div class="stat-icon"><i class="fa-solid fa-pills"></i></div>
@@ -188,17 +447,19 @@
                         </div>
                         <div class="stat-card">
                             <div class="stat-icon"><i class="fa-solid fa-tag"></i></div>
-                            <div class="stat-number">—</div>
+                            <div class="stat-number">
+                                <%= offers ? offers.filter(o=> o.isActive).length : 0 %>
+                            </div>
                             <div class="stat-label">عرض نشط</div>
                         </div>
                         <div class="stat-card">
                             <div class="stat-icon"><i class="fa-solid fa-star"></i></div>
-                            <div class="stat-number">—</div>
-                            <div class="stat-label">تقييم المستخدمين</div>
+                            <div class="stat-number" style="font-size:22px;"><%= reviewSummary.average || 0 %></div>
+                            <div class="stat-label">متوسط التقييم</div>
                         </div>
                         <div class="stat-card">
                             <div class="stat-icon"><i class="fa-solid fa-clock"></i></div>
-                            <div class="stat-number">—</div>
+                            <div class="stat-number" style="font-size:15px; line-height:1.4;"><%= pharm.workHours || '8:00 AM - 6:00 PM' %></div>
                             <div class="stat-label">ساعات الدوام</div>
                         </div>
                     </div>
@@ -221,24 +482,100 @@
                                     <i class="fa-solid fa-lightbulb me-1"></i> نصائح وإرشادات
                                 </button>
                             </li>
+                            <li class="nav-item">
+                                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-ratings">
+                                    <i class="fa-solid fa-star me-1"></i> التقييمات
+                                </button>
+                            </li>
                         </ul>
                     </div>
 
                     <!-- Tab Content -->
                     <div class="tab-content" id="pharmTabsContent">
 
+                        <div class="tab-pane fade" id="tab-ratings">
+                            <div class="info-card" style="margin-top:0; padding: 28px;">
+                                <div class="section-header">
+                                    <h2>تقييم الصيدلية</h2>
+                                </div>
+
+                                <div class="d-flex align-items-center gap-3 flex-wrap mb-4">
+                                    <div class="rating-stars-display" style="font-size: 30px; color: #fbbf24; letter-spacing: 3px;">
+                                        <% for (let i = 1; i <= 5; i++) { %>
+                                            <% if (i <= Math.round(reviewSummary.average || 0)) { %>
+                                                ★
+                                            <% } else { %>
+                                                ☆
+                                            <% } %>
+                                        <% } %>
+                                    </div>
+                                    <div>
+                                        <div style="font-size: 28px; font-weight: 800; color: #0f172a;"> <%= reviewSummary.average || 0 %> </div>
+                                        <div style="color: #64748b; font-size: 14px;">من أصل 5 بناءً على <%= reviewSummary.count || 0 %> تقييم</div>
+                                    </div>
+                                </div>
+
+                                <% if (user && user._id) { %>
+                                    <form id="pharmacyRatingForm" data-pharmacy-id="<%= pharm._id %>" class="mb-4">
+                                        <div class="mb-3">
+                                            <label class="d-block mb-2 fw-bold">اختر تقييمك</label>
+                                            <div class="rating-stars-input" data-user-rating="<%= userRating ? userRating.rating : 0 %>" style="font-size: 32px; color: #d1d5db; cursor: pointer; letter-spacing: 4px;">
+                                                <% for (let i = 1; i <= 5; i++) { %>
+                                                    <span class="star-item" data-value="<%= i %>" style="transition: all 0.2s ease;">★</span>
+                                                <% } %>
+                                            </div>
+                                            <input type="hidden" name="rating" id="ratingValue" value="<%= userRating ? userRating.rating : 0 %>">
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="ratingComment" class="form-label fw-bold">تعليق(optional)</label>
+                                            <textarea id="ratingComment" name="comment" class="form-control" rows="3" placeholder="اكتب رأيك عن الصيدلية..."><%= userRating && userRating.comment ? userRating.comment : '' %></textarea>
+                                        </div>
+
+                                        <button type="submit" class="btn btn-success">إرسال التقييم</button>
+                                    </form>
+                                <% } else { %>
+                                    <div class="alert alert-light border" style="background: #f8fafc; color: #0f172a;">
+                                        يجب <a href="/login" style="font-weight: 700; color: #0ea5a4;">تسجيل الدخول</a> لتقييم هذه الصيدلية.
+                                    </div>
+                                <% } %>
+
+                                <div class="mt-4">
+                                    <% if (ratings && ratings.length > 0) { %>
+                                        <% ratings.forEach(item => { %>
+                                            <div class="border rounded p-3 mb-3" style="background: #fafafa;">
+                                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                                    <div class="fw-bold">
+                                                        <% const reviewUser = item.user ? item.user.userName || item.user.email || 'مستخدم' : 'مستخدم' %>
+                                                        <%= reviewUser %>
+                                                    </div>
+                                                    <div style="color: #fbbf24; font-size: 18px; letter-spacing: 2px;">
+                                                        <% for (let i = 1; i <= 5; i++) { %>
+                                                            <% if (i <= item.rating) { %>★<% } else { %>☆<% } %>
+                                                        <% } %>
+                                                    </div>
+                                                </div>
+                                                <% if (item.comment) { %>
+                                                    <div style="color: #475569; line-height: 1.7;"> <%= item.comment %> </div>
+                                                <% } %>
+                                            </div>
+                                        <% }) %>
+                                    <% } else { %>
+                                        <div class="text-center py-4 text-muted">لا توجد تقييمات بعد.</div>
+                                    <% } %>
+                                </div>
+                            </div>
+                        </div>
+
                         <!-- Tab: Products -->
                         <div class="tab-pane fade show active" id="tab-products">
                             <div class="info-card" style="margin-top:0; padding: 28px;">
-                                <!-- <div class="section-header">
-                                    <h2>أدوية متوفرة</h2>
-                                </div> -->
 
                                 <!-- Products Grid -->
                                 <div class="row g-3">
                                     <% meds.forEach(med=> { %>
                                         <div class="col-12 col-sm-6 col-lg-4">
-                                            <div class="offer-card">
+                                            <a href="/medicine/<%= med._id %>" class="offer-card" style="text-decoration:none;color:inherit;display:block;">
                                                 <span
                                                     class="badge bg-success position-absolute top-0 start-0 m-2">متوفر</span>
                                                 <div class="offer-img">
@@ -277,32 +614,10 @@
                                                         </div>
                                                     </div>
                                                 </div>
-                                            </div>
+                                            </a>
                                         </div>
                                         <% }) %>
 
-                                            <!-- <div class="col-12 col-sm-6 col-lg-4">
-                                        <div class="offer-card">
-                                            <span class="badge bg-success position-absolute top-0 start-0 m-2">متوفر</span>
-                                            <div class="offer-img">
-                                                
-                                            </div>
-                                            <div class="p-3">
-                                                <h6 class="fw-bold mb-2 text-center">
-                                                
-                                                </h6>
-                                                <div class="d-flex justify-content-between align-items-center mb-2">
-                                                    <p class="mb-0 fw-bold text-success fs-5">₪45.00</p>
-                                                    <p class="mb-0 text-muted text-decoration-line-through small">₪60
-                                                    </p>
-                                                </div>
-                                                <small class="text-muted d-block mb-3">
-                                                    <i class="fa-solid fa-hourglass-end me-1"></i> حتى 25-5-2025
-                                                </small>
-                                                <a class="btn w-100 pharm" href="#">إضافة للسلة</a>
-                                            </div>
-                                        </div>
-                                    </div> -->
 
                                             <% if (meds.length <=0) { %>
                                                 <div class="col-12">
@@ -319,31 +634,140 @@
 
                         <!-- Tab: Offers -->
                         <div class="tab-pane fade" id="tab-offers">
-                            <div class="info-card" style="margin-top:0;">
+                            <div class="info-card" style="margin-top:0; padding: 28px;">
                                 <div class="section-header">
                                     <h2>عروض الصيدلية</h2>
-                                    <a href="/pharm/<%= pharm._id %>/offers">عرض الكل <i
-                                            class="fa-solid fa-chevron-left"></i></a>
                                 </div>
-                                <div class="text-center py-5 text-muted">
-                                    <i class="fa-solid fa-tag fa-2x mb-3"
-                                        style="color:var(--primary); opacity:0.4;"></i>
-                                    <p class="mb-0">لا توجد عروض حالياً</p>
+
+                                <div class="row g-3">
+                                    <% if (offers && offers.length> 0) { %>
+                                        <% offers.forEach(offer=> { %>
+                                            <div class="col-12 col-sm-6 col-lg-4">
+                                                <div class="offer-card position-relative">
+                                                    <% if (offer.isActive) { %>
+                                                        <span
+                                                            class="badge bg-danger position-absolute top-0 start-0 m-2">
+                                                            <%= offer.discountPercentage %>% خصم
+                                                        </span>
+                                                        <% } else { %>
+                                                            <span
+                                                                class="badge bg-secondary position-absolute top-0 start-0 m-2">منتهي</span>
+                                                            <% } %>
+
+                                                                <div class="offer-img text-center p-3">
+                                                                    <% if (offer.medicine && offer.medicine.image) { %>
+                                                                        <img src="<%= offer.medicine.image %>"
+                                                                            alt="<%= offer.medicine.medisenc.medName_ar %>"
+                                                                            class="med-img img-fluid"
+                                                                            style="height: 120px; object-fit: contain;">
+                                                                        <% } else { %>
+                                                                            <i
+                                                                                class="fa-solid fa-tablets fa-4x text-muted"></i>
+                                                                            <% } %>
+                                                                </div>
+
+                                                                <div class="p-3" style="text-align: center;">
+                                                                    <h6 class="fw-bold mb-2 text-center">
+                                                                        <%= offer.medicine && offer.medicine.medisenc ?
+                                                                            offer.medicine.medisenc.medName_en + ' - ' +
+                                                                            offer.medicine.medisenc.concentration + ' '
+                                                                            + offer.medicine.medisenc.mg
+                                                                            : 'دواء غير معروف' %>
+                                                                    </h6>
+                                                                    <small style="position: relative; top: -10px;"
+                                                                        class="info-label">
+                                                                        <%= offer.medicine && offer.medicine.medisenc ?
+                                                                            offer.medicine.medisenc.medName_ar : '' %>
+                                                                    </small>
+
+                                                                    <div
+                                                                        class="d-flex justify-content-between align-items-center mb-2 mt-2">
+                                                                        <div>
+                                                                            <p class="mb-0 fw-bold text-danger fs-5">₪
+                                                                                <%= offer.offerPrice %>
+                                                                            </p>
+                                                                            <small class="text-muted small"
+                                                                                style="font-size: 10px; font-weight: bolder;">السعر
+                                                                                بعد الخصم</small>
+                                                                        </div>
+                                                                        <div>
+                                                                            <p
+                                                                                class="mb-0 text-muted text-decoration-line-through">
+                                                                                ₪<%= offer.medicine ?
+                                                                                    offer.medicine.selling_price : 0 %>
+                                                                            </p>
+                                                                            <small class="text-muted small"
+                                                                                style="font-size: 10px; font-weight: bolder;">السعر
+                                                                                الأصلي</small>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <% if (offer.endDate) { %>
+                                                                        <small class="text-muted d-block mb-3 mt-2">
+                                                                            <i
+                                                                                class="fa-solid fa-hourglass-end me-1"></i>
+                                                                            حتى <%= new
+                                                                                Date(offer.endDate).toLocaleDateString('ar-EG')
+                                                                                %>
+                                                                        </small>
+                                                                        <% } %>
+
+                                                                            <% if (!offer.isActive) { %>
+                                                                                <button
+                                                                                        class="btn w-100 btn-secondary mt-2"
+                                                                                        disabled>العرض منتهي</button>
+                                                                                <% } %>
+                                                                </div>
+                                                </div>
+                                            </div>
+                                        <% }) %>
+                                                <% } else { %>
+                                                    <div class="col-12">
+                                                        <div class="text-center py-5 text-muted">
+                                                            <i class="fa-solid fa-tag fa-2x mb-3"
+                                                                style="color:var(--primary); opacity:0.4;"></i>
+                                                            <p class="mb-0">لا توجد عروض حالياً</p>
+                                                        </div>
+                                                    </div>
+                                                    <% } %>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Tab: Tips -->
                         <div class="tab-pane fade" id="tab-tips">
-                            <div class="info-card" style="margin-top:0;">
+                            <div class="info-card" style="margin-top:0; padding: 28px;">
                                 <div class="section-header">
                                     <h2>نصائح وإرشادات</h2>
-                                    <a href="#">عرض الكل <i class="fa-solid fa-chevron-left"></i></a>
                                 </div>
-                                <div class="text-center py-5 text-muted">
-                                    <i class="fa-solid fa-lightbulb fa-2x mb-3"
-                                        style="color:var(--primary); opacity:0.4;"></i>
-                                    <p class="mb-0">لا توجد نصائح حالياً</p>
+                                <div class="row g-4 mt-2">
+                                    <% if (tips && tips.length > 0) { %>
+                                        <% tips.forEach(tip => { %>
+                                            <div class="col-12 col-md-12">
+                                                <div class="tip-card" style="background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; height: 100%; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
+                                                    <div class="d-flex align-items-center mb-3">
+                                                        <div style="background: #e6f9f3; color: #1a9e76; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-left: 15px;">
+                                                            <i class="fa-solid fa-lightbulb"></i>
+                                                        </div>
+                                                        <h5 style="margin: 0; font-weight: 700; color: #1f2937; line-height: 1.4;"><%= tip.title %></h5>
+                                                    </div>
+                                                    <p style="color: #4b5563; font-size: 0.95rem; line-height: 1.6; margin-bottom: 15px;">
+                                                        <%= tip.content %>
+                                                    </p>
+                                                    <small style="color: #9ca3af; font-size: 0.85rem;">
+                                                        <i class="fa-regular fa-clock me-1"></i> نشر في <%= new Date(tip.createdAt).toLocaleDateString('ar-EG') %>
+                                                    </small>
+                                                </div>
+                                            </div>
+                                        <% }) %>
+                                    <% } else { %>
+                                        <div class="col-12">
+                                            <div class="text-center py-5 text-muted">
+                                                <i class="fa-solid fa-lightbulb fa-2x mb-3" style="color:var(--primary); opacity:0.4;"></i>
+                                                <p class="mb-0">لا توجد نصائح حالياً</p>
+                                            </div>
+                                        </div>
+                                    <% } %>
                                 </div>
                             </div>
                         </div>
@@ -363,10 +787,114 @@
             <script src="/Libraries/bootstrap/js/bootstrap.bundle.min.js"></script>
             <script src="/js/navbar.js"></script>
             <script src="/js/topDownArrow.js"></script>
+            <script>
+                document.addEventListener('DOMContentLoaded', () => {
+                    const ratingContainer = document.querySelector('.rating-stars-input');
+                    const hiddenInput = document.getElementById('ratingValue');
+                    const form = document.getElementById('pharmacyRatingForm');
 
+                    function setStarVisuals(selectedValue) {
+                        if (!ratingContainer || !hiddenInput) return;
+                        const stars = ratingContainer.querySelectorAll('.star-item');
+                        stars.forEach(star => {
+                            const value = Number(star.dataset.value || 0);
+                            const active = value <= selectedValue;
+                            star.style.color = active ? '#fbbf24' : '#d1d5db';
+                            star.style.transform = active ? 'scale(1.08)' : 'scale(1)';
+                        });
+                        hiddenInput.value = selectedValue;
+                    }
 
+                    if (ratingContainer) {
+                        const currentValue = Number(ratingContainer.dataset.userRating || 0);
+                        setStarVisuals(currentValue);
 
+                        ratingContainer.querySelectorAll('.star-item').forEach(star => {
+                            star.addEventListener('mouseenter', () => {
+                                setStarVisuals(Number(star.dataset.value || 0));
+                            });
+                            star.addEventListener('mouseleave', () => {
+                                setStarVisuals(Number(hiddenInput.value || 0));
+                            });
+                            star.addEventListener('click', () => {
+                                setStarVisuals(Number(star.dataset.value || 0));
+                            });
+                        });
+                    }
 
+                    if (form) {
+                        form.addEventListener('submit', async (event) => {
+                            event.preventDefault();
+                            const pharmacyId = form.dataset.pharmacyId;
+                            const rating = Number(hiddenInput.value || 0);
+                            const comment = document.getElementById('ratingComment')?.value || '';
+
+                            if (!pharmacyId || !rating) {
+                                alert('يرجى اختيار تقييم أولاً.');
+                                return;
+                            }
+
+                            try {
+                                const response = await fetch(`/pharmacies/${pharmacyId}/rate`, {
+                                    method: 'POST',
+                                    headers: { 'Content-Type': 'application/json' },
+                                    body: JSON.stringify({ pharmacyId, rating, comment })
+                                });
+
+                                const data = await response.json();
+                                if (!response.ok || !data.success) {
+                                    throw new Error(data.msg || 'فشل في إرسال التقييم');
+                                }
+
+                                alert('تم حفظ تقييمك بنجاح.');
+                                window.location.reload();
+                            } catch (error) {
+                                alert(error.message || 'حدث خطأ أثناء حفظ التقييم.');
+                            }
+                        });
+                    }
+                });
+            </script>
+            <script>
+                function dismissUserNotes() {
+                    const noteCard = document.getElementById('floatingUserNotes');
+                    const pill = document.getElementById('floatingNotesPill');
+                    if (noteCard) {
+                        noteCard.classList.add('hidden');
+                        setTimeout(() => {
+                            noteCard.style.display = 'none';
+                            if (pill) pill.classList.add('active');
+                        }, 300);
+                    }
+                }
+
+                function reopenUserNotes() {
+                    const noteCard = document.getElementById('floatingUserNotes');
+                    const pill = document.getElementById('floatingNotesPill');
+                    if (noteCard) {
+                        noteCard.style.display = 'block';
+                        setTimeout(() => {
+                            noteCard.classList.remove('hidden');
+                        }, 10);
+                        if (pill) pill.classList.remove('active');
+                    }
+                }
+            </script>
+            <script src="/js/pharmacyMapHelper.js"></script>
+            <% if (hasLocation) { %>
+            <script>
+                document.addEventListener('DOMContentLoaded', () => {
+                    if (window.PharmacyMapHelper) {
+                        PharmacyMapHelper.initViewer({
+                            containerId: 'pharmacyProfileMap',
+                            lat: '<%= pharmLat %>',
+                            lng: '<%= pharmLng %>',
+                            apiKey: '<%= locals.googleMapsApiKey || "" %>'
+                        });
+                    }
+                });
+            </script>
+            <% } %>
 
 </body>
 

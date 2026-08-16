@@ -1,12 +1,13 @@
 const mongoose= require('mongoose');
 
 const userSchema= new mongoose.Schema({
-    userName: {type: String, equired: true,},
-    email: {type: String, equired: true, nique: true,},
-    role: {type: String, num: ['مستخدم','صيدلي'], efault: 'مستخدم'},
-    address: {type: String, equired: true,},
-    password: {type: String, equired: true,},
-    isLOggedIn:{type: Boolean, efault: false,}
+    userName: {type: String, required: true,},
+    email: {type: String, required: true, unique: true,},
+    role: {type: String, enum: ['مستخدم','صيدلي', 'admin'], default: 'مستخدم'},
+    address: {type: String, required: true,},
+    password: {type: String, required: true,},
+    isLOggedIn:{type: Boolean, default: false,},
+    pharmacyId: {type: mongoose.Schema.Types.ObjectId, ref: 'Pharmacies'}
 },{ timestamps: true });
 
 module.exports= mongoose.model('User', userSchema);

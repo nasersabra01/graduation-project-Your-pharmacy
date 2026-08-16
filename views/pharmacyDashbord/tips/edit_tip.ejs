@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تعديل النصيحة</title>
+    <link rel="stylesheet" href="/Libraries/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="/css/pharmcyDashbord.css">
+    <link rel="stylesheet" href="/css/add_offer.css">
+</head>
+
+<body>
+    <%- include('../components/sidebar.ejs') %>
+    <div class="main-wrapper" id="mainWrapper">
+        <%- include('../components/topBar.ejs') %>
+        <div class="content-area">
+            <div class="add-offer-wrap">
+
+                <!-- رأس الصفحة -->
+                <div class="header-row" style="margin-bottom:1.5rem;">
+                    <div>
+                        <h2 style="font-size:1.35rem;font-weight:700;color:#1f2937;margin:0;">
+                            <i class="fa-solid fa-pen" style="color:#0f766e;"></i> تعديل النصيحة
+                        </h2>
+                    </div>
+                    <a href="/tips_home/<%= pharm._id %>" class="btn-add btn-reset" style="text-decoration:none;">
+                        <i class="fa-solid fa-arrow-right"></i> رجوع
+                    </a>
+                </div>
+
+                <div class="offer-grid">
+                    <form action="/edit_tip/<%= pharm._id %>/<%= tip._id %>" method="POST" class="offer-form">
+
+                        <div class="form-card">
+                            <div class="form-card-header">
+                                <div class="section-icon" style="background:#e9f7ff;color:#0d6efd;">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                </div>
+                                <h3>تفاصيل النصيحة</h3>
+                            </div>
+                            <div class="form-card-body">
+                                <div class="fld" style="margin-bottom: 1.5rem;">
+                                    <label>العنوان <span style="color:#e74c3c;">*</span></label>
+                                    <input type="text" name="title" class="form-control" required value="<%= tip.title %>" style="padding: 12px 16px;" />
+                                </div>
+                                <div class="fld" style="margin-bottom: 1.5rem;">
+                                    <label>المحتوى <span style="color:#e74c3c;">*</span></label>
+                                    <textarea name="content" class="form-control" required rows="6" style="padding: 12px 16px; resize: vertical;"><%= tip.content %></textarea>
+                                </div>
+                                <div class="fld d-flex align-items-center" style="gap: 10px;">
+                                    <input type="checkbox" name="isActive" id="isActive" <%= tip.isActive ? 'checked' : '' %> style="width: 20px; height: 20px;" />
+                                    <label for="isActive" style="margin: 0;">النصيحة نشطة (مرئية للعملاء)</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- أزرار الحفظ -->
+                        <div class="form-actions" id="form_actions_row"
+                            style="background:transparent;border:none;padding:0;margin-top: 1.5rem;justify-content:flex-start;gap:.75rem;">
+                            <button type="submit" class="btn-add btn-save">
+                                <i class="fa-solid fa-floppy-disk"></i> حفظ التعديلات
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/pharmDashdord.js"></script>
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم الإدارة المركزية</title>
+
+    <!-- Font Awesome & CSS -->
+    <link rel="stylesheet" href="/Libraries/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="/css/pharmcyDashbord.css">
+    <link rel="stylesheet" href="/css/topDownArrow.css">
+
+    <style>
+        .page-header-banner {
+            background: linear-gradient(135deg, #076358 0%, #0d1f1c 100%);
+            color: #fff;
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 10px 25px rgba(10, 124, 110, 0.18);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+        .page-header-banner .watermark-icon {
+            position: absolute;
+            left: -20px;
+            bottom: -20px;
+            font-size: 150px;
+            color: rgba(255, 255, 255, 0.03);
+            pointer-events: none;
+        }
+        .admin-table th {
+            background: #f8fafc;
+            color: #475569;
+            font-weight: 700;
+            padding: 14px 16px;
+            font-size: 13px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .admin-table td {
+            padding: 14px 16px;
+            vertical-align: middle;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 14px;
+        }
+        .admin-table tr:hover td {
+            background-color: #f8fafc;
+        }
+        .status-badge-custom {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .status-badge--pending {
+            background: #fef3c7;
+            color: #b45309;
+            border: 1px solid #fde68a;
+        }
+        .status-badge--approved {
+            background: #dcfce7;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+        }
+        .quick-action-link {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px 16px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.2s ease;
+            margin-bottom: 10px;
+        }
+        .quick-action-link:hover {
+            border-color: #0f766e;
+            background: #f0fdf9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.08);
+        }
+        .quick-action-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <%- include('./components/sidebar.ejs') %>
+
+    <!-- MAIN CONTENT WRAPPER -->
+    <div class="main-wrapper" id="mainWrapper">
+        <%- include('./components/topbar.ejs') %>
+
+        <div class="content-area">
+            <!-- Header Banner -->
+            <div class="page-header-banner">
+                <div class="watermark-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; position:relative; z-index:1;">
+                    <div>
+                        <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+                            <span style="background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 700;">
+                                <i class="fa-solid fa-circle-check"></i> لوحة الإدارة المركزية
+                            </span>
+                            <span style="background: rgba(255, 255, 255, 0.1); color: #e2e8f0; border-radius: 999px; padding: 4px 12px; font-size: 12px;">
+                                نظام التحكم والمراقبة
+                            </span>
+                        </div>
+                        <h2 style="margin:0 0 6px; font-size:24px; font-weight:800;">مرحباً بك في لوحة تحكم إدارة النظام</h2>
+                        <p style="margin:0; opacity:0.85; font-size:14px;">
+                            متابعة شاملة لطلبات الصيدليات، الأدوية، المستخدمين والتراخيص الطبية بالمنصة.
+                        </p>
+                    </div>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                        <a href="/admin/pharmacy-requests"
+                            style="background:#fff; color:#076358; font-weight:700; padding:11px 18px; border-radius:12px; text-decoration:none; display:inline-flex; align-items:center; gap:8px; font-size:14px; box-shadow:0 4px 12px rgba(0,0,0,0.1); transition: transform 0.2s ease;">
+                            <i class="fa-solid fa-file-circle-plus"></i> مراجعة الطلبات المعلقة (<%= (typeof stats !== 'undefined' && stats.pendingPharmacies) ? stats.pendingPharmacies : 0 %>)
+                        </a>
+                        <a href="/admin/licenses"
+                            style="background:rgba(255,255,255,0.15); color:#fff; font-weight:700; padding:11px 16px; border-radius:12px; text-decoration:none; display:inline-flex; align-items:center; gap:8px; font-size:14px; border:1px solid rgba(255,255,255,0.25);">
+                            <i class="fa-solid fa-id-card"></i> إدارة التراخيص
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI Statistics Grid -->
+            <% 
+                const s = typeof stats !== 'undefined' ? stats : { totalPharmacies: 0, pendingPharmacies: 0, approvedPharmacies: 0, totalUsers: 0 };
+            %>
+            <div class="kpi-grid mb-4">
+                <!-- Total Pharmacies -->
+                <div class="kpi-card kpi-card--green">
+                    <div class="kpi-icon"><i class="fa-solid fa-hospital"></i></div>
+                    <div class="kpi-body">
+                        <span class="kpi-label">إجمالي الصيدليات المسجلة</span>
+                        <span class="kpi-value"><%= s.totalPharmacies %> صيدلية</span>
+                        <a href="/admin/pharmacies" class="kpi-change kpi-change--up" style="text-decoration:none;">
+                            <i class="fa-solid fa-list"></i> إدارة الصيدليات
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Pending Requests -->
+                <div class="kpi-card kpi-card--orange">
+                    <div class="kpi-icon"><i class="fa-solid fa-clock"></i></div>
+                    <div class="kpi-body">
+                        <span class="kpi-label">طلبات بانتظار المراجعة</span>
+                        <span class="kpi-value"><%= s.pendingPharmacies %> طلب</span>
+                        <a href="/admin/pharmacy-requests" class="kpi-change" style="color:#d97706; text-decoration:none;">
+                            <i class="fa-solid fa-file-signature"></i> يلزم الاعتماد
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Approved Pharmacies -->
+                <div class="kpi-card kpi-card--blue">
+                    <div class="kpi-icon"><i class="fa-solid fa-circle-check"></i></div>
+                    <div class="kpi-body">
+                        <span class="kpi-label">صيدليات معتمدة ونشطة</span>
+                        <span class="kpi-value"><%= s.approvedPharmacies %> صيدلية</span>
+                        <a href="/admin/pharmacies" class="kpi-change kpi-change--up" style="text-decoration:none;">
+                            <i class="fa-solid fa-shield-check"></i> تعمل بالمنظومة
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Total Users -->
+                <div class="kpi-card kpi-card--red">
+                    <div class="kpi-icon" style="background:#faf5ff; color:#7e22ce;"><i class="fa-solid fa-users"></i></div>
+                    <div class="kpi-body">
+                        <span class="kpi-label">المستخدمون والمرضى</span>
+                        <span class="kpi-value"><%= s.totalUsers %> مستخدم</span>
+                        <a href="/admin/users" class="kpi-change" style="color:#7e22ce; text-decoration:none;">
+                            <i class="fa-solid fa-user-gear"></i> إدارة الحسابات
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Two-Column Grid: Latest Requests & Quick Access -->
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:20px;">
+                <!-- Latest Pharmacy Requests Card -->
+                <div class="card" style="margin:0; border-radius:16px; border:1px solid #e2e8f0; box-shadow:0 4px 20px rgba(0,0,0,0.03); background:#fff; overflow:hidden;">
+                    <div class="card-header" style="border-bottom:1px solid #f1f5f9; padding:18px 22px; display:flex; justify-content:space-between; align-items:center;">
+                        <h3 class="card-title" style="font-size:16px; margin:0; color:#0f172a; display:flex; align-items:center; gap:8px;">
+                            <i class="fa-solid fa-file-circle-plus" style="color:#0f766e;"></i> آخر طلبات انضمام الصيدليات
+                        </h3>
+                        <a href="/admin/pharmacy-requests" class="card-link" style="color:#0f766e; font-weight:700; font-size:13px; text-decoration:none;">
+                            عرض الكل (<%= s.pendingPharmacies %>) <i class="fa-solid fa-arrow-left"></i>
+                        </a>
+                    </div>
+
+                    <div class="table-wrapper" style="padding:0;">
+                        <% if (typeof latestRequests !== 'undefined' && latestRequests && latestRequests.length > 0) { %>
+                            <table class="admin-table" style="width:100%; border-collapse:collapse;">
+                                <thead>
+                                    <tr>
+                                        <th>الصيدلية والمسؤول</th>
+                                        <th>البريد الإلكتروني</th>
+                                        <th style="text-align:center;">الحالة</th>
+                                        <th style="text-align:center;">الإجراء</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% latestRequests.forEach(pharmacy => { %>
+                                        <tr>
+                                            <td>
+                                                <div style="font-weight:700; color:#0f172a; font-size:14px;">
+                                                    <%= pharmacy.pharmName %>
+                                                </div>
+                                                <div style="font-size:12px; color:#64748b;">
+                                                    <%= pharmacy.owner %> — <%= pharmacy.city || '' %>
+                                                </div>
+                                            </td>
+                                            <td style="color:#64748b; font-size:13px;">
+                                                <%= pharmacy.email %>
+                                            </td>
+                                            <td style="text-align:center;">
+                                                <span class="status-badge-custom status-badge--pending">
+                                                    <i class="fa-solid fa-clock"></i> قيد المراجعة
+                                                </span>
+                                            </td>
+                                            <td style="text-align:center;">
+                                                <a href="/admin/pharmacies/<%= pharmacy._id %>/details"
+                                                    style="background:#0f766e; color:#fff; padding:6px 14px; border-radius:8px; font-size:12px; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:5px;">
+                                                    <i class="fa-solid fa-eye"></i> مراجعة
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    <% }) %>
+                                </tbody>
+                            </table>
+                        <% } else { %>
+                            <div style="text-align:center; padding:45px 20px; color:#94a3b8;">
+                                <div style="width:56px; height:56px; border-radius:50%; background:#f0fdf4; color:#15803d; display:inline-flex; align-items:center; justify-content:center; font-size:24px; margin-bottom:12px;">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                </div>
+                                <h4 style="color:#475569; font-size:15px; margin-bottom:4px;">لا توجد طلبات معلقة حالياً</h4>
+                                <p style="font-size:13px; margin:0; color:#94a3b8;">تمت مراجعة والبت في كافة طلبات انضمام الصيدليات.</p>
+                            </div>
+                        <% } %>
+                    </div>
+                </div>
+
+                <!-- Quick Access Panel -->
+                <div class="card" style="margin:0; border-radius:16px; border:1px solid #e2e8f0; box-shadow:0 4px 20px rgba(0,0,0,0.03); background:#fff; overflow:hidden;">
+                    <div class="card-header" style="border-bottom:1px solid #f1f5f9; padding:18px 22px;">
+                        <h3 class="card-title" style="font-size:16px; margin:0; color:#0f172a; display:flex; align-items:center; gap:8px;">
+                            <i class="fa-solid fa-bolt" style="color:#f59e0b;"></i> اختصارات الوصول السريع
+                        </h3>
+                    </div>
+
+                    <div style="padding:18px 22px;">
+                        <a href="/admin/pharmacy-requests" class="quick-action-link">
+                            <div class="quick-action-icon" style="background:#fef3c7; color:#d97706;">
+                                <i class="fa-solid fa-file-circle-plus"></i>
+                            </div>
+                            <div style="flex:1;">
+                                <strong style="display:block; font-size:14px; color:#0f172a; margin-bottom:2px;">مراجعة طلبات الصيدليات</strong>
+                                <span style="font-size:12px; color:#64748b;"><%= s.pendingPharmacies %> طلب بانتظار الاعتماد</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-left" style="color:#cbd5e1; font-size:12px;"></i>
+                        </a>
+
+                        <a href="/admin/pharmacies" class="quick-action-link">
+                            <div class="quick-action-icon" style="background:#ecfdf5; color:#059669;">
+                                <i class="fa-solid fa-hospital"></i>
+                            </div>
+                            <div style="flex:1;">
+                                <strong style="display:block; font-size:14px; color:#0f172a; margin-bottom:2px;">إدارة الصيدليات</strong>
+                                <span style="font-size:12px; color:#64748b;">عرض، تعديل، وتفعيل الصيدليات</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-left" style="color:#cbd5e1; font-size:12px;"></i>
+                        </a>
+
+                        <a href="/admin/medicines" class="quick-action-link">
+                            <div class="quick-action-icon" style="background:#eff6ff; color:#2563eb;">
+                                <i class="fa-solid fa-pills"></i>
+                            </div>
+                            <div style="flex:1;">
+                                <strong style="display:block; font-size:14px; color:#0f172a; margin-bottom:2px;">إدارة الأدوية المعتمدة</strong>
+                                <span style="font-size:12px; color:#64748b;">قاعدة بيانات الأدوية والأسعار</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-left" style="color:#cbd5e1; font-size:12px;"></i>
+                        </a>
+
+                        <a href="/admin/licenses" class="quick-action-link">
+                            <div class="quick-action-icon" style="background:#faf5ff; color:#7e22ce;">
+                                <i class="fa-solid fa-id-card"></i>
+                            </div>
+                            <div style="flex:1;">
+                                <strong style="display:block; font-size:14px; color:#0f172a; margin-bottom:2px;">إدارة التراخيص الطبية</strong>
+                                <span style="font-size:12px; color:#64748b;">استيراد وتحديث تراخيص الصيدليات</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-left" style="color:#cbd5e1; font-size:12px;"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="/js/pharmDashdord.js"></script>
+</body>
+
+</html>

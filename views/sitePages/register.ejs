@@ -17,7 +17,7 @@
 
 </head>
 
-<body style="padding-top: 100px;">
+<body>
     <%- include('../components/nav.ejs') %>
 
         <div class="container min-vh-100 d-flex align-items-center justify-content-center py-4 flex-column">
@@ -100,11 +100,6 @@
                                             style="background:#0aa17a;">
                                             إنشاء الحساب
                                         </button>
-                                        <p class="text-center small text-muted mt-3 mb-0">
-                                            باستخدامك لهذا الموقع، أنت توافق على
-                                            <span class="text-decoration-underline">الشروط</span> و
-                                            <span class="text-decoration-underline">سياسة الخصوصية</span>
-                                        </p>
                                     </div>
 
                                 </div>
@@ -217,16 +212,40 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-12 mt-2">
+                                    <!-- موقع الصيدلية على الخريطة -->
+                                    <div class="col-12 mt-3">
+                                        <div class="card border-0 shadow-sm rounded-3 p-3" style="background:#f8fafc; border: 1px solid #e2e8f0 !important;">
+                                            <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+                                                <label class="form-label fw-bold text-dark mb-0">
+                                                    <i class="fa-solid fa-map-location-dot text-success me-1"></i> موقع الصيدلية
+                                                </label>
+                                                <button type="button" id="locateMeBtn" class="btn btn-sm btn-outline-success rounded-pill px-3">
+                                                    <i class="fa-solid fa-location-crosshairs me-1"></i> استخدام موقعي الحالي
+                                                </button>
+                                            </div>
+                                            <p class="text-muted small mb-2">اضغط على الخريطة لتحديد موقع الصيدلية أو استخدم موقعك الحالي.</p>
+
+                                            <div id="regPharmacyMap" style="height: 380px; min-height: 380px; width: 100%; border-radius: 12px; border: 1px solid #cbd5e1;"></div>
+
+                                            <div class="row g-2 mt-2">
+                                                <div class="col-6">
+                                                    <label class="small text-muted">خط العرض (Latitude)</label>
+                                                    <input type="text" id="regLatInput" name="latitude" class="form-control form-control-sm bg-white" readonly placeholder="مثال: 31.509">
+                                                </div>
+                                                <div class="col-6">
+                                                    <label class="small text-muted">خط الطول (Longitude)</label>
+                                                    <input type="text" id="regLngInput" name="longitude" class="form-control form-control-sm bg-white" readonly placeholder="مثال: 34.463">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 mt-3">
                                         <button type="submit" class="btn w-100 py-2 rounded-3 text-white"
                                             style="background:#0aa17a;">
                                             إنشاء الحساب
                                         </button>
-                                        <p class="text-center small text-muted mt-3 mb-0">
-                                            باستخدامك لهذا الموقع، أنت توافق على
-                                            <span class="text-decoration-underline">الشروط</span> و
-                                            <span class="text-decoration-underline">سياسة الخصوصية</span>
-                                        </p>
+
                                     </div>
 
                                 </div>
@@ -243,7 +262,23 @@
         <%- include('../components/footer.ejs') %>
             <script src="/Libraries/bootstrap/js/bootstrap.bundle.min.js"></script>
             <script src="/js/navbar.js"></script>
+            <script src="/js/pharmacyMapHelper.js"></script>
             <script src="/js/register.js"></script>
+            <script>
+                document.addEventListener('DOMContentLoaded', () => {
+                    if (window.PharmacyMapHelper) {
+                        PharmacyMapHelper.initPicker({
+                            containerId: 'regPharmacyMap',
+                            latInputId: 'regLatInput',
+                            lngInputId: 'regLngInput',
+                            locateBtnId: 'locateMeBtn',
+                            apiKey: '<%= locals.googleMapsApiKey || "" %>'
+                        }).then(obj => {
+                            window.pharmacyRegMapObj = obj;
+                        });
+                    }
+                });
+            </script>
 
 </body>
 

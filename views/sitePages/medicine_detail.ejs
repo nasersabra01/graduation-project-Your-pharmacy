@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+        <%= page %>
+    </title>
+    <link rel="stylesheet" href="/Libraries/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="/Libraries/bootstrap/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="/css/index.css">
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" href="/css/pharmcyPage.css">
+    <link rel="stylesheet" href="/css/med_details.css">
+    <style>
+        /* =========================================
+   Medicine Details Card
+========================================= */
+
+        .medicine-info-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #edf0f2;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+        }
+
+
+        /* Header */
+
+        .details-card-header {
+            padding: 5px 28px;
+            border-bottom: 1px solid #edf0f2;
+            background: linear-gradient(135deg,
+                    #ffffff 0%,
+                    #f8fbfc 100%);
+        }
+
+        .details-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .details-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #e9f7f3;
+            color: #159b78;
+
+            font-size: 20px;
+        }
+
+        .details-title h3 {
+            margin: 0 0 4px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #1d2939;
+        }
+
+        .details-title p {
+            margin: 0;
+            color: #8a96a3;
+            font-size: 13px;
+        }
+
+
+        /* Sections */
+
+        .details-section {
+            padding: 24px 28px;
+            border-bottom: 1px solid #edf0f2;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 18px;
+        }
+
+        .section-title i {
+            color: #159b78;
+            font-size: 17px;
+        }
+
+        .section-title h4 {
+            margin: 0;
+            color: #273444;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+
+        /* Info Grid */
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .info-item {
+            min-height: 50px;
+            padding: 10px 17px;
+
+            background: #f8fafb;
+            border: 1px solid #edf0f2;
+            border-radius: 13px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 7px;
+
+            transition: all 0.2s ease;
+        }
+
+        .info-item.offer-active {
+            background: rgba(254, 226, 226, 0.7);
+            border-color: #f8c4c4;
+            color: #991b1b;
+        }
+
+        .info-item.offer-active .info-label i,
+        .info-item.offer-active .info-label,
+        .info-item.offer-active strong {
+            color: #991b1b;
+        }
+
+        .info-item.offer-price-card {
+            background: linear-gradient(135deg, #fef3c7, #fee2e2);
+            border-color: #fb7185;
+            color: #b91c1c;
+        }
+
+        .info-item.offer-price-card .info-label i {
+            color: #b91c1c;
+        }
+
+        .info-item.offer-price-card.offer-details-btn {
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .info-item.offer-price-card.offer-details-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(185, 28, 28, 0.12);
+        }
+
+        .offer-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, .45);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .offer-modal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .offer-modal-card {
+            width: 550px;
+            max-width: 95%;
+            background: #fff;
+            border-radius: 22px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, .18);
+            transform: scale(0.9);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .offer-modal.show .offer-modal-card {
+            transform: scale(1);
+        }
+
+        .offer-header {
+            padding: 18px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #0a7c6e, #08332e);
+            color: white;
+        }
+
+        .offer-header h3 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .offer-header button {
+            border: none;
+            background: none;
+            color: white;
+            cursor: pointer;
+            font-size: 24px;
+        }
+
+        .offer-body {
+            padding: 28px;
+        }
+
+        .offer-title {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .offer-title h2 {
+            margin: 0;
+            color: #1f2937;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1.8rem;
+        }
+
+        .offer-name-icon {
+            font-size: 1.1rem;
+            color: #0f766e;
+        }
+
+        .offer-title small {
+            color: #777;
+        }
+
+        .discount-preview {
+            margin: 1.5rem 0;
+            padding: 1.5rem;
+            background: #f0fdf4;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .price-compare {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: .5rem;
+            justify-content: center;
+        }
+
+        .price-compare .orig {
+            font-size: 1.1rem;
+            color: #9ca3af;
+            text-decoration: line-through;
+        }
+
+        .price-compare .final {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #0f766e;
+        }
+
+        .discount-live {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #0f766e;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .discount-live span {
+            font-size: .85rem;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        .offer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 18px;
+        }
+
+        .offer-grid div {
+            background: #f7f8fa;
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        .offer-grid span {
+            display: block;
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .offer-grid strong {
+            font-size: 16px;
+            color: #222;
+        }
+
+        .offer-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            padding: 20px 25px;
+            background: #fafafa;
+        }
+
+        .offer-footer a,
+        .offer-footer button {
+            padding: 10px 22px;
+            border-radius: 10px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .offer-footer .btn-outline {
+            background: white;
+            border: 1px solid #ddd;
+        }
+
+        .offer-footer .btn-outline:hover {
+            background: #f2f2f2;
+        }
+
+        .info-item.offer-price-card .info-label i {
+            color: #61f754;
+        }
+
+        .info-item:hover {
+            border-color: #d8e8e3;
+            background: #f5faf8;
+            transform: translateY(-2px);
+        }
+
+        .info-label {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+
+            color: #8a96a3;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .info-label i {
+            color: #159b78;
+            width: 16px;
+            text-align: center;
+        }
+
+        .info-item strong {
+            color: #273444;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+
+        /* Status */
+
+        .info-status {
+            display: inline-flex;
+            width: fit-content;
+
+            padding: 5px 12px;
+            border-radius: 20px;
+
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .status-good {
+            background: #e7f7ef;
+            color: #159b63;
+        }
+
+        .status-low {
+            background: #fff4dc;
+            color: #c88600;
+        }
+
+        .status-exp {
+            background: #ffe8e8;
+            color: #d64545;
+        }
+
+        .status-unknown {
+            background: #edf0f2;
+            color: #68737d;
+        }
+
+
+        /* Text Boxes */
+
+        .text-info-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+
+            padding: 18px 20px;
+
+            border-radius: 14px;
+            line-height: 1.8;
+        }
+
+        .text-info-box>i {
+            margin-top: 3px;
+            font-size: 20px;
+        }
+
+        .text-info-box p {
+            margin: 0;
+            color: #4b5563;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+
+        /* Usage */
+
+        .usage-box {
+            background: #f0faf7;
+            border: 1px solid #d9eee8;
+        }
+
+        .usage-box>i {
+            color: #159b78;
+        }
+
+
+        /* Warning */
+
+        .warning-box {
+            background: #fff9ed;
+            border: 1px solid #f5e5c3;
+        }
+
+        .warning-box>i {
+            color: #d99a18;
+        }
+
+
+        /* Medicine Note */
+
+        .medicine-note {
+            margin: 24px 28px;
+
+            padding: 17px 19px;
+
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+
+            border-radius: 14px;
+
+            background: #f7f9fc;
+            border: 1px solid #e9edf2;
+        }
+
+        .medicine-note>i {
+            color: #718096;
+            font-size: 19px;
+            margin-top: 2px;
+        }
+
+        .medicine-note strong {
+            display: block;
+            margin-bottom: 5px;
+
+            color: #374151;
+            font-size: 14px;
+        }
+
+        .medicine-note p {
+            margin: 0;
+
+            color: #7a8491;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+
+        /* Footer */
+
+        .details-footer {
+            padding: 0 28px 28px;
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .btn-back-pharmacy {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+
+            padding: 11px 19px;
+
+            border-radius: 11px;
+
+            background: #159b78;
+            color: #fff;
+
+            text-decoration: none;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            transition: all 0.2s ease;
+        }
+
+        .btn-back-pharmacy:hover {
+            background: #118665;
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(21, 155, 120, 0.2);
+        }
+
+
+        /* Responsive */
+
+        @media (max-width: 768px) {
+
+            .details-card-header,
+            .details-section {
+                padding: 20px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .medicine-note {
+                margin: 20px;
+            }
+
+            .details-footer {
+                padding: 0 20px 20px;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            .details-title h3 {
+                font-size: 17px;
+            }
+
+            .details-title p {
+                font-size: 11px;
+            }
+
+            .details-icon {
+                width: 42px;
+                height: 42px;
+                font-size: 17px;
+            }
+
+            .info-item {
+                padding: 13px;
+            }
+
+        }
+    </style>
+</head>
+
+<body style="background:#f4f6f8;">
+    <%- include('../components/nav.ejs') %>
+
+        <div class="content-area med-details-page">
+            <div class="details-container">
+                <div class="product-summary-card details-card">
+
+                    <div class="summary-image-box">
+                        <span
+                            class="summary-badge <%= med.status === 'جيدة الحالة' ? 'good' : med.status === 'منخفضة الكمية' ? 'low' : med.status === 'منتهية الصلاحية' ? 'exp' : 'unknown' %>">
+                            <%= med.status %>
+                        </span>
+                        <% if (med.image) { %>
+                            <img src="<%= med.image %>" alt="<%= med.medisenc.medName_ar %>" class="med-img">
+                            <% } else { %>
+                                <i class="fa-solid fa-tablets"></i>
+                                <% } %>
+                    </div>
+
+                    <div class="summary-header">
+
+                        <h1>
+                            <%= med.medisenc.medName_ar %>
+                        </h1>
+                        <p>
+                            <%= med.medisenc.medName_en %>
+                        </p>
+
+                    </div>
+
+                    <div class="status-alerts">
+                        <% if (med.quantity> 0) { %>
+                            <div class="alert-row ok">
+                                <i class="fa-solid fa-shield-halved"></i>
+                                <div>
+                                    <div class="al-title">الدواء متوفر</div>
+                                    <div class="al-sub">الكمية المتوفرة: <%= med.quantity %>
+                                    </div>
+                                </div>
+                            </div>
+                            <% } else { %>
+                                <div class="alert-row warn">
+                                    <i class="fa-solid fa-triangle-exclamation"></i>
+                                    <div>
+                                        <div class="al-title">غير متوفر</div>
+                                        <div class="al-sub">لا توجد كمية متوفرة حالياً</div>
+                                    </div>
+                                </div>
+                                <% } %>
+                    </div>
+                </div>
+                <div class="product-details-panel">
+                    <div class="details-card medicine-info-card">
+
+                        <!-- عنوان الكارد -->
+                        <div class="details-card-header">
+                            <div class="details-title">
+                                <div class="details-icon">
+                                    <i class="fa-solid fa-file-medical"></i>
+                                </div>
+
+                                <div>
+                                    <h3>تفاصيل الدواء</h3>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <!-- المعلومات الأساسية -->
+                        <div class="details-section">
+
+                            <div class="section-title">
+                                <i class="fa-solid fa-circle-info"></i>
+                                <h4>المعلومات الأساسية</h4>
+                            </div>
+
+                            <div class="info-grid">
+
+                                <div class="info-item">
+                                    <span class="info-label">
+                                        <i class="fa-solid fa-capsules"></i>
+                                        اسم الدواء بالعربي
+                                    </span>
+                                    <strong>
+                                        <%= med.medisenc.medName_ar || 'غير محدد' %> -
+                                            <%= med.medisenc.concentration %>
+                                                <%= med.medisenc.mg %>
+                                    </strong>
+                                </div>
+
+                                <div class="info-item">
+                                    <span class="info-label">
+                                        <i class="fa-solid fa-language"></i>
+                                        اسم الدواء بالإنجليزي
+                                    </span>
+                                    <strong dir="ltr">
+                                        <%= med.medisenc.medName_en || 'غير محدد' %> -
+                                            <%= med.medisenc.concentration %>
+                                                <%= med.medisenc.mg %>
+                                    </strong>
+                                </div>
+
+                                <div class="info-item">
+                                    <span class="info-label">
+                                        <i class="fa-solid fa-boxes-stacked"></i>
+                                        الكمية المتوفرة
+                                    </span>
+                                    <strong>
+                                        <%= med.quantity ?? 0 %>
+                                    </strong>
+                                </div>
+
+                                <% if (activeOffer) { %>
+                                    <div class="info-item offer-price-card offer-details-btn" role="button"
+                                        data-name="<%= med.medisenc.medName_ar %>"
+                                        data-en="<%= med.medisenc.medName_en %>"
+                                        data-selling="<%= med.selling_price ?? 0 %>"
+                                        data-offer="<%= activeOffer.offerPrice ?? 0 %>"
+                                        data-discount="<%= activeOffer.discountPercentage ?? 0 %>"
+                                        data-start="<%= new Date(activeOffer.startDate).toISOString() %>"
+                                        data-end="<%= activeOffer.endDate ? new Date(activeOffer.endDate).toISOString() : '' %>"
+                                        data-days="<%= activeOffer.daysLeft ?? '' %>"
+                                        data-status="<%= activeOffer.status %>">
+                                        <span class="info-label">
+                                            <i class="fa-solid fa-tag"></i>
+                                            سعر العرض
+                                        </span>
+                                        <strong>
+                                            <%= activeOffer.offerPrice ?? 0 %>
+                                        </strong>
+                                    </div>
+                                    <% } %>
+
+                                        <div class="info-item <%= activeOffer ? 'offer-active' : '' %>">
+                                            <span class="info-label">
+                                                <i class="fa-solid fa-boxes-stacked"></i>
+                                                سعر البيع
+                                            </span>
+                                            <strong>
+                                                <%= med.selling_price ?? 0 %>
+                                            </strong>
+                                        </div>
+
+
+                                        <div class="info-item">
+                                            <span class="info-label">
+                                                <i class="fa-solid fa-earth-americas"></i>
+                                                بلد المنشأ
+                                            </span>
+
+                                            <strong>
+                                                <%= med.medisenc.origin_country || 'غير محدد' %>
+                                            </strong>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">
+                                                <i class="fa-solid fa-earth-americas"></i>
+                                                شكل الدواء
+                                            </span>
+
+                                            <strong>
+                                                <%= med.medisenc.med_form || 'غير محدد' %>
+                                            </strong>
+                                        </div>
+
+
+                                        <div class="info-item">
+                                            <span class="info-label">
+                                                <i class="fa-solid fa-calendar-days"></i>
+                                                تاريخ الانتهاء
+                                            </span>
+
+                                            <strong>
+                                                <%= med.exp_date ? new Date(med.exp_date).toLocaleDateString('ar-EG')
+                                                    : 'غير محدد' %>
+                                            </strong>
+                                        </div>
+
+                            </div>
+                        </div>
+
+
+                        <!-- تعليمات الاستخدام -->
+                        <div class="details-section">
+
+                            <div class="section-title">
+                                <i class="fa-solid fa-prescription-bottle-medical"></i>
+                                <h4>تعليمات الاستخدام</h4>
+                            </div>
+
+                            <div class="text-info-box usage-box">
+
+                                <i class="fa-solid fa-notes-medical"></i>
+
+                                <p>
+                                    <%= med.medisenc.use_instructions || 'لا توجد تعليمات استخدام متوفرة لهذا الدواء.'
+                                        %>
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- الآثار الجانبية -->
+                        <div class="details-section">
+
+                            <div class="section-title">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                                <h4>موانع الاستخدام والآثار الجانبية</h4>
+                            </div>
+
+                            <div class="text-info-box warning-box">
+
+                                <i class="fa-solid fa-shield-heart"></i>
+
+                                <p>
+                                    <%= med.medisenc.side_effects || 'لا توجد ملاحظات أو معلومات مسجلة.' %>
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- تنبيه -->
+                        <div class="medicine-note">
+
+                            <i class="fa-solid fa-circle-exclamation"></i>
+
+                            <div>
+                                <strong>تنبيه</strong>
+
+                                <p>
+                                    يجب استخدام الدواء وفقًا للتعليمات الطبية الموصى بها.
+                                    في حال وجود أي استفسار حول استخدام الدواء، يرجى استشارة الطبيب أو الصيدلي.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <!-- زر الرجوع -->
+                        <div class="details-footer">
+
+                            <a href="/pharmPage/<%= pharmacy._id %>" class="btn-back-pharmacy">
+                                <i class="fa-solid fa-arrow-right"></i>
+                                الرجوع إلى صفحة الصيدلية
+                            </a>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <% if (activeOffer) { %>
+            <div class="offer-modal" id="offerModal">
+                <div class="offer-modal-card">
+                    <div class="offer-header">
+                        <h3>
+                            <i class="fa-solid fa-tags"></i>
+                            العرض من صيدلية <%= pharmacy?.pharmName || 'غير محددة' %>
+                        </h3>
+                        <button id="closeOfferModal">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    <div class="offer-body">
+                        <div class="offer-title">
+                            <h2>
+                                <i class="fa-solid fa-tablets offer-name-icon"></i>
+                                <span id="offerName"></span> 
+                            </h2>
+                            <small id="offerEn"></small>
+                            <small>
+                                <%= med.medisenc.concentration %> -
+                                    <%= med.medisenc.mg %>
+                            </small>
+                        </div>
+
+                        <hr>
+
+                        <div class="discount-preview">
+                            <div class="price-compare">
+                                <span class="orig"><span id="sellingPrice"></span></span>
+                                <i class="fa-solid fa-arrow-left"></i>
+                                <span class="final"><span id="offerPrice"></span></span>
+                            </div>
+                            <div class="discount-live">
+                                <i class="fa-solid fa-fire"></i>
+                                تخفيض <span id="discountPercentage"></span>
+                                <span style="margin-right:8px;">توفير <span id="savingPrice"></span></span>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <div class="offer-grid">
+                            <div>
+                                <span>بداية العرض</span>
+                                <strong id="offerStart"></strong>
+                            </div>
+                            <div>
+                                <span>نهاية العرض</span>
+                                <strong id="offerEnd"></strong>
+                            </div>
+                            <div>
+                                <span>الأيام المتبقية</span>
+                                <strong id="offerDays"></strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <% } %>
+
+                <%- include('../components/footer.ejs') %>
+                    <script>
+                        const offerModal = document.getElementById('offerModal');
+                        const closeOfferModal = document.getElementById('closeOfferModal');
+                        const closeOfferBtn = document.getElementById('closeOfferBtn');
+                        const offerButtons = document.querySelectorAll('.offer-details-btn');
+
+                        offerButtons.forEach(btn => {
+                            btn.addEventListener('click', () => {
+                                document.getElementById('offerName').textContent = btn.dataset.name;
+                                document.getElementById('offerEn').textContent = btn.dataset.en || '';
+                                document.getElementById('sellingPrice').textContent = btn.dataset.selling + ' ₪';
+                                document.getElementById('offerPrice').textContent = btn.dataset.offer + ' ₪';
+                                document.getElementById('discountPercentage').textContent = btn.dataset.discount + ' %';
+                                const saving = Number(btn.dataset.selling) - Number(btn.dataset.offer);
+                                document.getElementById('savingPrice').textContent = saving.toFixed(2) + ' ₪';
+                                document.getElementById('offerDays').textContent = btn.dataset.days ? btn.dataset.days + ' يوم' : 'غير محدد';
+                                document.getElementById('offerStart').textContent = new Date(btn.dataset.start).toLocaleDateString('ar-EG');
+                                document.getElementById('offerEnd').textContent = btn.dataset.end ? new Date(btn.dataset.end).toLocaleDateString('ar-EG') : 'حتى نفاذ الكمية';
+                                offerModal.classList.add('show');
+                                document.body.style.overflow = 'hidden';
+                            });
+                        });
+
+                        function closeOffer() {
+                            offerModal.classList.remove('show');
+                            document.body.style.overflow = '';
+                        }
+
+                        if (closeOfferModal) {
+                            closeOfferModal.addEventListener('click', closeOffer);
+                        }
+
+                        if (offerModal) {
+                            offerModal.addEventListener('click', (e) => {
+                                if (e.target === offerModal) {
+                                    closeOffer();
+                                }
+                            });
+                        }
+
+                        document.addEventListener('keydown', (e) => {
+                            if (e.key === 'Escape') {
+                                closeOffer();
+                            }
+                        });
+                    </script>
+</body>
+
+</html>

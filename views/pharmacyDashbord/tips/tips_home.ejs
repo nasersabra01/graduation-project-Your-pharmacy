@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>النصائح والإرشادات - <%= pharmacy ? pharmacy.pharmName : 'لوحة التحكم' %></title>
+    <link rel="stylesheet" href="/Libraries/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="/css/pharmcyDashbord.css">
+    <link rel="stylesheet" href="/css/medicine_home.css">
+    <link rel="stylesheet" href="/css/topDownArrow.css">
+    <style>
+        .page-header-banner {
+            background: linear-gradient(135deg, #076358 0%, #0d1f1c 100%);
+            color: #fff;
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 10px 25px rgba(10, 124, 110, 0.18);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+        .page-header-banner .watermark-icon {
+            position: absolute;
+            left: -20px;
+            bottom: -20px;
+            font-size: 150px;
+            color: rgba(255, 255, 255, 0.03);
+            pointer-events: none;
+        }
+        .tips-table th {
+            background: #f8fafc;
+            color: #475569;
+            font-weight: 700;
+            padding: 14px 16px;
+            font-size: 13px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .tips-table td {
+            padding: 14px 16px;
+            vertical-align: middle;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 14px;
+        }
+        .tips-table tr:hover td {
+            background-color: #f8fafc;
+        }
+        .tip-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .tip-badge--active {
+            background: #dcfce7;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+        }
+        .tip-badge--hidden {
+            background: #f1f5f9;
+            color: #64748b;
+            border: 1px solid #e2e8f0;
+        }
+        .action-btn-custom {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .action-btn-custom.btn-edit {
+            background: #eff6ff;
+            color: #2563eb;
+            border: 1px solid #bfdbfe;
+        }
+        .action-btn-custom.btn-edit:hover {
+            background: #2563eb;
+            color: #fff;
+        }
+        .action-btn-custom.btn-del {
+            background: #fff1f2;
+            color: #e11d48;
+            border: 1px solid #fecdd3;
+        }
+        .action-btn-custom.btn-del:hover {
+            background: #e11d48;
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <%- include('../components/sidebar.ejs') %>
+
+    <div class="main-wrapper" id="mainWrapper">
+        <%- include('../components/topBar.ejs') %>
+
+        <div class="content-area">
+            <button id="scrollBtn">
+                <i class="fa-solid fa-angle-down"></i>
+            </button>
+
+            <!-- Header Banner -->
+            <div class="page-header-banner">
+                <div class="watermark-icon">
+                    <i class="fa-solid fa-lightbulb"></i>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; position:relative; z-index:1;">
+                    <div>
+                        <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+                            <span style="background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 700;">
+                                <i class="fa-solid fa-lightbulb"></i> التثقيف الصحي
+                            </span>
+                            <span style="background: rgba(255, 255, 255, 0.1); color: #e2e8f0; border-radius: 999px; padding: 4px 12px; font-size: 12px;">
+                                <%= pharmacy ? pharmacy.pharmName : '' %>
+                            </span>
+                        </div>
+                        <h2 style="margin:0 0 6px; font-size:24px; font-weight:800;">إدارة النصائح والإرشادات الصحية</h2>
+                        <p style="margin:0; opacity:0.85; font-size:14px;">
+                            شارك النصائح والمعلومات الطبية المفيدة لزوار الصيدلية لتعزيز الوعي الصحي.
+                        </p>
+                    </div>
+                    <div>
+                        <a href="/add_tip/<%= (typeof pharm !== 'undefined' && pharm ? pharm._id : pharmacy._id) %>"
+                            style="background:#fff; color:#076358; font-weight:700; padding:12px 20px; border-radius:12px; text-decoration:none; display:inline-flex; align-items:center; gap:8px; font-size:14px; box-shadow:0 4px 12px rgba(0,0,0,0.1); transition: transform 0.2s ease;">
+                            <i class="fa-solid fa-plus-circle"></i> نشر نصيحة جديدة
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <% 
+                const allTips = (typeof tips !== 'undefined' && tips) ? tips : [];
+                const activeTips = allTips.filter(t => t.isActive).length;
+                const hiddenTips = allTips.length - activeTips;
+            %>
+            <div class="kpi-grid mb-4">
+                <div class="kpi-card kpi-card--blue">
+                    <div class="kpi-icon"><i class="fa-solid fa-file-lines"></i></div>
+                    <div class="kpi-body">
+                        <span class="kpi-label">إجمالي النصائح</span>
+                        <span class="kpi-value"><%= allTips.length %> نصيحة</span>
+                        <span class="kpi-change" style="color:#0284c7;"><i class="fa-solid fa-list-check"></i> المسجلة بالصيدلية</span>
+                    </div>
+                </div>
+
+                <div class="kpi-card kpi-card--green">
+                    <div class="kpi-icon"><i class="fa-solid fa-eye"></i></div>
+                    <div class="kpi-body">
+                        <span class="kpi-label">نصائح نشطة وظاهرة</span>
+                        <span class="kpi-value"><%= activeTips %> نصيحة</span>
+                        <span class="kpi-change kpi-change--up"><i class="fa-solid fa-circle-check"></i> تظهر للزوار حالياً</span>
+                    </div>
+                </div>
+
+                <div class="kpi-card kpi-card--orange">
+                    <div class="kpi-icon"><i class="fa-solid fa-eye-slash"></i></div>
+                    <div class="kpi-body">
+                        <span class="kpi-label">نصائح مخفية (مسودات)</span>
+                        <span class="kpi-value"><%= hiddenTips %> نصيحة</span>
+                        <span class="kpi-change" style="color:#d97706;"><i class="fa-solid fa-pause"></i> غير معروضة بالموقع</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Card / Table -->
+            <div class="card" style="border-radius:16px; border:1px solid #e2e8f0; box-shadow:0 4px 20px rgba(0,0,0,0.03); background:#fff; overflow:hidden;">
+                <div class="card-header" style="border-bottom:1px solid #f1f5f9; padding:18px 22px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                    <div>
+                        <h3 class="card-title" style="font-size:17px; margin:0 0 4px 0; color:#0f172a; display:flex; align-items:center; gap:8px;">
+                            <i class="fa-solid fa-list-ul" style="color:#0f766e;"></i> قائمة النصائح والإرشادات
+                        </h3>
+                        <p style="margin:0; font-size:13px; color:#64748b;">
+                            يمكنك تعديل أو إخفاء أو حذف أي نصيحة من خلال جدول التحكم أدناه.
+                        </p>
+                    </div>
+                    <div style="display:flex; gap:10px; align-items:center;">
+                        <span style="font-size:13px; color:#64748b; background:#f8fafc; padding:6px 14px; border-radius:10px; border:1px solid #e2e8f0; font-weight:600;">
+                            العدد الكلي: <%= allTips.length %>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="table-wrapper" style="padding:0;">
+                    <table class="tips-table" style="width:100%; border-collapse:collapse;">
+                        <thead>
+                            <tr>
+                                <th style="width:60px; text-align:center;">#</th>
+                                <th>عنوان النصيحة</th>
+                                <th style="width:200px;">تاريخ النشر</th>
+                                <th style="width:130px; text-align:center;">الحالة</th>
+                                <th style="width:120px; text-align:center;">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if (allTips && allTips.length > 0) { %>
+                                <% allTips.forEach((t, i) => { %>
+                                    <tr>
+                                        <td style="text-align:center; font-weight:700; color:#94a3b8;"><%= i + 1 %></td>
+                                        <td>
+                                            <div style="font-weight:700; color:#0f172a; font-size:14px; margin-bottom:3px;">
+                                                <%= t.title %>
+                                            </div>
+                                            <% if (t.content) { %>
+                                                <div style="font-size:12px; color:#64748b; max-width:550px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                                                    <%= t.content %>
+                                                </div>
+                                            <% } %>
+                                        </td>
+                                        <td style="color:#64748b; font-size:13px;">
+                                            <i class="fa-regular fa-calendar-days me-1 text-muted"></i>
+                                            <%= t.createdAt ? new Date(t.createdAt).toLocaleDateString('ar-EG', { year: 'numeric', month: 'short', day: 'numeric' }) : '-' %>
+                                        </td>
+                                        <td style="text-align:center;">
+                                            <% if (t.isActive) { %>
+                                                <span class="tip-badge tip-badge--active">
+                                                    <i class="fa-solid fa-circle-check"></i> نشطة
+                                                </span>
+                                            <% } else { %>
+                                                <span class="tip-badge tip-badge--hidden">
+                                                    <i class="fa-solid fa-eye-slash"></i> مخفية
+                                                </span>
+                                            <% } %>
+                                        </td>
+                                        <td style="text-align:center;">
+                                            <div style="display:inline-flex; gap:6px;">
+                                                <a href="/edit_tip/<%= (typeof pharm !== 'undefined' && pharm ? pharm._id : pharmacy._id) %>/<%= t._id %>"
+                                                    class="action-btn-custom btn-edit" title="تعديل النصيحة">
+                                                    <i class="fa-solid fa-pen"></i>
+                                                </a>
+                                                <form action="/delete_tip/<%= (typeof pharm !== 'undefined' && pharm ? pharm._id : pharmacy._id) %>/<%= t._id %>"
+                                                    method="POST" style="display:inline;" onsubmit="return confirm('هل أنت متأكد من رغبتك في حذف هذه النصيحة نهائياً؟');">
+                                                    <button type="submit" class="action-btn-custom btn-del" title="حذف النصيحة">
+                                                        <i class="fa-solid fa-trash-can"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                <% }) %>
+                            <% } else { %>
+                                <tr>
+                                    <td colspan="5" style="text-align:center; padding:50px 20px; color:#94a3b8;">
+                                        <div style="width:60px; height:60px; border-radius:50%; background:#f1f5f9; display:inline-flex; align-items:center; justify-content:center; font-size:26px; color:#94a3b8; margin-bottom:14px;">
+                                            <i class="fa-regular fa-lightbulb"></i>
+                                        </div>
+                                        <h4 style="color:#475569; font-size:16px; margin-bottom:6px;">لم يتم إضافة أي نصائح بعد</h4>
+                                        <p style="font-size:13px; margin-bottom:16px; color:#94a3b8;">ابدأ بنشر نصائح وإرشادات صحية لزيادة تفاعل المرضى مع صيدليتك.</p>
+                                        <a href="/add_tip/<%= (typeof pharm !== 'undefined' && pharm ? pharm._id : pharmacy._id) %>"
+                                            style="background:#0f766e; color:#fff; padding:8px 18px; border-radius:10px; font-size:13px; text-decoration:none; font-weight:700; display:inline-flex; align-items:center; gap:6px;">
+                                            <i class="fa-solid fa-plus"></i> إضافة نصيحة الآن
+                                        </a>
+                                    </td>
+                                </tr>
+                            <% } %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/pharmDashdord.js"></script>
+    <script src="/js/topDownArrow.js"></script>
+</body>
+
+</html>

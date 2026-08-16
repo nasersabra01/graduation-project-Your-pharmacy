@@ -8,7 +8,7 @@ const medisencSchema = new mongoose.Schema({
     },
     pharmacy: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'pharmacy',
+        ref: 'Pharmacies',
         required: true,
     },
     selling_price: {

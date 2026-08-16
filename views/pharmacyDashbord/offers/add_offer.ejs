@@ -4,201 +4,424 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>
-        <%= page %>
-    </title>
+    <title><%= page %></title>
     <link rel="stylesheet" href="/Libraries/fontawesome/css/all.min.css">
     <link rel="stylesheet" href="/Libraries/bootstrap/css/bootstrap.rtl.min.css">
     <link rel="stylesheet" href="/css/pharmcyDashbord.css">
     <link rel="stylesheet" href="/css/add_offer.css">
+    <style>
+        .med-select-wrap select {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 1rem;
+            border: 2px solid #d1d5db;
+            border-radius: 12px;
+            background: #fff;
+            color: #111827;
+            outline: none;
+            cursor: pointer;
+            transition: border-color .2s, box-shadow .2s;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%230f766e' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: left 14px center;
+        }
+        .med-select-wrap select:focus {
+            border-color: #0f766e;
+            box-shadow: 0 0 0 3px rgba(15,118,110,.15);
+        }
+        .empty-state {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: #6b7280;
+        }
+        .empty-state i { font-size: 3rem; color: #d1d5db; margin-bottom: 1rem; display: block; }
+        .empty-state a {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: .6rem 1.5rem;
+            background: #0f766e;
+            color: #fff;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .medicine-preview { display: none; }
+        .medicine-preview.visible { display: block; animation: fadeIn .3s ease; }
+        @keyframes fadeIn {
+            from { opacity:0; transform: translateY(6px); }
+            to   { opacity:1; transform: translateY(0); }
+        }
+        .price-compare {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: .5rem;
+        }
+        .price-compare .orig { font-size:1rem; color:#9ca3af; text-decoration:line-through; }
+        .price-compare .final { font-size:1.2rem; font-weight:700; color:#0f766e; }
+        .discount-live {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #0f766e;
+        }
+        .discount-live span { font-size:.85rem; color:#6b7280; font-weight:500; }
+    </style>
 </head>
 
 <body>
     <%- include('../components/sidebar.ejs') %>
-        <div class="main-wrapper" id="mainWrapper">
-            <%- include('../components/topBar.ejs') %>
-                <div class="content-area">
-                    <div class="add-offer-wrap">
+    <div class="main-wrapper" id="mainWrapper">
+        <%- include('../components/topBar.ejs') %>
+        <div class="content-area">
+            <div class="add-offer-wrap">
 
+                <!-- رأس الصفحة -->
+                <div class="header-row" style="margin-bottom:1.5rem;">
+                    <div>
+                        <h2 style="font-size:1.35rem;font-weight:700;color:#1f2937;margin:0;">
+                            <i class="fa-solid fa-tags" style="color:#0f766e;"></i> إضافة عرض جديد
+                        </h2>
+                        <p class="subheading">اختر الدواء ثم حدد تفاصيل العرض</p>
+                    </div>
+                    <a href="/offers_home/<%= pharmacy._id %>" class="btn-add btn-reset" style="text-decoration:none;">
+                        <i class="fa-solid fa-arrow-right"></i> رجوع
+                    </a>
+                </div>
 
-                        <div class="offer-grid">
-                            <form id="add_offer_form" class="offer-form">
-                                <div class="form-card">
-                                    <div class="form-card-header">
-                                        <div class="section-icon" style="background:#e9f7ff; color:#0d6efd;">
-                                            <i class="fa-solid fa-pills"></i>
-                                        </div>
-                                        <h3>معلومات الدواء</h3>
+                <% if (allMeds.length === 0) { %>
+
+                <!-- لا توجد أدوية مضافة أصلاً -->
+                <div class="form-card">
+                    <div class="empty-state">
+                        <i class="fa-solid fa-box-open"></i>
+                        <h3 style="margin-bottom:.5rem;">لا توجد أدوية في الصيدلية</h3>
+                        <p>يرجى إضافة أدوية أولاً قبل إنشاء عروض.</p>
+                        <a href="/medicine_home/<%= pharmacy._id %>">
+                            <i class="fa-solid fa-pills"></i> إضافة أدوية
+                        </a>
+                    </div>
+                </div>
+
+                <% } else { %>
+
+                <div class="offer-grid">
+                    <form id="add_offer_form" class="offer-form">
+
+                        <!-- اختيار الدواء -->
+                        <div class="form-card">
+                            <div class="form-card-header">
+                                <div class="section-icon" style="background:#e9f7ff;color:#0d6efd;">
+                                    <i class="fa-solid fa-pills"></i>
+                                </div>
+                                <h3>اختيار الدواء</h3>
+                            </div>
+                            <div class="form-card-body">
+                                <div class="fld">
+                                    <label>الدواء <span style="color:#e74c3c;">*</span></label>
+                                    <div class="med-select-wrap">
+                                        <select id="med_select" name="medicineId" required>
+                                            <option value="">-- اختر دواءً --</option>
+                                            <% allMeds.forEach(function(m) { %>
+                                                <% if (m.hasActiveOffer) { %>
+                                                    <option value="<%= m._id %>" data-has-offer="true" style="color:#9ca3af;">
+                                                        🔒 <%= m.medisenc.medName_ar %> — <%= m.medisenc.medName_en %>
+                                                        (<%= m.medisenc.concentration %><%= m.medisenc.mg %>) — لديه عرض فعال
+                                                    </option>
+                                                <% } else { %>
+                                                    <option
+                                                        value="<%= m._id %>"
+                                                        data-has-offer="false"
+                                                        <%= selectedMedId && selectedMedId.toString() === m._id.toString() ? 'selected' : '' %>
+                                                    >
+                                                        <%= m.medisenc.medName_ar %> — <%= m.medisenc.medName_en %>
+                                                        (<%= m.medisenc.concentration %><%= m.medisenc.mg %>)
+                                                    </option>
+                                                <% } %>
+                                            <% }); %>
+                                        </select>
                                     </div>
+                                </div>
+
+                                <!-- تحذير: عرض فعال موجود -->
+                                <div id="active_offer_warning"
+                                    style="display:none; padding:.85rem 1rem; background:#fff8e1; border:1px solid #fbbf24; border-radius:10px; color:#92400e; font-size:.9rem;">
+                                    <i class="fa-solid fa-triangle-exclamation" style="color:#f59e0b; margin-left:.4rem;"></i>
+                                    <strong>هذا الدواء لديه عرض فعال بالفعل.</strong>
+                                    يمكنك تعديل العرض الحالي أو إيقافه أولاً من
+                                    <a href="/offers_home/<%= pharmacy._id %>" style="color:#b45309; font-weight:600;">صفحة العروض</a>.
+                                </div>
+
+                                <!-- معلومات الدواء (تظهر بعد الاختيار) -->
+                                <div class="medicine-preview form-card" id="med_preview"
+                                    style="background:#f8fafc;border:1px dashed #cbd5e1;margin-top:.5rem;">
                                     <div class="form-card-body">
                                         <div class="fg fg-2">
                                             <div class="fld">
                                                 <label>اسم الدواء</label>
-                                                <input  type="text" value="<%= med.medisenc.medName_en %> -<%= med.medisenc.concentration %><%= med.medisenc.mg %>" class="form-control" readonly />
+                                                <input type="text" id="prev_name" class="form-control" readonly />
                                             </div>
                                             <div class="fld">
                                                 <label>التصنيف</label>
-                                                <input type="text"
-                                                value="<%= med.medisenc.category %>"
-                                                class="form-control" readonly />
+                                                <input type="text" id="prev_category" class="form-control" readonly />
                                             </div>
                                             <div class="fld">
                                                 <label>شكل الدواء</label>
-                                                <input type="text"
-                                                value="<%= med.medisenc.med_form %>"
-                                                class="form-control" readonly />
+                                                <input type="text" id="prev_form" class="form-control" readonly />
                                             </div>
                                             <div class="fld">
-                                                <label>وحدات في العبوة</label>
-                                                <input type="text"
-                                                value="<%= med.medisenc.units %>"
-                                                class="form-control" readonly />
+                                                <label>الكمية المتاحة</label>
+                                                <input type="text" id="prev_qty" class="form-control" readonly />
                                             </div>
                                             <div class="fld">
-                                                <label>تاريخ الإنتهاء</label>
-                                                <input type="text"
-                                                value="<%= new Date(med.exp_date).toLocaleDateString('EG') %>"
-                                                class="form-control" readonly />
+                                                <label>تاريخ الانتهاء</label>
+                                                <input type="text" id="prev_exp" class="form-control" readonly />
                                             </div>
                                             <div class="fld">
-                                                <label>الشركة المصنعة</label>
-                                                <input type="text" 
-                                                value="<%= med.medisenc.origin_country %>"
-                                                class="form-control" readonly />
-                                            </div>
-
-                                        </div>
-
-
-                                    </div>
-                                </div>
-
-                                <div class="form-card">
-                                    <div class="form-card-header">
-                                        <div class="section-icon" style="background:#e6f9f3; color:#1a9e76;">
-                                            <i class="fa-solid fa-tags"></i>
-                                        </div>
-                                        <h3>معلومات العرض</h3>
-                                    </div>
-                                    <div class="form-card-body">
-                                        <div class="fg fg-2">
-                                            <div class="fld">
-                                                <label>السعر الأصلي (₪)</label>
-                                                <input type="text" value="<%= med.selling_price %>"
-                                                    class="form-control" id="ori_price" readonly />
-                                            </div>
-                                            <div class="fld">
-                                                <label>سعر العرض (₪)</label>
-                                                <input type="number" name="offerPrice" id="final_price" onkeyup="getDiscountPercentage()" class="form-control" step="0.01"
-                                                    min="0" placeholder="0.00" />
-                                            </div>
-                                            <div class="fld">
-                                                <label>نسبة الخصم (%)</label>
-                                                <input type="text" name="discount_percentage"
-                                                class="form-control" id="discount_percentage" readonly />
-                                            </div>
-                                            <div class="fld">
-                                                <label>كمية العرض</label>
-                                                <input type="text"  value="<%= med.quantity %>"
-                                                class="form-control" readonly />
-                                            </div>
-                                            <div class="fld">
-                                                <label>تاريخ البداية</label>
-                                                <input type="text" name="startDate" value="<%= new Date().toLocaleDateString('EG') %>"
-                                                class="form-control" readonly />
-                                            </div>
-                                            <div class="fld">
-                                                <label>تاريخ النهاية</label>
-                                                <input type="date" name="endDate" class="form-control" />
+                                                <label>بلد المنشأ</label>
+                                                <input type="text" id="prev_origin" class="form-control" readonly />
                                             </div>
                                         </div>
-
                                     </div>
                                 </div>
-
-                                <div class="form-actions">
-                                    <button type="button" class="btn-add btn-reset" onclick="resetOfferForm()">
-                                        <i class="fa-solid fa-rotate-left"></i> مسح الحقول
-                                    </button>
-                                    <button type="submit" class="btn-add btn-save">
-                                        <i class="fa-solid fa-floppy-disk"></i> حفظ العرض
-                                    </button>
-                                </div>
-                            </form>
-
-
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="med-toast" id="errorMsg"></div>
+                        <!-- تفاصيل العرض (تظهر بعد اختيار الدواء) -->
+                        <div class="form-card medicine-preview" id="offer_fields_card">
+                            <div class="form-card-header">
+                                <div class="section-icon" style="background:#e6f9f3;color:#1a9e76;">
+                                    <i class="fa-solid fa-tags"></i>
+                                </div>
+                                <h3>تفاصيل العرض</h3>
+                            </div>
+                            <div class="form-card-body">
+                                <div class="fg fg-2">
+                                    <div class="fld">
+                                        <label>السعر الأصلي (₪)</label>
+                                        <input type="text" id="ori_price" class="form-control" readonly />
+                                    </div>
+                                    <div class="fld">
+                                        <label>سعر العرض (₪) <span style="color:#e74c3c;">*</span></label>
+                                        <input type="number" name="offerPrice" id="final_price"
+                                            oninput="calcDiscount()" onkeyup="calcDiscount()"
+                                            class="form-control" step="0.01" min="0.01"
+                                            placeholder="0.00" required />
+                                    </div>
+                                    <div class="fld">
+                                        <label>نسبة الخصم (%)</label>
+                                        <input type="text" name="discount_percentage" id="discount_percentage"
+                                            class="form-control" readonly
+                                            style="font-weight:700;color:#0f766e;" />
+                                    </div>
+                                    <div class="fld">
+                                        <label>تاريخ البداية <span style="color:#e74c3c;">*</span></label>
+                                        <input type="date" name="startDate" id="startDate"
+                                            class="form-control"
+                                            value="<%= new Date().toISOString().split('T')[0] %>"
+                                            min="<%= new Date().toISOString().split('T')[0] %>"
+                                            required />
+                                    </div>
+                                    <div class="fld">
+                                        <label>تاريخ النهاية <small style="color:#6b7280;">(اختياري)</small></label>
+                                        <input type="date" name="endDate" id="endDate" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <!-- معاينة الخصم -->
+                                <div id="discount_preview"
+                                    style="display:none;margin-top:.75rem;padding:1rem;background:#f0fdf9;border-radius:10px;border:1px solid #a7f3d0;">
+                                    <div class="price-compare">
+                                        <span class="orig">₪<span id="dp_orig">0</span></span>
+                                        <i class="fa-solid fa-arrow-left" style="color:#0f766e;font-size:.8rem;"></i>
+                                        <span class="final">₪<span id="dp_final">0</span></span>
+                                    </div>
+                                    <div class="discount-live">
+                                        <i class="fa-solid fa-fire" style="color:#ef4444;"></i>
+                                        تخفيض <span id="dp_pct">0</span>%
+                                        <span>توفير ₪<span id="dp_save">0</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- أزرار الحفظ -->
+                        <div class="form-actions medicine-preview" id="form_actions_row"
+                            style="background:transparent;border:none;padding:0;justify-content:flex-start;gap:.75rem;">
+                            <button type="button" class="btn-add btn-reset" onclick="resetOfferFields()">
+                                <i class="fa-solid fa-rotate-left"></i> مسح
+                            </button>
+                            <button type="submit" class="btn-add btn-save">
+                                <i class="fa-solid fa-floppy-disk"></i> حفظ العرض
+                            </button>
+                        </div>
+
+                    </form>
                 </div>
+
+                <% } %>
+
+            </div>
+
+            <div class="med-toast" id="toastMsg">
+                <i class="fa-solid fa-circle-check"></i>
+                <span id="toastText"></span>
+            </div>
         </div>
+    </div>
 
-        <script src="/Libraries/bootstrap/js/bootstrap.bundle.min.js"></script>
-        <script src="/js/pharmDashdord.js"></script>
-        <script>
-            const offerForm = document.getElementById('add_offer_form');
-            const previewCategory = document.getElementById('preview_category');
-            const previewOriginal = document.getElementById('preview_original');
-            const previewFinal = document.getElementById('preview_final');
-            const previewDates = document.getElementById('preview_dates');
-            const errorMsg = document.getElementById('errorMsg');
-            
-            const ori_price = document.getElementById('ori_price');
-            const finalPriceInput = document.getElementById('final_price');
-            const discount_percentage = document.getElementById('discount_percentage');
+    <script src="/Libraries/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/pharmDashdord.js"></script>
 
-            function getDiscountPercentage() {
-                const original = parseFloat(ori_price.value) || 0;
-                const final = parseFloat(finalPriceInput.value) || 0;
-                if (original > 0) {
-                    const discount = ((original - final) / original) * 100;
-                    discount_percentage.value = isNaN(discount) ? '0' : discount.toFixed(2);
-                } else {
-                    discount_percentage.value = '0';
-                }
-            }
+    <% if (allMeds.length > 0) { %>
+    <%# حقن JSON بأمان داخل script type=application/json %>
+    <script id="meds-data" type="application/json"><%- JSON.stringify(allMeds) %></script>
+    <script>
+        const MEDS = JSON.parse(document.getElementById('meds-data').textContent);
 
-            const formFields = offerForm.querySelectorAll('input');
+        const medSelect          = document.getElementById('med_select');
+        const medPreview         = document.getElementById('med_preview');
+        const offerFieldsCard    = document.getElementById('offer_fields_card');
+        const formActionsRow     = document.getElementById('form_actions_row');
+        const discountPreview    = document.getElementById('discount_preview');
+        const activeOfferWarning = document.getElementById('active_offer_warning');
 
-            function showToast(message, isError = true) {
-                errorMsg.textContent = message;
-                errorMsg.classList.add('show');
-                errorMsg.classList.toggle('error', isError);
-                setTimeout(() => errorMsg.classList.remove('show'), 3000);
-            }
+        // تحديث واجهة الدواء عند تغيير الاختيار
+        function onMedChange() {
+            var id  = medSelect.value;
+            var med = MEDS.find(function(m) { return m._id.toString() === id; });
 
-            function resetOfferForm() {
-                offerForm.reset();
-            }
-
-            offerForm.addEventListener('submit', async (e) => {
-                e.preventDefault();
-                const data = {
-                    offerPrice: offerForm.offerPrice.value,
-                    discountPercentage: offerForm.discount_percentage.value,
-                    startDate: offerForm.startDate.value,
-                    endDate: offerForm.endDate.value,
-                };
-
-                try {
-                    const res = await fetch(`/add_offer/<%= pharmacy._id %>/<%= med._id %>`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(data)
-                    });
-
-                    const result = await res.json();
-                    if (!result.success) {
-                        showToast(result.msg || 'حدث خطأ أثناء حفظ العرض.');
-                        return;
-                    }
-                    window.location.href = result.redirect;
-                } catch (error) {
-                    showToast('فشل الاتصال بالسيرفر. حاول مرة أخرى.');
-                }
+            // إخفاء جميع البطاقات
+            [medPreview, offerFieldsCard, formActionsRow].forEach(function(el) {
+                el.classList.remove('visible');
             });
-        </script>
-</body>
+            discountPreview.style.display    = 'none';
+            activeOfferWarning.style.display = 'none';
 
+            if (!med) return;
+
+            // إذا كان لديه عرض فعال — أظهر التحذير فقط
+            if (med.hasActiveOffer) {
+                activeOfferWarning.style.display = 'block';
+                return;
+            }
+
+            var expDate = med.exp_date
+                ? new Date(med.exp_date).toLocaleDateString('ar-EG')
+                : 'غير محدد';
+
+            document.getElementById('prev_name').value =
+                med.medisenc.medName_ar + ' — ' + med.medisenc.medName_en +
+                ' (' + med.medisenc.concentration + med.medisenc.mg + ')';
+            document.getElementById('prev_category').value = med.medisenc.category       || '—';
+            document.getElementById('prev_form').value     = med.medisenc.med_form       || '—';
+            document.getElementById('prev_qty').value      = med.quantity;
+            document.getElementById('prev_exp').value      = expDate;
+            document.getElementById('prev_origin').value   = med.medisenc.origin_country || '—';
+            document.getElementById('ori_price').value     = med.selling_price;
+
+            document.getElementById('final_price').value         = '';
+            document.getElementById('discount_percentage').value = '';
+            discountPreview.style.display = 'none';
+
+            [medPreview, offerFieldsCard, formActionsRow].forEach(function(el) {
+                el.classList.add('visible');
+            });
+        }
+
+        medSelect.addEventListener('change', onMedChange);
+
+        // تشغيل مباشرة إذا كان هناك دواء محدد مسبقاً
+        if (medSelect.value) onMedChange();
+
+        // حساب الخصم لحظياً
+        function calcDiscount() {
+            var orig  = parseFloat(document.getElementById('ori_price').value)   || 0;
+            var final = parseFloat(document.getElementById('final_price').value) || 0;
+
+            if (orig > 0 && final > 0) {
+                var pct  = ((orig - final) / orig * 100).toFixed(2);
+                var save = (orig - final).toFixed(2);
+                document.getElementById('discount_percentage').value = pct;
+                document.getElementById('dp_orig').textContent  = orig;
+                document.getElementById('dp_final').textContent = final;
+                document.getElementById('dp_pct').textContent   = pct;
+                document.getElementById('dp_save').textContent  = save;
+                discountPreview.style.display = 'block';
+            } else {
+                document.getElementById('discount_percentage').value = '';
+                discountPreview.style.display = 'none';
+            }
+        }
+
+        function showToast(message, isError) {
+            var t   = document.getElementById('toastMsg');
+            var txt = document.getElementById('toastText');
+            txt.textContent = message;
+            t.classList.toggle('error', !!isError);
+            t.classList.add('show');
+            setTimeout(function() { t.classList.remove('show'); }, 3500);
+        }
+
+        function resetOfferFields() {
+            document.getElementById('final_price').value         = '';
+            document.getElementById('discount_percentage').value = '';
+            document.getElementById('endDate').value             = '';
+            discountPreview.style.display = 'none';
+        }
+
+        // إرسال النموذج
+        document.getElementById('add_offer_form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            var medId      = medSelect.value;
+            var offerPrice = document.getElementById('final_price').value;
+            var startDate  = document.getElementById('startDate').value;
+            var endDate    = document.getElementById('endDate').value;
+
+            if (!medId) {
+                showToast('الرجاء اختيار الدواء أولاً.', true);
+                return;
+            }
+
+            // التحقق من عدم وجود عرض فعال للدواء المحدد
+            var selectedMed = MEDS.find(function(m) { return m._id.toString() === medId; });
+            if (selectedMed && selectedMed.hasActiveOffer) {
+                showToast('لا يمكن إنشاء عرض لأن هذا الدواء لديه عرض فعال بالفعل.', true);
+                activeOfferWarning.style.display = 'block';
+                return;
+            }
+
+            if (!offerPrice || !startDate) {
+                showToast('يرجى ملء جميع الحقول المطلوبة.', true);
+                return;
+            }
+
+            fetch('/add_offer/<%= pharmacy._id %>/' + medId, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ offerPrice: offerPrice, startDate: startDate, endDate: endDate })
+            })
+            .then(function(res) { return res.json(); })
+            .then(function(result) {
+                if (!result.success) {
+                    showToast(result.msg || 'حدث خطأ أثناء حفظ العرض.', true);
+                    return;
+                }
+                showToast(result.msg, false);
+                setTimeout(function() { window.location.href = result.redirect; }, 900);
+            })
+            .catch(function() {
+                showToast('فشل الاتصال بالسيرفر. حاول مرة أخرى.', true);
+            });
+        });
+    </script>
+    <% } %>
+
+</body>
 </html>

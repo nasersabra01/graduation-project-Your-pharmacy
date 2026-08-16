@@ -7,6 +7,17 @@ function switchTab(type, el) {
 
     document.querySelectorAll('.register-tab').forEach(tab => tab.classList.remove('active'));
     if (el) el.classList.add('active');
+
+    if (type === 'pharmacy' && window.pharmacyRegMapObj) {
+        setTimeout(() => {
+            const { map, engine } = window.pharmacyRegMapObj;
+            if (engine === 'leaflet' && map && map.invalidateSize) {
+                map.invalidateSize();
+            } else if (engine === 'google' && window.google && window.google.maps) {
+                google.maps.event.trigger(map, 'resize');
+            }
+        }, 150);
+    }
 }
 
 
@@ -47,6 +58,7 @@ document.getElementById('pharmacyFormAjax').addEventListener('submit', async (e)
     const inputs = e.target.querySelectorAll('input,select');
     let hasError = false;
     inputs.forEach(input => {
+        if (input.name === 'latitude' || input.name === 'longitude') return;
         if(isInValid(input)) hasError = true;
     });
 
@@ -71,7 +83,9 @@ document.getElementById('pharmacyFormAjax').addEventListener('submit', async (e)
         address: formData.get('address'),
         license: formData.get('license'),
         password: formData.get('password'),
-        password2: formData.get('password2')
+        password2: formData.get('password2'),
+        latitude: formData.get('latitude'),
+        longitude: formData.get('longitude')
     }
 
     const res = await fetch('/pharmRegister', {

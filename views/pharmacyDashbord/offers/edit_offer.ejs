@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= page %></title>
+    <link rel="stylesheet" href="/Libraries/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="/Libraries/bootstrap/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="/css/pharmcyDashbord.css">
+    <link rel="stylesheet" href="/css/add_offer.css">
+</head>
+
+<body>
+    <%- include('../components/sidebar.ejs') %>
+    <div class="main-wrapper" id="mainWrapper">
+        <%- include('../components/topBar.ejs') %>
+        <div class="content-area">
+            <div class="add-offer-wrap">
+                <div class="offer-grid">
+                    <form id="edit_offer_form" class="offer-form">
+
+                        <!-- معلومات الدواء (للعرض فقط) -->
+                        <div class="form-card">
+                            <div class="form-card-header">
+                                <div class="section-icon" style="background:#e9f7ff; color:#0d6efd;">
+                                    <i class="fa-solid fa-pills"></i>
+                                </div>
+                                <h3>معلومات الدواء</h3>
+                            </div>
+                            <div class="form-card-body">
+                                <div class="fg fg-2">
+                                    <div class="fld">
+                                        <label>اسم الدواء</label>
+                                        <input type="text"
+                                            value="<%= offer.medicine?.medisenc?.medName_en %> - <%= offer.medicine?.medisenc?.concentration %><%= offer.medicine?.medisenc?.mg %>"
+                                            class="form-control" readonly />
+                                    </div>
+                                    <div class="fld">
+                                        <label>التصنيف</label>
+                                        <input type="text" value="<%= offer.medicine?.medisenc?.category %>"
+                                            class="form-control" readonly />
+                                    </div>
+                                    <div class="fld">
+                                        <label>شكل الدواء</label>
+                                        <input type="text" value="<%= offer.medicine?.medisenc?.med_form %>"
+                                            class="form-control" readonly />
+                                    </div>
+                                    <div class="fld">
+                                        <label>كمية العرض الحالية</label>
+                                        <input type="text" value="<%= offer.medicine?.quantity %>"
+                                            class="form-control" readonly />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- معلومات العرض -->
+                        <div class="form-card">
+                            <div class="form-card-header">
+                                <div class="section-icon" style="background:#e6f9f3; color:#1a9e76;">
+                                    <i class="fa-solid fa-tags"></i>
+                                </div>
+                                <h3>تعديل معلومات العرض</h3>
+                            </div>
+                            <div class="form-card-body">
+                                <div class="fg fg-2">
+                                    <div class="fld">
+                                        <label>السعر الأصلي (₪)</label>
+                                        <input type="text" value="<%= offer.medicine?.selling_price %>"
+                                            class="form-control" id="ori_price" readonly />
+                                    </div>
+                                    <div class="fld">
+                                        <label>سعر العرض (₪)</label>
+                                        <input type="number" name="offerPrice" id="final_price"
+                                            value="<%= offer.offerPrice %>"
+                                            onkeyup="getDiscountPercentage()"
+                                            oninput="getDiscountPercentage()"
+                                            class="form-control" step="0.01" min="0" placeholder="0.00" />
+                                    </div>
+                                    <div class="fld">
+                                        <label>نسبة الخصم (%)</label>
+                                        <input type="text" name="discount_percentage" class="form-control"
+                                            id="discount_percentage" readonly />
+                                    </div>
+                                    <div class="fld">
+                                        <label>تاريخ البداية</label>
+                                        <input type="date" name="startDate" class="form-control"
+                                            value="<%= offer.startDate ? new Date(offer.startDate).toISOString().split('T')[0] : '' %>" />
+                                    </div>
+                                    <div class="fld">
+                                        <label>تاريخ النهاية</label>
+                                        <input type="date" name="endDate" class="form-control"
+                                            value="<%= offer.endDate ? new Date(offer.endDate).toISOString().split('T')[0] : '' %>" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <a href="/offers_home/<%= pharmacy._id %>" class="btn-add btn-reset"
+                                style="text-decoration: none;">
+                                <i class="fa-solid fa-arrow-right"></i> رجوع
+                            </a>
+                            <button type="button" class="btn-add btn-reset" onclick="editOfferForm.reset()">
+                                <i class="fa-solid fa-rotate-left"></i> مسح
+                            </button>
+                            <button type="submit" class="btn-add btn-save">
+                                <i class="fa-solid fa-floppy-disk"></i> حفظ التعديلات
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="med-toast" id="errorMsg"></div>
+        </div>
+    </div>
+
+    <script src="/Libraries/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/pharmDashdord.js"></script>
+    <script>
+        const editOfferForm = document.getElementById('edit_offer_form');
+        const ori_price = document.getElementById('ori_price');
+        const finalPriceInput = document.getElementById('final_price');
+        const discount_percentage = document.getElementById('discount_percentage');
+        const errorMsg = document.getElementById('errorMsg');
+
+        // حساب نسبة الخصم فور فتح الصفحة
+        getDiscountPercentage();
+
+        function getDiscountPercentage() {
+            const original = parseFloat(ori_price.value) || 0;
+            const final = parseFloat(finalPriceInput.value) || 0;
+            if (original > 0) {
+                const discount = ((original - final) / original) * 100;
+                discount_percentage.value = isNaN(discount) ? '0' : discount.toFixed(2);
+            } else {
+                discount_percentage.value = '0';
+            }
+        }
+
+        function showToast(message, isError = true) {
+            errorMsg.textContent = message;
+            errorMsg.classList.add('show');
+            errorMsg.classList.toggle('error', isError);
+            setTimeout(() => errorMsg.classList.remove('show'), 3500);
+        }
+
+        editOfferForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = {
+                offerPrice:          editOfferForm.offerPrice.value,
+                discountPercentage:  editOfferForm.discount_percentage.value,
+                startDate:           editOfferForm.startDate.value,
+                endDate:             editOfferForm.endDate.value,
+            };
+
+            try {
+                const res = await fetch(`/edit_offer/<%= pharmacy._id %>/<%= offer._id %>`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await res.json();
+                if (!result.success) {
+                    showToast(result.msg || 'حدث خطأ أثناء حفظ التعديلات.', true);
+                    return;
+                }
+                showToast(result.msg, false);
+                setTimeout(() => window.location.href = result.redirect, 1000);
+            } catch (error) {
+                showToast('فشل الاتصال بالسيرفر. حاول مرة أخرى.', true);
+            }
+        });
+    </script>
+</body>
+
+</html>

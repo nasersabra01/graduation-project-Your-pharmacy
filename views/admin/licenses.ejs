@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة التراخيص | لوحة التحكم</title>
+    <link rel="stylesheet" href="/Libraries/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="/Libraries/bootstrap/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="/css/pharmcyDashbord.css">
+    <link rel="stylesheet" href="/css/admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        :root {
+            --primary-color: #0f766e;
+            --primary-hover: #0d655e;
+            --accent-color: #14b8a6;
+            --bg-light: #f8fafc;
+        }
+
+        .content-area {
+            padding: 24px 30px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card-adm {
+            background: #fff;
+            border-radius: 18px;
+            padding: 22px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            border: 1px solid #eef2f6;
+            transition: all 0.25s ease;
+        }
+
+        .stat-card-adm:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+        }
+
+        .stat-icon-adm {
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .icon-blue { background: #eef2ff; color: #4f46e5; }
+        .icon-green { background: #ecfdf5; color: #059669; }
+        .icon-red { background: #fef2f2; color: #dc2626; }
+        .icon-purple { background: #faf5ff; color: #9333ea; }
+
+        .stat-details h4 {
+            font-size: 24px;
+            font-weight: 800;
+            margin: 0;
+            color: #1e293b;
+        }
+
+        .stat-details p {
+            font-size: 13px;
+            margin: 0;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        /* Import Section Card */
+        .import-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            border: 1px solid #eef2f6;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .import-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(to bottom, #0f766e, #14b8a6);
+        }
+
+        .upload-dropzone {
+            border: 2px dashed #cbd5e1;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            background: #f8fafc;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .upload-dropzone:hover, .upload-dropzone.dragover {
+            border-color: #0f766e;
+            background: #f0fdf4;
+        }
+
+        .upload-dropzone input[type="file"] {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .upload-icon {
+            font-size: 38px;
+            color: #0f766e;
+            margin-bottom: 8px;
+        }
+
+        .btn-custom {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-primary-adm {
+            background: linear-gradient(135deg, #0f766e, #0d655e);
+            color: white;
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.2);
+        }
+
+        .btn-primary-adm:hover {
+            background: linear-gradient(135deg, #0d655e, #0a4f4a);
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline-adm {
+            background: #fff;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-outline-adm:hover {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .btn-danger-outline {
+            background: #fff;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+
+        .btn-danger-outline:hover {
+            background: #fef2f2;
+            color: #b91c1c;
+        }
+
+        /* Table Card */
+        .table-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            border: 1px solid #eef2f6;
+        }
+
+        .search-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .search-input-group {
+            position: relative;
+            flex: 1;
+            min-width: 260px;
+            max-width: 400px;
+        }
+
+        .search-input-group input {
+            width: 100%;
+            padding: 10px 40px 10px 16px;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-input-group input:focus {
+            border-color: #0f766e;
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1);
+        }
+
+        .search-input-group i {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+        }
+
+        .filter-select {
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+            font-size: 14px;
+            outline: none;
+            background-color: #fff;
+            color: #334155;
+            cursor: pointer;
+        }
+
+        .filter-select:focus {
+            border-color: #0f766e;
+        }
+
+        .license-code {
+            font-family: monospace;
+            background: #f1f5f9;
+            color: #0f766e;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+            display: inline-block;
+            direction: ltr;
+        }
+
+        .badge-status {
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge-status.active {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .badge-status.expired {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .action-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-status-toggle {
+            background: #f0fdf4;
+            color: #16a34a;
+        }
+
+        .btn-status-toggle.is-expired {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+
+        .btn-status-toggle:hover {
+            opacity: 0.85;
+            transform: scale(1.05);
+        }
+
+        .btn-del {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+
+        .btn-del:hover {
+            background: #dc2626;
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        .pagination-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .page-link-custom {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            color: #334155;
+            font-weight: 600;
+            font-size: 13px;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .page-link-custom.active {
+            background: #0f766e;
+            color: #fff;
+            border-color: #0f766e;
+        }
+
+        .page-link-custom:hover:not(.active):not(.disabled) {
+            background: #f1f5f9;
+        }
+
+        .page-link-custom.disabled {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+    <%- include('./components/sidebar.ejs') %>
+
+    <div class="main-wrapper" id="mainWrapper">
+        <%- include('./components/topbar.ejs') %>
+
+        <div class="content-area">
+            <!-- Header -->
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                <div>
+                    <h3 class="fw-bold mb-1" style="color:#0f172a;">
+                        <i class="fa-solid fa-id-card text-success me-2"></i> إدارة التراخيص الرسمية
+                    </h3>
+                    <p class="text-muted small mb-0">استيراد وإدارة سجلات تراخيص الصيدليات من ملفات Excel ومتابعة حالة صلاحيتها.</p>
+                </div>
+
+                <div class="d-flex gap-2 flex-wrap">
+                    <a href="/admin/licenses/sample" class="btn-custom btn-outline-adm" title="تنزيل قالب إكسل فارغ مطابق للمواصفات">
+                        <i class="fa-solid fa-download text-success"></i> تحميل نموذج Excel
+                    </a>
+                    <a href="/admin/licenses/export?<%= (typeof filters !== 'undefined' && filters) ? new URLSearchParams(filters).toString() : (typeof search !== 'undefined' ? ('search=' + encodeURIComponent(search)) : '') %>" class="btn-custom btn-outline-adm" title="تصدير النتائج الحالية">
+                        <i class="fa-solid fa-file-excel text-success"></i> تصدير إلى Excel
+                    </a>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card-adm">
+                    <div class="stat-icon-adm icon-blue"><i class="fa-solid fa-id-card"></i></div>
+                    <div class="stat-details">
+                        <h4><%= stats.totalLicenses %></h4>
+                        <p>إجمالي التراخيص</p>
+                    </div>
+                </div>
+
+                <div class="stat-card-adm">
+                    <div class="stat-icon-adm icon-green"><i class="fa-solid fa-circle-check"></i></div>
+                    <div class="stat-details">
+                        <h4><%= stats.activeLicenses %></h4>
+                        <p>تراخيص سارية (Active)</p>
+                    </div>
+                </div>
+
+                <div class="stat-card-adm">
+                    <div class="stat-icon-adm icon-red"><i class="fa-solid fa-circle-exclamation"></i></div>
+                    <div class="stat-details">
+                        <h4><%= stats.expiredLicenses %></h4>
+                        <p>تراخيص منتهية (Expired)</p>
+                    </div>
+                </div>
+
+                <div class="stat-card-adm">
+                    <div class="stat-icon-adm icon-purple"><i class="fa-solid fa-city"></i></div>
+                    <div class="stat-details">
+                        <h4><%= (typeof cities !== 'undefined' && cities) ? cities.length : 0 %></h4>
+                        <p>المدن المشمولة</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Import Excel Card -->
+            <div class="import-card">
+                <div class="row align-items-center g-3">
+                    <div class="col-lg-7">
+                        <h5 class="fw-bold mb-1 text-dark">
+                            <i class="fa-solid fa-file-import text-success me-1"></i> استيراد ملف تراخيص Excel
+                        </h5>
+                        <p class="text-muted small mb-3">
+                            يدعم ملفات <code>.xlsx</code> أو <code>.xls</code> أو <code>.csv</code> التي تحتوي على الأعمدة: 
+                            <code>pharmacyName</code>, <code>licenseNumber</code>, <code>ownerName</code>, <code>phone</code>, <code>city</code>, <code>address</code>, <code>status</code>
+                        </p>
+
+                        <form id="importForm" enctype="multipart/form-data">
+                            <div class="upload-dropzone" id="dropzone">
+                                <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                                <h6 class="fw-bold mb-1" id="fileLabel">اسحب وأفلت ملف Excel هنا أو اضغط للاختيار</h6>
+                                <p class="text-muted small mb-0" id="fileInfo">أقصى حجم للملف 15 ميغابايت</p>
+                                <input type="file" name="excelFile" id="excelFileInput" accept=".xlsx, .xls, .csv" required>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mt-3 flex-wrap gap-2">
+                                <button type="submit" id="btnSubmitImport" class="btn-custom btn-primary-adm">
+                                    <i class="fa-solid fa-upload"></i> بدء استيراد البيانات
+                                </button>
+                                <% if (stats.totalLicenses > 0) { %>
+                                    <button type="button" onclick="confirmClearAll()" class="btn-custom btn-danger-outline">
+                                        <i class="fa-solid fa-trash-can"></i> مسح كافة التراخيص
+                                    </button>
+                                <% } %>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="col-lg-5 border-start-lg ps-lg-4">
+                        <div class="p-3 bg-light rounded-3">
+                            <h6 class="fw-bold text-dark mb-2"><i class="fa-solid fa-circle-info text-primary me-1"></i> هيكل ملف الإكسل المطلوب</h6>
+                            <ul class="small text-muted ps-3 mb-2" style="list-style-type: square;">
+                                <li><strong>pharmacyName:</strong> اسم الصيدلية (مثال: صيدلية الصفاء 1)</li>
+                                <li><strong>licenseNumber:</strong> رقم الترخيص الفريد (مثال: LIC-000001)</li>
+                                <li><strong>ownerName:</strong> اسم صاحب الترخيص / الصيدلي</li>
+                                <li><strong>phone:</strong> رقم الهاتف أو الجوال</li>
+                                <li><strong>city:</strong> المدينة أو المحافظة</li>
+                                <li><strong>address:</strong> العنوان التفصيلي</li>
+                                <li><strong>status:</strong> حالة الترخيص (<code>active</code> أو <code>expired</code>)</li>
+                            </ul>
+                            <div class="alert alert-info py-2 px-3 mb-0 small">
+                                <i class="fa-solid fa-lightbulb me-1"></i> عند رفع ملف يحتوي على أرقام تراخيص موجودة مسبقاً، سيتم تحديث بياناتها تلقائياً بدون تكرار.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table Card -->
+            <div class="table-card">
+                <div class="search-toolbar">
+                    <form action="/admin/licenses" method="GET" class="d-flex gap-2 flex-wrap align-items-center" style="flex:1;">
+                        <div class="search-input-group">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" name="search" value="<%= filters.search %>" placeholder="بحث بالاسم، رقم الترخيص، المالك، الهاتف...">
+                        </div>
+
+                        <!-- City Filter -->
+                        <select name="city" class="filter-select" onchange="this.form.submit()">
+                            <option value="">جميع المدن</option>
+                            <% cities.forEach(c => { %>
+                                <option value="<%= c %>" <%= filters.city === c ? 'selected' : '' %>><%= c %></option>
+                            <% }) %>
+                        </select>
+
+                        <!-- Status Filter -->
+                        <select name="status" class="filter-select" onchange="this.form.submit()">
+                            <option value="">جميع الحالات</option>
+                            <option value="active" <%= filters.status === 'active' ? 'selected' : '' %>>سارية (Active)</option>
+                            <option value="expired" <%= filters.status === 'expired' ? 'selected' : '' %>>منتهية (Expired)</option>
+                        </select>
+
+                        <button type="submit" class="btn-custom btn-primary-adm py-2 px-3">
+                            <i class="fa-solid fa-filter"></i> تصفية
+                        </button>
+
+                        <% if (filters.search || filters.city || filters.status) { %>
+                            <a href="/admin/licenses" class="btn-custom btn-outline-adm py-2 px-3">
+                                <i class="fa-solid fa-xmark"></i> إلغاء الفلترة
+                            </a>
+                        <% } %>
+                    </form>
+
+                    <div class="text-muted small fw-bold">
+                        إجمالي النتائج: <span class="badge bg-secondary rounded-pill px-2 py-1"><%= pagination.totalRecords %></span>
+                    </div>
+                </div>
+
+                <!-- Table -->
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>#</th>
+                                <th>اسم الصيدلية</th>
+                                <th>رقم الترخيص</th>
+                                <th>المالك</th>
+                                <th>الهاتف</th>
+                                <th>المدينة</th>
+                                <th>العنوان</th>
+                                <th>الحالة</th>
+                                <th class="text-center">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if (licenses.length > 0) { %>
+                                <% licenses.forEach((item, index) => { %>
+                                    <tr>
+                                        <td><strong><%= ((pagination.currentPage - 1) * pagination.limit) + index + 1 %></strong></td>
+                                        <td>
+                                            <div class="fw-bold text-dark d-flex align-items-center gap-2">
+                                                <i class="fa-solid fa-store text-success"></i>
+                                                <%= item.pharmacyName %>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="license-code"><%= item.licenseNumber %></span>
+                                        </td>
+                                        <td><%= item.ownerName || '---' %></td>
+                                        <td>
+                                            <% if (item.phone) { %>
+                                                <a href="tel:<%= item.phone %>" class="text-decoration-none text-secondary small" dir="ltr">
+                                                    <i class="fa-solid fa-phone me-1 text-muted"></i><%= item.phone %>
+                                                </a>
+                                            <% } else { %>
+                                                <span class="text-muted small">---</span>
+                                            <% } %>
+                                        </td>
+                                        <td>
+                                            <% if (item.city) { %>
+                                                <span class="badge bg-light text-dark border">
+                                                    <i class="fa-solid fa-location-dot text-danger me-1"></i><%= item.city %>
+                                                </span>
+                                            <% } else { %>
+                                                <span class="text-muted small">---</span>
+                                            <% } %>
+                                        </td>
+                                        <td><small class="text-muted"><%= item.address || '---' %></small></td>
+                                        <td>
+                                            <% if (item.status === 'active') { %>
+                                                <span class="badge-status active">
+                                                    <i class="fa-solid fa-circle-check"></i> ساري (active)
+                                                </span>
+                                            <% } else { %>
+                                                <span class="badge-status expired">
+                                                    <i class="fa-solid fa-circle-xmark"></i> منتهي (expired)
+                                                </span>
+                                            <% } %>
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="d-inline-flex gap-1">
+                                                <button class="action-btn btn-status-toggle <%= item.status === 'expired' ? 'is-expired' : '' %>" 
+                                                        title="<%= item.status === 'active' ? 'تعيين كمنتهي' : 'تفعيل الترخيص' %>" 
+                                                        onclick="toggleStatus('<%= item._id %>', '<%= item.status === 'active' ? 'expired' : 'active' %>')">
+                                                    <i class="fa-solid <%= item.status === 'active' ? 'fa-ban' : 'fa-check' %>"></i>
+                                                </button>
+                                                <button class="action-btn btn-del" title="حذف الترخيص" onclick="deleteLicense('<%= item._id %>')">
+                                                    <i class="fa-solid fa-trash-can"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                <% }) %>
+                            <% } else { %>
+                                <tr>
+                                    <td colspan="9" class="text-center py-5 text-muted">
+                                        <i class="fa-solid fa-id-card fa-3x mb-3 text-secondary" style="opacity: 0.4;"></i>
+                                        <h5>لا توجد تراخيص مطابقة</h5>
+                                        <p class="small mb-0">يمكنك رفع ملف Excel يحتوي على بيانات التراخيص لعرضها هنا.</p>
+                                    </td>
+                                </tr>
+                            <% } %>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <% if (pagination.totalPages > 1) { %>
+                    <div class="pagination-container">
+                        <div class="text-muted small">
+                            عرض الصفحة <strong><%= pagination.currentPage %></strong> من إجمالي <strong><%= pagination.totalPages %></strong> صفحة
+                        </div>
+
+                        <div class="d-flex gap-1">
+                            <% 
+                                const buildPageUrl = (p) => {
+                                    const params = new URLSearchParams();
+                                    if (filters.search) params.set('search', filters.search);
+                                    if (filters.city) params.set('city', filters.city);
+                                    if (filters.status) params.set('status', filters.status);
+                                    params.set('p', p);
+                                    return '?' + params.toString();
+                                };
+                            %>
+
+                            <a href="<%= buildPageUrl(pagination.currentPage - 1) %>" 
+                               class="page-link-custom <%= !pagination.hasPrev ? 'disabled' : '' %>" title="الصفحة السابقة">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </a>
+
+                            <% 
+                                let startPage = Math.max(1, pagination.currentPage - 2);
+                                let endPage = Math.min(pagination.totalPages, startPage + 4);
+                                if (endPage - startPage < 4) {
+                                    startPage = Math.max(1, endPage - 4);
+                                }
+                            %>
+
+                            <% for (let p = startPage; p <= endPage; p++) { %>
+                                <a href="<%= buildPageUrl(p) %>" 
+                                   class="page-link-custom <%= pagination.currentPage === p ? 'active' : '' %>">
+                                    <%= p %>
+                                </a>
+                            <% } %>
+
+                            <a href="<%= buildPageUrl(pagination.currentPage + 1) %>" 
+                               class="page-link-custom <%= !pagination.hasNext ? 'disabled' : '' %>" title="الصفحة التالية">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </a>
+                        </div>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </div>
+
+    <script src="/Libraries/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Dropzone and file input handlers
+        const fileInput = document.getElementById('excelFileInput');
+        const dropzone = document.getElementById('dropzone');
+        const fileLabel = document.getElementById('fileLabel');
+        const fileInfo = document.getElementById('fileInfo');
+        const importForm = document.getElementById('importForm');
+        const btnSubmit = document.getElementById('btnSubmitImport');
+
+        fileInput.addEventListener('change', function () {
+            if (this.files && this.files.length > 0) {
+                const file = this.files[0];
+                fileLabel.textContent = file.name;
+                fileInfo.textContent = (file.size / (1024 * 1024)).toFixed(2) + ' ميغابايت - جاهز للرفع';
+                dropzone.style.borderColor = '#0f766e';
+                dropzone.style.background = '#f0fdf4';
+            }
+        });
+
+        dropzone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropzone.classList.add('dragover');
+        });
+
+        dropzone.addEventListener('dragleave', () => {
+            dropzone.classList.remove('dragover');
+        });
+
+        dropzone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropzone.classList.remove('dragover');
+            if (e.dataTransfer.files.length > 0) {
+                fileInput.files = e.dataTransfer.files;
+                const file = e.dataTransfer.files[0];
+                fileLabel.textContent = file.name;
+                fileInfo.textContent = (file.size / (1024 * 1024)).toFixed(2) + ' ميغابايت - جاهز للرفع';
+                dropzone.style.borderColor = '#0f766e';
+                dropzone.style.background = '#f0fdf4';
+            }
+        });
+
+        // Handle Excel Import Submit
+        importForm.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            if (!fileInput.files || fileInput.files.length === 0) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'تنبيه',
+                    text: 'يرجى اختيار ملف Excel أولاً.'
+                });
+                return;
+            }
+
+            const formData = new FormData(importForm);
+
+            Swal.fire({
+                title: 'جاري استيراد البيانات...',
+                html: '<div class="spinner-border text-success my-3" role="status"></div><p>يرجى الانتظار ريثما تتم قراءة الملف وتخزين التراخيص.</p>',
+                allowOutsideClick: false,
+                showConfirmButton: false
+            });
+
+            btnSubmit.disabled = true;
+
+            try {
+                const response = await fetch('/admin/licenses/import', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'تم الاستيراد بنجاح!',
+                        html: `
+                            <p>${data.msg}</p>
+                            <div class="badge bg-success p-2 fs-6">تمت معالجة ${data.stats?.totalProcessed || 0} سجل</div>
+                        `,
+                        confirmButtonText: 'حسناً',
+                        confirmButtonColor: '#0f766e'
+                    }).then(() => {
+                        window.location.reload();
+                    });
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'فشل الاستيراد',
+                        text: data.msg || 'حدث خطأ أثناء معالجة الملف.',
+                        confirmButtonText: 'حسناً',
+                        confirmButtonColor: '#dc2626'
+                    });
+                }
+            } catch (err) {
+                console.error(err);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'خطأ في الاتصال',
+                    text: 'تعذر الاتصال بالخادم، يرجى المحاولة مرة أخرى.',
+                    confirmButtonColor: '#dc2626'
+                });
+            } finally {
+                btnSubmit.disabled = false;
+            }
+        });
+
+        // Toggle Status
+        async function toggleStatus(id, newStatus) {
+            const statusLabel = newStatus === 'active' ? 'ساري (Active)' : 'منتهي (Expired)';
+            const confirmResult = await Swal.fire({
+                title: 'تغيير حالة الترخيص',
+                text: `هل تريد تغيير حالة هذا الترخيص إلى: ${statusLabel}؟`,
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: 'نعم، قم بالتغيير',
+                cancelButtonText: 'إلغاء',
+                confirmButtonColor: newStatus === 'active' ? '#059669' : '#d97706'
+            });
+
+            if (!confirmResult.isConfirmed) return;
+
+            try {
+                const res = await fetch(`/admin/licenses/${id}/status`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status: newStatus })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'تم التحديث',
+                        timer: 1000,
+                        showConfirmButton: false
+                    }).then(() => location.reload());
+                } else {
+                    Swal.fire({ icon: 'error', title: 'خطأ', text: data.msg });
+                }
+            } catch (err) {
+                Swal.fire({ icon: 'error', title: 'خطأ', text: 'حدث خطأ أثناء التحديث.' });
+            }
+        }
+
+        // Delete Single License
+        async function deleteLicense(id) {
+            const confirmResult = await Swal.fire({
+                title: 'حذف الترخيص',
+                text: 'هل أنت متأكد من حذف هذا الترخيص؟ لن تتمكن من التراجع.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'نعم، احذف',
+                cancelButtonText: 'إلغاء',
+                confirmButtonColor: '#dc2626'
+            });
+
+            if (!confirmResult.isConfirmed) return;
+
+            try {
+                const res = await fetch(`/admin/licenses/${id}`, { method: 'DELETE' });
+                const data = await res.json();
+                if (data.success) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'تم الحذف',
+                        timer: 1000,
+                        showConfirmButton: false
+                    }).then(() => location.reload());
+                } else {
+                    Swal.fire({ icon: 'error', title: 'خطأ', text: data.msg });
+                }
+            } catch (err) {
+                Swal.fire({ icon: 'error', title: 'خطأ', text: 'حدث خطأ أثناء الحذف.' });
+            }
+        }
+
+        // Clear All Licenses
+        async function confirmClearAll() {
+            const confirmResult = await Swal.fire({
+                title: 'مسح كافة التراخيص؟',
+                text: 'تحذير: سيتم مسح جميع سجلات التراخيص بالكامل من قاعدة البيانات!',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'نعم، امسح الكل',
+                cancelButtonText: 'إلغاء',
+                confirmButtonColor: '#dc2626'
+            });
+
+            if (!confirmResult.isConfirmed) return;
+
+            try {
+                const res = await fetch('/admin/licenses/clear/all', { method: 'DELETE' });
+                const data = await res.json();
+                if (data.success) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'تم مسح البيانات',
+                        text: data.msg,
+                        confirmButtonColor: '#0f766e'
+                    }).then(() => location.reload());
+                } else {
+                    Swal.fire({ icon: 'error', title: 'خطأ', text: data.msg });
+                }
+            } catch (err) {
+                Swal.fire({ icon: 'error', title: 'خطأ', text: 'حدث خطأ أثناء مسح البيانات.' });
+            }
+        }
+    </script>
+</body>
+
+</html>

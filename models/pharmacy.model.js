@@ -31,6 +31,36 @@ const pharmSchema = new mongoose.Schema({
         type: String,
         required: true,
     },
+    detailedAddress: {
+        type: String,
+        default: '',
+        trim: true
+    },
+    workHours: {
+        type: String,
+        default: '08:00 - 18:00',
+    },
+    femalePharmacistHours: {
+        type: String,
+        default: '',
+        trim: true
+    },
+    malePharmacistHours: {
+        type: String,
+        default: '',
+        trim: true
+    },
+    userNotes: {
+        type: String,
+        default: '',
+        trim: true
+    },
+    socialLinks: {
+        facebook: { type: String, default: '' },
+        instagram: { type: String, default: '' },
+        whatsapp: { type: String, default: '' },
+        website: { type: String, default: '' },
+    },
     password: {
         type: String,
         required: true,
@@ -44,6 +74,19 @@ const pharmSchema = new mongoose.Schema({
         type: Boolean,
         default: false,
     },
+    location: {
+        type: {
+            type: String,
+            enum: ['Point'],
+            default: 'Point'
+        },
+        coordinates: {
+            type: [Number], // [longitude, latitude]
+            default: undefined
+        }
+    }
 }, { timestamps: true });
+
+pharmSchema.index({ location: '2dsphere' });
 
 module.exports = mongoose.model('Pharmacies', pharmSchema);

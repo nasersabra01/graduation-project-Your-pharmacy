@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تفاصيل الصيدلية والتحقق من الترخيص | لوحة التحكم</title>
+    <link rel="stylesheet" href="/Libraries/fontawesome/css/all.min.css" />
+    <link rel="stylesheet" href="/Libraries/bootstrap/css/bootstrap.rtl.min.css" />
+    <link rel="stylesheet" href="/css/pharmcyDashbord.css" />
+    <link rel="stylesheet" href="/css/admin.css" />
+    <!-- Leaflet CSS for Map Preview -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-dark: #0d655e;
+            --primary-light: #e6f9f3;
+            --accent-green: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-red: #ef4444;
+            --card-border: #e2e8f0;
+        }
+
+        .content-area {
+            padding: 24px 30px;
+        }
+
+        .page-shell {
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+
+        /* Header Card */
+        .pharmacy-hero-card {
+            background: linear-gradient(135deg, #072e2a 0%, #0f766e 100%);
+            border-radius: 22px;
+            color: white;
+            padding: 28px 32px;
+            box-shadow: 0 10px 30px rgba(15, 118, 110, 0.15);
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pharmacy-hero-card::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: -50px;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            pointer-events: none;
+        }
+
+        .hero-avatar {
+            width: 72px;
+            height: 72px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .status-badge-lg {
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(8px);
+        }
+
+        .status-badge-lg.approved {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .status-badge-lg.pending {
+            background: #fef9c3;
+            color: #854d0e;
+        }
+
+        .status-badge-lg.rejected {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        /* Verification Card */
+        .verification-box {
+            border-radius: 18px;
+            padding: 22px 26px;
+            margin-bottom: 24px;
+            border: 2px solid;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .verification-box.valid {
+            background: #f0fdf4;
+            border-color: #86efac;
+            box-shadow: 0 4px 20px rgba(34, 197, 94, 0.1);
+        }
+
+        .verification-box.expired {
+            background: #fef2f2;
+            border-color: #fca5a5;
+            box-shadow: 0 4px 20px rgba(239, 68, 68, 0.1);
+        }
+
+        .verification-box.name_mismatch {
+            background: #fffbeb;
+            border-color: #fde68a;
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.1);
+        }
+
+        .verification-box.not_found {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+        }
+
+        .verif-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .verif-icon.valid { background: #dcfce7; color: #16a34a; }
+        .verif-icon.expired { background: #fee2e2; color: #dc2626; }
+        .verif-icon.name_mismatch { background: #fef3c7; color: #d97706; }
+        .verif-icon.not_found { background: #e2e8f0; color: #64748b; }
+
+        /* Section Cards */
+        .detail-panel {
+            background: #fff;
+            border-radius: 18px;
+            border: 1px solid var(--card-border);
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+        }
+
+        .detail-panel-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .field-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+        }
+
+        .field-item {
+            background: #f8fafc;
+            border: 1px solid #eef2f6;
+            border-radius: 14px;
+            padding: 14px 18px;
+            transition: all 0.2s;
+        }
+
+        .field-item:hover {
+            border-color: #cbd5e1;
+            background: #f1f5f9;
+        }
+
+        .field-label {
+            font-size: 12px;
+            color: #64748b;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .field-value {
+            font-size: 15px;
+            font-weight: 700;
+            color: #0f172a;
+            word-break: break-word;
+        }
+
+        .license-highlight {
+            font-family: monospace;
+            background: #e6f9f3;
+            color: #0f766e;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 15px;
+            letter-spacing: 0.8px;
+            border: 1px solid #bbf7d0;
+            display: inline-block;
+            direction: ltr;
+        }
+
+        .coords-badge {
+            font-family: monospace;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid #bae6fd;
+            direction: ltr;
+        }
+
+        /* Map Container */
+        #pharmacyMap {
+            height: 280px;
+            border-radius: 14px;
+            border: 1px solid #cbd5e1;
+            margin-top: 14px;
+            z-index: 1;
+        }
+
+        /* Buttons */
+        .btn-custom {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 22px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-approve {
+            background: linear-gradient(135deg, #059669, #047857);
+            color: white;
+            box-shadow: 0 4px 14px rgba(5, 150, 105, 0.25);
+        }
+
+        .btn-approve:hover {
+            background: linear-gradient(135deg, #047857, #065f46);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-verify-live {
+            background: #0f766e;
+            color: white;
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.2);
+        }
+
+        .btn-verify-live:hover {
+            background: #0d655e;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .btn-reject {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+        }
+
+        .btn-reject:hover {
+            background: #fecaca;
+            color: #991b1b;
+        }
+
+        .btn-back {
+            background: #fff;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-back:hover {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .btn-maps {
+            background: #e0f2fe;
+            color: #0369a1;
+            border: 1px solid #bae6fd;
+        }
+
+        .btn-maps:hover {
+            background: #bae6fd;
+            color: #0284c7;
+        }
+
+        .comparison-table td {
+            font-size: 13px;
+            padding: 8px 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <%- include('./components/sidebar.ejs') %>
+
+    <div class="main-wrapper" id="mainWrapper">
+        <%- include('./components/topbar.ejs') %>
+
+        <div class="content-area">
+            <div class="page-shell">
+
+                <!-- Top Navigation & Action Buttons -->
+                <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                    <a class="btn-custom btn-back" href="/admin/pharmacy-requests">
+                        <i class="fa-solid fa-arrow-right"></i> العودة لطلبات الصيدليات
+                    </a>
+
+                    <div class="d-flex gap-2 flex-wrap">
+                        <button type="button" class="btn-custom btn-verify-live" id="btnVerifyLicense" onclick="verifyLicenseLive('<%= pharmacy._id %>')">
+                            <i class="fa-solid fa-certificate"></i> فحص الترخيص والتحقق
+                        </button>
+
+                        <% if (pharmacy.status !== 'approved') { %>
+                            <button class="btn-custom btn-approve" onclick="approvePharmacy('<%= pharmacy._id %>')">
+                                <i class="fa-solid fa-circle-check"></i> قبول وتفعيل الصيدلية
+                            </button>
+                        <% } %>
+
+                        <% if (pharmacy.status !== 'rejected') { %>
+                            <button class="btn-custom btn-reject" onclick="rejectPharmacy('<%= pharmacy._id %>')">
+                                <i class="fa-solid fa-circle-xmark"></i> رفض الطلب
+                            </button>
+                        <% } %>
+                    </div>
+                </div>
+
+                <!-- Hero Header Card -->
+                <div class="pharmacy-hero-card">
+                    <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="hero-avatar">
+                                <i class="fa-solid fa-prescription-bottle-medical"></i>
+                            </div>
+                            <div>
+                                <h2 class="fw-bold mb-1"><%= pharmacy.pharmName %></h2>
+                                <p class="mb-0 text-white-50 small">
+                                    <i class="fa-solid fa-user me-1"></i> المالك: <strong><%= pharmacy.owner %></strong> &nbsp;|&nbsp;
+                                    <i class="fa-solid fa-city me-1"></i> المدينة: <strong><%= pharmacy.city %></strong>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <% if (pharmacy.status === 'approved') { %>
+                                <span class="status-badge-lg approved">
+                                    <i class="fa-solid fa-circle-check"></i> صيدلية معتمدة ومقبولة
+                                </span>
+                            <% } else if (pharmacy.status === 'rejected') { %>
+                                <span class="status-badge-lg rejected">
+                                    <i class="fa-solid fa-circle-xmark"></i> طلب مرفوض
+                                </span>
+                            <% } else { %>
+                                <span class="status-badge-lg pending">
+                                    <i class="fa-solid fa-clock"></i> طلب قيد المراجعة
+                                </span>
+                            <% } %>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live License Verification Banner -->
+                <% 
+                    const verif = typeof verification !== 'undefined' ? verification : { status: 'not_found', verified: false, msg: 'لم يتم الفحص بعد.' };
+                    const licData = typeof matchedLicense !== 'undefined' ? matchedLicense : null;
+                %>
+                <div class="verification-box <%= verif.status %>" id="verificationBox">
+                    <div class="d-flex align-items-start gap-3 flex-wrap flex-md-nowrap">
+                        <div class="verif-icon <%= verif.status %>" id="verifIcon">
+                            <% if (verif.status === 'valid') { %>
+                                <i class="fa-solid fa-shield-check"></i>
+                            <% } else if (verif.status === 'expired') { %>
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            <% } else if (verif.status === 'name_mismatch') { %>
+                                <i class="fa-solid fa-circle-exclamation"></i>
+                            <% } else { %>
+                                <i class="fa-solid fa-circle-question"></i>
+                            <% } %>
+                        </div>
+
+                        <div class="flex-grow-1" id="verifContent">
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-1">
+                                <h5 class="fw-bold mb-0 text-dark" id="verifTitle">
+                                    <% if (verif.status === 'valid') { %>
+                                        <span class="text-success"><i class="fa-solid fa-check-double me-1"></i> الترخيص موثق وساري المفعول - حالة الصيدلية ممتازة</span>
+                                    <% } else if (verif.status === 'expired') { %>
+                                        <span class="text-danger"><i class="fa-solid fa-ban me-1"></i> تحذير: رقم الترخيص منتهي الصلاحية</span>
+                                    <% } else if (verif.status === 'name_mismatch') { %>
+                                        <span class="text-warning text-dark"><i class="fa-solid fa-triangle-exclamation text-warning me-1"></i> تنبيه: عدم تطابق اسم الصيدلية مع السجل الرسمي</span>
+                                    <% } else { %>
+                                        <span class="text-secondary"><i class="fa-solid fa-circle-xmark me-1"></i> رقم الترخيص غير موجود في قاعدة التراخيص</span>
+                                    <% } %>
+                                </h5>
+
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="verifyLicenseLive('<%= pharmacy._id %>')">
+                                    <i class="fa-solid fa-arrows-rotate me-1"></i> إعادة الفحص الآن
+                                </button>
+                            </div>
+
+                            <p class="mb-2 text-muted small" id="verifMsg"><%= verif.msg %></p>
+
+                            <!-- Verification Comparison Details -->
+                            <% if (licData) { %>
+                                <div class="table-responsive bg-white rounded-3 border p-2 mt-2" id="comparisonTableContainer">
+                                    <table class="table table-sm table-bordered comparison-table mb-0">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>وجه المقارنة</th>
+                                                <th>البيانات المدخلة في طلب الصيدلية</th>
+                                                <th>البيانات الرسمية في سجل التراخيص (Excel)</th>
+                                                <th>حالة المطابقة</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>رقم الترخيص</strong></td>
+                                                <td><span class="license-highlight"><%= pharmacy.license || '-' %></span></td>
+                                                <td><span class="license-highlight"><%= licData.licenseNumber %></span></td>
+                                                <td class="text-success fw-bold"><i class="fa-solid fa-check me-1"></i> متطابق</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>اسم الصيدلية</strong></td>
+                                                <td><%= pharmacy.pharmName %></td>
+                                                <td><%= licData.pharmacyName %></td>
+                                                <td>
+                                                    <% if (verif.nameMatches) { %>
+                                                        <span class="text-success fw-bold"><i class="fa-solid fa-check me-1"></i> متطابق</span>
+                                                    <% } else { %>
+                                                        <span class="text-danger fw-bold"><i class="fa-solid fa-xmark me-1"></i> غير متطابق</span>
+                                                    <% } %>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>اسم المالك</strong></td>
+                                                <td><%= pharmacy.owner || '-' %></td>
+                                                <td><%= licData.ownerName || '-' %></td>
+                                                <td>
+                                                    <% if (verif.ownerMatches) { %>
+                                                        <span class="text-success fw-bold"><i class="fa-solid fa-check me-1"></i> متطابق</span>
+                                                    <% } else { %>
+                                                        <span class="text-warning fw-bold"><i class="fa-solid fa-circle-exclamation me-1"></i> مختلف</span>
+                                                    <% } %>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>حالة الترخيص بالسجل</strong></td>
+                                                <td>---</td>
+                                                <td>
+                                                    <% if (licData.status === 'active') { %>
+                                                        <span class="badge bg-success">ساري (Active)</span>
+                                                    <% } else { %>
+                                                        <span class="badge bg-danger">منتهي (Expired)</span>
+                                                    <% } %>
+                                                </td>
+                                                <td>
+                                                    <% if (licData.status === 'active') { %>
+                                                        <span class="text-success fw-bold"><i class="fa-solid fa-shield-check me-1"></i> صالح</span>
+                                                    <% } else { %>
+                                                        <span class="text-danger fw-bold"><i class="fa-solid fa-triangle-exclamation me-1"></i> غير صالح</span>
+                                                    <% } %>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            <% } %>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <!-- Right Column: Basic Info & License -->
+                    <div class="col-lg-7">
+                        <div class="detail-panel">
+                            <div class="detail-panel-title">
+                                <i class="fa-solid fa-id-card text-success"></i> البيانات الأساسية ورقم الترخيص
+                            </div>
+
+                            <div class="field-grid">
+                                <div class="field-item">
+                                    <div class="field-label"><i class="fa-solid fa-store text-muted"></i> اسم الصيدلية</div>
+                                    <div class="field-value"><%= pharmacy.pharmName || '-' %></div>
+                                </div>
+
+                                <div class="field-item">
+                                    <div class="field-label"><i class="fa-solid fa-certificate text-muted"></i> رقم الترخيص الرسمي</div>
+                                    <div class="field-value">
+                                        <span class="license-highlight"><%= pharmacy.license || 'غير مدخل' %></span>
+                                    </div>
+                                </div>
+
+                                <div class="field-item">
+                                    <div class="field-label"><i class="fa-solid fa-user text-muted"></i> المالك / الصيدلي المسؤول</div>
+                                    <div class="field-value"><%= pharmacy.owner || '-' %></div>
+                                </div>
+
+                                <div class="field-item">
+                                    <div class="field-label"><i class="fa-solid fa-envelope text-muted"></i> البريد الإلكتروني</div>
+                                    <div class="field-value"><%= pharmacy.email || '-' %></div>
+                                </div>
+
+                                <div class="field-item">
+                                    <div class="field-label"><i class="fa-solid fa-phone text-muted"></i> رقم الهاتف / الجوال</div>
+                                    <div class="field-value">
+                                        <% if (pharmacy.phone) { %>
+                                            <a href="tel:<%= pharmacy.phone %>" class="text-decoration-none text-dark" dir="ltr">
+                                                <%= pharmacy.phone %>
+                                            </a>
+                                        <% } else { %>
+                                            -
+                                        <% } %>
+                                    </div>
+                                </div>
+
+                                <div class="field-item">
+                                    <div class="field-label"><i class="fa-solid fa-city text-muted"></i> المدينة / المحافظة</div>
+                                    <div class="field-value"><%= pharmacy.city || '-' %></div>
+                                </div>
+
+                                <div class="field-item">
+                                    <div class="field-label"><i class="fa-solid fa-location-dot text-muted"></i> العنوان الرئيسي</div>
+                                    <div class="field-value"><%= pharmacy.address || '-' %></div>
+                                </div>
+
+                                <% if (pharmacy.detailedAddress) { %>
+                                <div class="field-item" style="grid-column: 1 / -1; background: #fffbeb; border-color: #fde68a;">
+                                    <div class="field-label" style="color: #b45309;"><i class="fa-solid fa-map-pin text-danger"></i> العنوان التفصيلي</div>
+                                    <div class="field-value text-dark"><%= pharmacy.detailedAddress %></div>
+                                </div>
+                                <% } %>
+
+                                <div class="field-item">
+                                    <div class="field-label"><i class="fa-solid fa-clock text-muted"></i> دوام الصيدلية العام</div>
+                                    <div class="field-value"><%= pharmacy.workHours || 'غير محدد' %></div>
+                                </div>
+
+                                <div class="field-item">
+                                    <div class="field-label"><i class="fa-solid fa-user-nurse" style="color: #db2777;"></i> دوام الصيدلانية (أنثى)</div>
+                                    <div class="field-value"><%= pharmacy.femalePharmacistHours || 'غير محدد' %></div>
+                                </div>
+
+                                <div class="field-item">
+                                    <div class="field-label"><i class="fa-solid fa-user-doctor text-primary"></i> دوام الصيدلي (ذكر)</div>
+                                    <div class="field-value"><%= pharmacy.malePharmacistHours || 'غير محدد' %></div>
+                                </div>
+
+                                <% if (pharmacy.userNotes) { %>
+                                <div class="field-item" style="grid-column: 1 / -1; background: #fefce8; border-color: #fef08a;">
+                                    <div class="field-label" style="color: #a16207;"><i class="fa-solid fa-bullhorn text-warning"></i> ملاحظات الصيدلية للمستخدمين</div>
+                                    <div class="field-value text-dark" style="font-weight: 500; font-size: 14px; line-height: 1.6;"><%= pharmacy.userNotes %></div>
+                                </div>
+                                <% } %>
+                            </div>
+                        </div>
+
+                        <!-- Social Links Panel -->
+                        <div class="detail-panel">
+                            <div class="detail-panel-title">
+                                <i class="fa-solid fa-share-nodes text-primary"></i> روابط التواصل والموقع الإلكتروني
+                            </div>
+
+                            <div class="d-flex flex-wrap gap-2">
+                                <% if (pharmacy.socialLinks && pharmacy.socialLinks.facebook) { %>
+                                    <a href="<%= pharmacy.socialLinks.facebook %>" target="_blank" class="btn btn-sm btn-outline-primary">
+                                        <i class="fa-brands fa-facebook me-1"></i> Facebook
+                                    </a>
+                                <% } %>
+                                <% if (pharmacy.socialLinks && pharmacy.socialLinks.instagram) { %>
+                                    <a href="<%= pharmacy.socialLinks.instagram %>" target="_blank" class="btn btn-sm btn-outline-danger">
+                                        <i class="fa-brands fa-instagram me-1"></i> Instagram
+                                    </a>
+                                <% } %>
+                                <% if (pharmacy.socialLinks && pharmacy.socialLinks.whatsapp) { %>
+                                    <a href="https://wa.me/<%= pharmacy.socialLinks.whatsapp.replace(/[^0-9]/g, '') %>" target="_blank" class="btn btn-sm btn-outline-success">
+                                        <i class="fa-brands fa-whatsapp me-1"></i> WhatsApp
+                                    </a>
+                                <% } %>
+                                <% if (pharmacy.socialLinks && pharmacy.socialLinks.website) { %>
+                                    <a href="<%= pharmacy.socialLinks.website %>" target="_blank" class="btn btn-sm btn-outline-dark">
+                                        <i class="fa-solid fa-globe me-1"></i> الموقع الإلكتروني
+                                    </a>
+                                <% } %>
+                                <% if (!pharmacy.socialLinks || (!pharmacy.socialLinks.facebook && !pharmacy.socialLinks.instagram && !pharmacy.socialLinks.whatsapp && !pharmacy.socialLinks.website)) { %>
+                                    <span class="text-muted small">لم يتم تقديم روابط تواصل.</span>
+                                <% } %>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Left Column: Geolocation & Map -->
+                    <div class="col-lg-5">
+                        <div class="detail-panel h-100">
+                            <div class="detail-panel-title d-flex justify-content-between align-items-center">
+                                <span><i class="fa-solid fa-location-crosshairs text-danger"></i> الموقع الجغرافي والإحداثيات</span>
+                                <% 
+                                    const hasCoords = pharmacy.location && Array.isArray(pharmacy.location.coordinates) && pharmacy.location.coordinates.length === 2 && pharmacy.location.coordinates[0] && pharmacy.location.coordinates[1];
+                                    const lng = hasCoords ? pharmacy.location.coordinates[0] : null;
+                                    const lat = hasCoords ? pharmacy.location.coordinates[1] : null;
+                                %>
+                                <% if (hasCoords) { %>
+                                    <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 small">
+                                        <i class="fa-solid fa-circle-check me-1"></i> الإحداثيات محددة
+                                    </span>
+                                <% } else { %>
+                                    <span class="badge bg-secondary-subtle text-secondary border px-2 py-1 small">
+                                        <i class="fa-solid fa-circle-question me-1"></i> غير محددة
+                                    </span>
+                                <% } %>
+                            </div>
+
+                            <div class="mb-3">
+                                <div class="row g-2">
+                                    <div class="col-6">
+                                        <div class="field-item">
+                                            <div class="field-label">خط العرض (Latitude)</div>
+                                            <div class="field-value">
+                                                <% if (lat) { %>
+                                                    <span class="coords-badge">LAT: <%= lat %></span>
+                                                <% } else { %>
+                                                    <span class="text-muted small">---</span>
+                                                <% } %>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-6">
+                                        <div class="field-item">
+                                            <div class="field-label">خط الطول (Longitude)</div>
+                                            <div class="field-value">
+                                                <% if (lng) { %>
+                                                    <span class="coords-badge">LNG: <%= lng %></span>
+                                                <% } else { %>
+                                                    <span class="text-muted small">---</span>
+                                                <% } %>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <% if (hasCoords) { %>
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="small text-muted fw-bold"><i class="fa-solid fa-map me-1"></i> معاينة الخريطة التفاعلية:</span>
+                                    <a href="https://www.google.com/maps?q=<%= lat %>,<%= lng %>" target="_blank" class="btn-custom btn-maps py-1 px-3" style="font-size: 12px;">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> فتح في Google Maps
+                                    </a>
+                                </div>
+
+                                <div id="pharmacyMap"></div>
+                            <% } else { %>
+                                <div class="text-center p-4 bg-light rounded-3 border text-muted">
+                                    <i class="fa-solid fa-location-dot fa-2x mb-2 text-secondary" style="opacity: 0.5;"></i>
+                                    <p class="small mb-0">لم يقم مقدم الطلب بتحديد إحداثيات الخريطة بدقة أثناء التسجيل.</p>
+                                </div>
+                            <% } %>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/Libraries/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+        // Leaflet Map Initialization if coordinates exist
+        <% if (hasCoords) { %>
+            document.addEventListener('DOMContentLoaded', function () {
+                const lat = <%= lat %>;
+                const lng = <%= lng %>;
+                const map = L.map('pharmacyMap').setView([lat, lng], 16);
+
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    maxZoom: 19,
+                    attribution: '© OpenStreetMap'
+                }).addTo(map);
+
+                const marker = L.marker([lat, lng]).addTo(map);
+                marker.bindPopup(`
+                    <div style="font-family: inherit; text-align: right; direction: rtl;">
+                        <strong style="color: #0f766e;"><%= pharmacy.pharmName %></strong><br>
+                        <small class="text-muted"><%= pharmacy.address %></small><br>
+                        <small>LAT: ${lat}, LNG: ${lng}</small>
+                    </div>
+                `).openPopup();
+            });
+        <% } %>
+
+        // Live Verification AJAX Handler
+        async function verifyLicenseLive(pharmacyId) {
+            const btn = document.getElementById('btnVerifyLicense');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status"></span> جاري الفحص...';
+
+            try {
+                const res = await fetch(`/admin/pharmacies/${pharmacyId}/verify-license`);
+                const data = await res.json();
+
+                if (!data.success) {
+                    Swal.fire({ icon: 'error', title: 'خطأ', text: data.msg });
+                    return;
+                }
+
+                let iconType = 'info';
+                let swalTitle = 'نتيجة التحقق من الترخيص';
+
+                if (data.status === 'valid') {
+                    iconType = 'success';
+                    swalTitle = '✅ ترخيص معتمد ومطابق 100%';
+                } else if (data.status === 'expired') {
+                    iconType = 'error';
+                    swalTitle = '⚠️ ترخيص منتهي الصلاحية!';
+                } else if (data.status === 'name_mismatch') {
+                    iconType = 'warning';
+                    swalTitle = '⚠️ عدم تطابق اسم الصيدلية';
+                } else if (data.status === 'not_found') {
+                    iconType = 'question';
+                    swalTitle = '❌ رقم الترخيص غير مسجل';
+                }
+
+                let detailsHtml = `<p class="mb-3">${data.msg}</p>`;
+                if (data.licenseData) {
+                    detailsHtml += `
+                        <div class="text-start bg-light p-3 rounded-3 small" style="direction: rtl; text-align: right;">
+                            <div><strong>رقم الترخيص:</strong> <code class="text-primary">${data.licenseData.licenseNumber}</code></div>
+                            <div><strong>اسم الصيدلية بالسجل:</strong> ${data.licenseData.pharmacyName}</div>
+                            <div><strong>اسم المالك بالسجل:</strong> ${data.licenseData.ownerName || '---'}</div>
+                            <div><strong>المدينة بالسجل:</strong> ${data.licenseData.city || '---'}</div>
+                            <div><strong>حالة الترخيص بالسجل:</strong> 
+                                <span class="badge ${data.licenseData.status === 'active' ? 'bg-success' : 'bg-danger'}">
+                                    ${data.licenseData.status === 'active' ? 'ساري (Active)' : 'منتهي (Expired)'}
+                                </span>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                Swal.fire({
+                    icon: iconType,
+                    title: swalTitle,
+                    html: detailsHtml,
+                    confirmButtonText: 'حسناً',
+                    confirmButtonColor: data.status === 'valid' ? '#059669' : '#0f766e'
+                }).then(() => {
+                    location.reload();
+                });
+
+            } catch (err) {
+                console.error(err);
+                Swal.fire({ icon: 'error', title: 'خطأ في الاتصال', text: 'تعذر التحقق من الترخيص حالياً.' });
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-certificate"></i> فحص الترخيص والتحقق';
+            }
+        }
+
+        // Approve Pharmacy
+        async function approvePharmacy(id) {
+            const result = await Swal.fire({
+                title: 'قبول وتفعيل الصيدلية',
+                text: 'هل أنت متأكد من قبول وتفعيل طلب هذه الصيدلية في النظام؟',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#059669',
+                cancelButtonColor: '#64748b',
+                confirmButtonText: 'نعم، اقبل الصيدلية',
+                cancelButtonText: 'إلغاء'
+            });
+
+            if (!result.isConfirmed) return;
+
+            try {
+                const res = await fetch(`/admin/pharmacy-requests/${id}/approve`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                const data = await res.json();
+                if (data.success) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'تم القبول بنجاح!',
+                        text: data.msg,
+                        timer: 1500,
+                        showConfirmButton: false
+                    }).then(() => {
+                        window.location.href = '/admin/pharmacy-requests';
+                    });
+                } else {
+                    Swal.fire({ icon: 'error', title: 'خطأ', text: data.msg });
+                }
+            } catch (e) {
+                Swal.fire({ icon: 'error', title: 'خطأ', text: 'حدث خطأ أثناء الاتصال بالخادم.' });
+            }
+        }
+
+        // Reject Pharmacy
+        async function rejectPharmacy(id) {
+            const result = await Swal.fire({
+                title: 'رفض طلب الصيدلية',
+                text: 'هل أنت متأكد من رفض طلب هذه الصيدلية؟',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d97706',
+                cancelButtonColor: '#64748b',
+                confirmButtonText: 'نعم، ارفض الطلب',
+                cancelButtonText: 'إلغاء'
+            });
+
+            if (!result.isConfirmed) return;
+
+            try {
+                const res = await fetch(`/admin/pharmacy-requests/${id}/reject`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                const data = await res.json();
+                if (data.success) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'تم الرفض',
+                        text: data.msg,
+                        timer: 1500,
+                        showConfirmButton: false
+                    }).then(() => {
+                        window.location.href = '/admin/pharmacy-requests';
+                    });
+                } else {
+                    Swal.fire({ icon: 'error', title: 'خطأ', text: data.msg });
+                }
+            } catch (e) {
+                Swal.fire({ icon: 'error', title: 'خطأ', text: 'حدث خطأ أثناء الاتصال بالخادم.' });
+            }
+        }
+    </script>
+</body>
+
+</html>

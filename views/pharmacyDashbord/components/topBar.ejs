@@ -9,18 +9,19 @@
 
         <a href="/pharmacy_dashbord/<%= pharmacy._id %>/notifications?key=today_note" class="topbar-btn" id="notifBtn">
             <i class="fa-solid fa-bell"></i>
-            <span class="topbar-badge note_num <%= notificationCount > 0 ? '' : 'note_h' %>" id="alertsBadge">
-                <%= notificationCount> 0 ? notificationCount : '' %>
+            <% const topNotifCount = typeof notificationCount !== 'undefined' ? notificationCount : (typeof locals !== 'undefined' && locals.notificationCount ? locals.notificationCount : 0); %>
+            <span class="topbar-badge note_num <%= topNotifCount > 0 ? '' : 'note_h' %>" id="alertsBadge">
+                <%= topNotifCount > 0 ? topNotifCount : '' %>
             </span>
             <!-- <span class="topbar-badge">ejs</span> -->
         </a>
         <div class="topbar-user">
             <div class="user-avatar">
-                <%= pharmacy.owner.charAt(0) %>
+                <%= (pharmacy && pharmacy.owner && pharmacy.owner.length > 0) ? pharmacy.owner.charAt(0) : 'ص' %>
             </div>
             <div class="user-info">
                 <span class="user-name">
-                    <%= pharmacy.owner %>
+                    <%= (pharmacy && pharmacy.owner) ? pharmacy.owner : (pharmacy ? pharmacy.pharmName : 'الصيدلية') %>
                 </span>
                 <span class="user-role">مدير الصيدلية</span>
             </div>

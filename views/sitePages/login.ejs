@@ -27,7 +27,7 @@
                 </div>
             <div class="card shadow-sm login-card">
                 <div class="card-body p-4">
-                    <form action="/login" method="POST" dir="rtl">
+                    <form id="loginFormAjax" dir="rtl">
                         <!-- email -->
                         <div class="mb-3">
                             <label class="form-label fw-bold text-muted">البريد الإلكتروني</label>
@@ -65,6 +65,9 @@
         </div>
 
 
+        <!-- Toast -->
+        <div class="med-toast" id="errorMsg"></div>
+
         <%- include('../components/footer.ejs') %> <!-- footer -->
 
             <!-- Libraries -->
@@ -72,6 +75,7 @@
 
             <!-- js files -->
             <script src="/js/navbar.js"></script> <!-- navbar js -->
+            <script src="/js/login.js"></script> <!-- login validation js -->
 
 </body>
 

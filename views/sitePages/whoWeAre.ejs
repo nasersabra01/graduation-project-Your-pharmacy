@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" dir="rtl">
+<html lang="ar" dir="rtl">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>من نحن</title>
+    <title>من نحن | منصة صيدليات غزة الرقمية</title>
 
     <!-- Libraries -->
     <link rel="stylesheet" href="/Libraries/fontawesome/css/all.min.css"> <!-- fontawesome css file -->
@@ -13,116 +13,256 @@
     <!-- css files -->
     <link rel="stylesheet" href="/css/index.css"> <!-- homeSite css -->
     <link rel="stylesheet" href="/css/navbar.css"> <!-- nav bar css -->
-    <link rel="stylesheet" href="/css/whoWeAre.css"> <!--whoWeAre css -->
+    <link rel="stylesheet" href="/css/whoWeAre.css"> <!-- whoWeAre css -->
     <link rel="stylesheet" href="/css/footer.css"> <!-- footer css -->
 </head>
 
 <body>
     <%- include('../components/nav.ejs') %><!-- nav bar -->
 
+
+
+
+        <!-- Hero Section -->
         <section class="about-hero">
             <div class="container">
-                            <div class="notes" style="
-                position: fixed;
-                background-color: rgba(245, 9, 9, 0.596);
-                padding: 10px 15px;
-                border-radius: 8px;
-                top: 200px;
-                left: 0;
-                z-index: 8888888888;
-                ">
-                <a style="color: white;font-weight: bold;" href="/viewNotes">ملاحظات للتطوير</a>
-            </div>
-                <div class="row align-items-center">
-
-                    <div class="col-lg-6 text-white">
-                        <h1>من نحن</h1>
-                        <p class="lead">
-                            منصة صيدلانية رقمية تهدف إلى توفير الأدوية
-                            والخدمات الصيدلانية بطريقة آمنة وموثوقة.
-                        </p>
-                        <a href="/contact" class="btn btn-accent">تواصل معنا</a>
-                    </div>
-
-                    <!-- <div class="col-lg-6 text-center">
-                        <img src="/images/etactics-inc-PD8sqLM0Xq8-unsplash.jpg" class="img-fluid hero-img" alt="Pharmacy">
-                    </div> -->
-
-                </div>
-            </div>
-        </section>
-
-        <section class="about-info py-5">
-            <div class="container">
                 <div class="row align-items-center g-5">
-
-                    <div class="col-lg-6">
-                        <img src="images/pharmacy-team.jpg" class="img-fluid rounded-4 shadow" alt="Pharmacy Team">
-                    </div>
-
-                    <div class="col-lg-6">
-                        <h2>رسالتنا</h2>
-                        <p>
-                            نعمل على ربط المرضى بصيدليات مرخّصة
-                            وكوادر صيدلانية مؤهلة، مع الالتزام
-                            بأعلى معايير الجودة والسلامة.
+                    <div class="col-lg-7">
+                        <span class="badge-tag">
+                            <i class="fa-solid fa-staff-snake"></i> المنصة الرقمية الأولى لصيدليات غزة
+                        </span>
+                        <h1>دليلك الصيدلاني الموثوق للوصول إلى الدواء والرعاية الصحية</h1>
+                        <p class="lead">
+                            نحن منصة رقمية فلسطينية متكاملة تسعى لربط المواطنين والمرضى بكافة الصيدليات المرخصة في قطاع
+                            غزة. نهدف لتسهيل الوصول للأدوية، ومتابعة العروض الصيدلانية، وتوفير نصائح طبية موثوقة من
+                            صيدلانيين متخصصين.
                         </p>
+                        <div>
+                            <a href="/pharmaies" class="btn-hero-action">
+                                <i class="fa-solid fa-magnifying-glass-location"></i> استكشف الصيدليات الآن
+                            </a>
+                        </div>
+
+                        <!-- Stats Bar -->
+                        <div class="hero-stats">
+                            <div class="row g-3">
+                                <div class="col-6 col-sm-3">
+                                    <div class="stat-item">
+                                        <h3><i class="fa-solid fa-clinic-medical fs-4 me-1"></i> +50</h3>
+                                        <p>صيدلية معتمدة</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-sm-3">
+                                    <div class="stat-item">
+                                        <h3><i class="fa-solid fa-pills fs-4 me-1"></i> +1000</h3>
+                                        <p>دواء ومستحضر</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-sm-3">
+                                    <div class="stat-item">
+                                        <h3><i class="fa-solid fa-tags fs-4 me-1"></i> عروض</h3>
+                                        <p>خصومات متجددة</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-sm-3">
+                                    <div class="stat-item">
+                                        <h3><i class="fa-solid fa-clock fs-4 me-1"></i> 24/7</h3>
+                                        <p>معلومات دقيقة</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
+                    <div class="col-lg-5">
+                        <div class="about-img-frame">
+                            <img src="/images/etactics-inc-PD8sqLM0Xq8-unsplash.jpg" alt="فريق صيدلي متخصص"
+                                onerror="this.src='/images/etactics-inc-Qp1HJR46xw8-unsplash.jpg'">
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section class="services py-5">
+        <!-- Vision & Mission Section -->
+        <section class="py-5 my-4">
             <div class="container">
-                <h2 class="text-center mb-5">ماذا نقدم؟</h2>
+                <div class="section-head">
+                    <span class="sub-title">توجّهنا وأهدافنا</span>
+                    <h2>رؤيتنا ورسالتنا السامية</h2>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="vm-card">
+                            <div class="vm-icon">
+                                <i class="fa-solid fa-eye"></i>
+                            </div>
+                            <h3>رؤيتنا المستقبليّة</h3>
+                            <p>
+                                أن نكون الشبكة الصيدلانية الرقمية الرائدة والأولى في فلسطين، والجيل الجديد الذي يقود
+                                عملية التحول الرقمي للخدمات الصحية والصيدلانية، بحيث يجد كل مواطن ما يحتاجه من أدوية
+                                ومعلومات طبية بكل سهولة وأمان.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="vm-card">
+                            <div class="vm-icon">
+                                <i class="fa-solid fa-bullseye"></i>
+                            </div>
+                            <h3>رسالتنا التنمويّة</h3>
+                            <p>
+                                تمكين المجتمع الفلسطيني من الحصول على الدواء والاستشارات الصيدلانية بأعلى معايير الجودة
+                                والموثوقية، وتخفيف الأعباء عن المرضى عبر توفير مرجع شامل للصيدليات المتاحة والعروض
+                                والخصومات الصيدلانية الحية.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services & Features Section -->
+        <section class="py-5 bg-white">
+            <div class="container">
+                <div class="section-head">
+                    <span class="sub-title">خدمات المنصة</span>
+                    <h2>ماذا نقدم للمجتمع والمرضى؟</h2>
+                </div>
 
                 <div class="row g-4">
                     <div class="col-md-6 col-lg-3">
-                        <div class="service-card">
-                            <img src="images/icon-pharmacy.svg">
-                            <h5>صيدليات مرخّصة</h5>
-                            <p>نتعامل مع صيدليات معتمدة فقط</p>
+                        <div class="feature-box">
+                            <div class="feature-icon-wrapper">
+                                <i class="fa-solid fa-house-medical"></i>
+                            </div>
+                            <h5>دليل الصيدليات التفاعلي</h5>
+                            <p>استكشاف جميع الصيدليات المرخصة في مختلف المحافظات مع معرفة أماكنها وحالة عملها والتواصل
+                                السريع عبر الهاتف أو الواتساب.</p>
                         </div>
                     </div>
 
                     <div class="col-md-6 col-lg-3">
-                        <div class="service-card">
-                            <img src="images/icon-doctor.svg">
-                            <h5>إشراف مختص</h5>
-                            <p>معلومات دقيقة من صيدلانيين</p>
+                        <div class="feature-box">
+                            <div class="feature-icon-wrapper">
+                                <i class="fa-solid fa-prescription-bottle-medical"></i>
+                            </div>
+                            <h5>البحث الذكي عن الأدوية</h5>
+                            <p>البحث السريع عن الأدوية بالاسم العربي أو الإنجليزي ومعرفة الصيدليات الموفرة لها وأسعارها
+                                بكل شفافية.</p>
                         </div>
                     </div>
 
                     <div class="col-md-6 col-lg-3">
-                        <div class="service-card">
-                            <img src="images/icon-delivery.svg">
-                            <h5>توصيل آمن</h5>
-                            <p>حماية جودة الدواء</p>
+                        <div class="feature-box">
+                            <div class="feature-icon-wrapper">
+                                <i class="fa-solid fa-percent"></i>
+                            </div>
+                            <h5>عروض وخصومات مميزة</h5>
+                            <p>متابعة أحدث العروض الصيدلانية والتخفيضات على المستلزمات الطبية والمنتجات الصحية المقدمة
+                                مباشرة من الصيدليات.</p>
                         </div>
                     </div>
 
                     <div class="col-md-6 col-lg-3">
-                        <div class="service-card">
-                            <img src="images/icon-security.svg">
-                            <h5>خصوصية</h5>
-                            <p>أمان بيانات المستخدم</p>
+                        <div class="feature-box">
+                            <div class="feature-icon-wrapper">
+                                <i class="fa-solid fa-user-nurse"></i>
+                            </div>
+                            <h5>نصائح وإرشادات طبية</h5>
+                            <p>محتوى توعوي وطبي متجدد يكتبه صيدلانيون متخصصون لتقديم المشورة والإرشادات الصحية السليمة
+                                لاستخدام الدواء.</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- Values Section -->
+        <section class="container my-5">
+            <div class="values-section">
+                <div class="container">
+                    <div class="section-head">
+                        <span class="sub-title">المبادئ والأخلاقيات</span>
+                        <h2>قيمنا الجوهرية</h2>
+                    </div>
 
+                    <div class="row g-4">
+                        <div class="col-md-6 col-lg-3">
+                            <div class="value-pill">
+                                <div class="value-icon">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </div>
+                                <div>
+                                    <h6>الموثوقية والأمان</h6>
+                                    <p>التعامل حصراً مع صيدليات مرخصة رسميًا.</p>
+                                </div>
+                            </div>
+                        </div>
 
+                        <div class="col-md-6 col-lg-3">
+                            <div class="value-pill">
+                                <div class="value-icon">
+                                    <i class="fa-solid fa-bolt"></i>
+                                </div>
+                                <div>
+                                    <h6>السرعة والسهولة</h6>
+                                    <p>وصول سلس وبسيط للمعلومات بدون تعقيد.</p>
+                                </div>
+                            </div>
+                        </div>
 
+                        <div class="col-md-6 col-lg-3">
+                            <div class="value-pill">
+                                <div class="value-icon">
+                                    <i class="fa-solid fa-hand-holding-heart"></i>
+                                </div>
+                                <div>
+                                    <h6>الخدمة المجتمعية</h6>
+                                    <p>الالتزام والتعاطف لدعم صحة المرضى بآليات مبتكرة.</p>
+                                </div>
+                            </div>
+                        </div>
 
+                        <div class="col-md-6 col-lg-3">
+                            <div class="value-pill">
+                                <div class="value-icon">
+                                    <i class="fa-solid fa-lock"></i>
+                                </div>
+                                <div>
+                                    <h6>الخصوصية التامة</h6>
+                                    <p>حماية بيانات الصيدليات والمستخدمين بأحدث المعايير.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action Banner -->
+        <section class="container mb-5">
+            <div class="cta-banner">
+                <h3>هل أنت صاحب صيدلية في قطاع غزة؟</h3>
+                <p>انضم إلى شبكتنا الصيدلانية الرقمية الآن، واعرض صيدليتك وأدويتك وعروضك لتصل إلى آلاف المرضى والمواطنين
+                    بسهولة.</p>
+                <div class="cta-btns">
+                    <a href="/register" class="btn-cta-primary">
+                        <i class="fa-solid fa-user-plus me-1"></i> تسجيل صيدلية جديدة
+                    </a>
+                    <a href="/pharmaies" class="btn-cta-outline">
+                        <i class="fa-solid fa-clinic-medical me-1"></i> تصفح الصيدليات
+                    </a>
+                </div>
+            </div>
+        </section>
 
         <%- include('../components/footer.ejs') %> <!-- footer -->
 
             <!-- Libraries -->
             <script src="/Libraries/bootstrap/js/bootstrap.bundle.min.js"></script> <!-- bootstrap js min.js -->
-
             <!-- js files -->
             <script src="/js/navbar.js"></script> <!-- navbar js -->
 

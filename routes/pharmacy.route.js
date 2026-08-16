@@ -25,10 +25,18 @@ router.post('/login', pharmControler.login);
 
 // get - pharm page
 router.get('/pharmPage/:id', pharmControler.pharmPage);
+router.get('/pharmacy/:id', pharmControler.pharmPage);
+
+// get - medicine detail
+router.get('/medicine/:id', pharmControler.medicineDetail);
 
 // get - logout
 router.get('/logout', pharmControler.logout);
 
 // get - all pharmacies
 router.get('/allPharms', pharmControler.allPharms);
+
+// post - submit pharmacy rating
+router.post('/pharmacies/:id/rate', pharmControler.submitPharmacyRating);
+
 module.exports = router;
